@@ -1,1776 +1,1180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Digital PSAT/NMSQT Math Mock Test — Bluebook Simulator</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bluebook™ Practice — Digital PSAT/NMSQT Math</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --cb-navy: #122140;
+    --cb-blue: #324dc7;
+    --cb-blue-hover: #253ba1;
+    --cb-sky: #e8f0fe;
+    --cb-yellow: #ffd200;
+    --cb-bg: #f6f7fb;
+    --cb-border: #d5d9e2;
+    --cb-text: #1b1e23;
+    --cb-muted: #5a6270;
+    --cb-danger: #c62828;
+    --cb-success: #1b7f46;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--cb-text);
+    background: #fff;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .hidden { display: none !important; }
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  /* ================= FRONT PAGE (BLUEBOOK LOBBY) ================= */
+  #front-screen {
+    flex: 1;
+    overflow-y: auto;
+    background: var(--cb-bg);
+    display: flex;
+    flex-direction: column;
+  }
+  .bb-top-nav {
+    background: var(--cb-navy);
+    color: #fff;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 4px solid var(--cb-yellow);
+  }
+  .bb-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .bb-logo-icon {
+    width: 30px; height: 30px;
+    background: var(--cb-blue);
+    border: 2px solid #fff;
+    border-radius: 6px;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 16px;
+  }
+  .bb-badge {
+    font-size: 12px;
+    background: rgba(255,255,255,0.16);
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-weight: 600;
+  }
+  .front-container {
+    max-width: 880px;
+    width: 92%;
+    margin: 34px auto;
+    background: #fff;
+    border: 1px solid var(--cb-border);
+    border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(18,33,64,0.07);
+    overflow: hidden;
+  }
+  .front-hero {
+    background: linear-gradient(135deg, #122140 0%, #243b73 100%);
+    color: #fff;
+    padding: 32px 36px;
+  }
+  .front-hero .eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--cb-yellow);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .front-hero h1 { font-size: 30px; font-weight: 700; margin-bottom: 8px; }
+  .front-hero p { font-size: 15px; opacity: 0.9; }
+  .front-body { padding: 30px 36px; }
+  .exam-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .meta-card {
+    background: var(--cb-bg);
+    border: 1px solid var(--cb-border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .meta-card .label { font-size: 12px; color: var(--cb-muted); font-weight: 600; text-transform: uppercase; }
+  .meta-card .val { font-size: 18px; font-weight: 700; margin-top: 4px; color: var(--cb-navy); }
+  .front-rules {
+    border: 1px solid var(--cb-border);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    background: #fcfdff;
+  }
+  .front-rules h3 { font-size: 15px; margin-bottom: 10px; color: var(--cb-navy); }
+  .front-rules ul { padding-left: 20px; font-size: 14px; line-height: 1.65; color: #333; }
+  .front-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--cb-border);
+  }
+  .field-group { display: flex; flex-direction: column; gap: 6px; min-width: 220px; flex: 1; }
+  .field-group label { font-size: 13px; font-weight: 600; color: var(--cb-navy); }
+  .field-group input, .field-group select {
+    padding: 10px 12px;
+    border: 1px solid #b8bfcc;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  .btn-primary {
+    background: var(--cb-blue);
+    color: #fff;
+    border: none;
+    border-radius: 99px;
+    padding: 11px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover { background: var(--cb-blue-hover); }
+  .btn-outline {
+    background: #fff;
+    color: var(--cb-navy);
+    border: 1.5px solid var(--cb-navy);
+    border-radius: 99px;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-outline:hover { background: var(--cb-bg); }
 
-  <!-- Inter Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  /* ================= DIRECTIONS INTERSTITIAL ================= */
+  #directions-screen {
+    flex: 1;
+    overflow-y: auto;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .dir-card {
+    max-width: 720px;
+    width: 100%;
+    border: 1px solid var(--cb-border);
+    border-radius: 10px;
+    padding: 36px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+  }
+  .dir-card h2 { font-size: 24px; color: var(--cb-navy); margin-bottom: 6px; }
+  .dir-sub { font-size: 15px; color: var(--cb-muted); margin-bottom: 20px; font-weight: 600; }
+  .dir-text { font-size: 14.5px; line-height: 1.7; color: #222; margin-bottom: 24px; }
+  .dir-text p { margin-bottom: 12px; }
 
-  <!-- KaTeX CSS & JS for Crisp Math Rendering -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  /* ================= EXAM INTERFACE (BLUEBOOK) ================= */
+  #exam-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .exam-header {
+    height: 62px;
+    background: #f8f9fc;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+  .header-left { display: flex; flex-direction: column; }
+  .module-title { font-size: 16px; font-weight: 700; color: var(--cb-text); }
+  .dir-toggle {
+    background: none; border: none; padding: 0;
+    font-size: 13px; color: var(--cb-muted); cursor: pointer;
+    text-align: left; font-weight: 600; width: fit-content;
+  }
+  .dir-toggle:hover { text-decoration: underline; }
+  .header-center { text-align: center; }
+  .timer-display { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .timer-display.warn { color: var(--cb-danger); }
+  .timer-hide-btn {
+    background: #fff; border: 1px solid #bbb; border-radius: 99px;
+    font-size: 11px; padding: 2px 10px; cursor: pointer; margin-top: 2px;
+  }
+  .header-right { display: flex; justify-content: flex-end; gap: 10px; align-items: center; }
+  .tool-btn {
+    background: #fff; border: 1px solid #c5cad6; border-radius: 6px;
+    padding: 6px 12px; font-size: 13px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 6px; color: var(--cb-text);
+  }
+  .tool-btn:hover, .tool-btn.active { background: var(--cb-sky); border-color: var(--cb-blue); color: var(--cb-blue); }
 
-  <style>
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #ffffff;
-      color: #0f172a;
-      -webkit-font-smoothing: antialiased;
-    }
+  /* Signature Bluebook Dashed Divider */
+  .bb-dashed-bar {
+    height: 3px;
+    background: repeating-linear-gradient(90deg, #1b1e23 0 18px, transparent 18px 22px);
+    opacity: 0.75;
+  }
 
-    /* Authentic Bluebook subtle dashed borders */
-    .bluebook-dashed-bottom {
-      border-bottom: 2px dashed #cbd5e1;
-    }
-    .bluebook-dashed-top {
-      border-top: 2px dashed #cbd5e1;
-    }
+  .exam-main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 28px 32px;
+    background: #fff;
+  }
+  .q-wrapper { max-width: 780px; margin: 0 auto; }
+  .q-wrapper.spr-split {
+    max-width: 1160px;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .spr-guide {
+    border-right: 2px solid #e4e7ef;
+    padding-right: 28px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #2b2f38;
+  }
+  .spr-guide h4 { font-size: 15px; margin-bottom: 10px; color: var(--cb-navy); }
+  .spr-guide ul { padding-left: 18px; margin-bottom: 14px; }
+  .spr-guide li { margin-bottom: 6px; }
+  .spr-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  .spr-table th, .spr-table td { border: 1px solid #cfd5e0; padding: 6px 8px; text-align: left; }
+  .spr-table th { background: #f1f3f8; }
 
-    /* Strikethrough effect for Option Eliminator */
-    .option-eliminated .option-content {
-      text-decoration: line-through;
-      opacity: 0.45;
-    }
+  .q-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f1f3f8;
+    border-bottom: 2px dashed #aeb5c2;
+    padding: 6px 12px;
+    margin-bottom: 20px;
+  }
+  .q-toolbar-left { display: flex; align-items: center; gap: 14px; }
+  .q-num-badge {
+    background: #1b1e23; color: #fff;
+    font-weight: 700; font-size: 15px;
+    min-width: 30px; height: 30px;
+    display: grid; place-items: center;
+  }
+  .flag-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 13.5px; font-weight: 600; color: #333;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .flag-btn.flagged { color: var(--cb-danger); }
+  .elim-toggle {
+    background: #fff; border: 1px solid #999; border-radius: 4px;
+    padding: 3px 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    text-decoration: line-through;
+  }
+  .elim-toggle.active { background: var(--cb-navy); color: #fff; border-color: var(--cb-navy); }
 
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f8fafc;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
+  .q-stem { font-size: 16.5px; line-height: 1.65; margin-bottom: 20px; color: #111; }
+  .q-visual { margin: 16px 0 22px; display: flex; justify-content: center; }
+  .q-data-table { border-collapse: collapse; font-size: 14.5px; min-width: 320px; }
+  .q-data-table th, .q-data-table td { border: 1px solid #333; padding: 8px 14px; text-align: center; }
+  .q-data-table th { background: #f1f3f8; font-weight: 700; }
 
-    /* Print styling for clean PDF Score Report */
-    @media print {
-      .no-print {
-        display: none !important;
-      }
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
-      }
-      .print-break-inside-avoid {
-        break-inside: avoid;
-      }
-      .print-shadow-none {
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-      }
-    }
-  </style>
+  .mcq-list { display: flex; flex-direction: column; gap: 12px; }
+  .mcq-row { display: flex; align-items: center; gap: 10px; }
+  .mcq-option {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1.5px solid #444;
+    border-radius: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    background: #fff;
+    font-size: 16px;
+    transition: all 0.12s;
+  }
+  .mcq-option:hover { background: #f5f8ff; }
+  .mcq-option.selected { border: 2px solid var(--cb-blue); background: var(--cb-sky); }
+  .mcq-option.eliminated { opacity: 0.38; text-decoration: line-through; }
+  .opt-letter {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1.5px solid #333;
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 14px; flex-shrink: 0;
+  }
+  .mcq-option.selected .opt-letter { background: var(--cb-blue); border-color: var(--cb-blue); color: #fff; }
+  .elim-x {
+    background: #fff; border: 1px solid #999; border-radius: 50%;
+    width: 26px; height: 26px; font-size: 12px; font-weight: 700;
+    cursor: pointer; color: #444; flex-shrink: 0;
+  }
+  .elim-x:hover { background: #eee; }
+
+  .spr-box-wrap { margin-top: 12px; }
+  .spr-input {
+    width: 190px;
+    padding: 12px 14px;
+    font-size: 20px;
+    font-weight: 600;
+    border: 2px solid #333;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+  .spr-input:focus { outline: none; border-color: var(--cb-blue); }
+  .spr-preview { margin-top: 12px; font-size: 15px; color: var(--cb-muted); min-height: 28px; }
+
+  /* Exam Footer */
+  .exam-footer {
+    height: 62px;
+    background: #f8f9fc;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+  .footer-name { font-size: 14px; font-weight: 600; color: var(--cb-text); }
+  .nav-trigger {
+    background: #1b1e23; color: #fff; border: none; border-radius: 8px;
+    padding: 9px 18px; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .footer-right { display: flex; justify-content: flex-end; gap: 10px; }
+
+  /* Question Navigator Popover */
+  .nav-popover {
+    position: fixed;
+    bottom: 74px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 440px;
+    max-width: 94vw;
+    background: #fff;
+    border: 1px solid #c5cad6;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+    padding: 20px;
+    z-index: 400;
+  }
+  .nav-pop-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .nav-legend { display: flex; gap: 14px; font-size: 12px; color: var(--cb-muted); margin-bottom: 14px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+  .nav-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 16px; }
+  .nav-cell {
+    height: 36px; border: 1.5px dashed #777; background: #fff;
+    border-radius: 4px; font-weight: 700; font-size: 14px;
+    cursor: pointer; position: relative; color: var(--cb-blue);
+  }
+  .nav-cell.answered { border: 1.5px solid var(--cb-blue); background: var(--cb-blue); color: #fff; }
+  .nav-cell.current { outline: 2.5px solid #1b1e23; outline-offset: 2px; }
+  .nav-cell.flagged::after {
+    content: "⚑"; position: absolute; top: -7px; right: -4px;
+    color: var(--cb-danger); font-size: 12px; background: #fff; border-radius: 50%;
+  }
+
+  /* Check Your Work Screen */
+  .review-grid-wrap { max-width: 720px; margin: 20px auto; text-align: center; }
+  .review-grid-wrap h2 { font-size: 26px; margin-bottom: 8px; }
+  .review-grid-wrap p { color: var(--cb-muted); margin-bottom: 24px; font-size: 14.5px; }
+  .review-box {
+    border: 1px solid var(--cb-border); border-radius: 10px;
+    padding: 24px; background: #fff; box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+  }
+
+  /* Draggable Floating Windows (Desmos & Reference) */
+  .float-win {
+    position: fixed;
+    top: 76px;
+    right: 24px;
+    width: 480px;
+    height: 540px;
+    max-width: 92vw;
+    max-height: 80vh;
+    background: #fff;
+    border: 1px solid #9aa2b1;
+    border-radius: 10px;
+    box-shadow: 0 12px 34px rgba(0,0,0,0.25);
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    resize: both;
+  }
+  .float-bar {
+    background: var(--cb-navy);
+    color: #fff;
+    padding: 10px 14px;
+    cursor: move;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 700;
+    user-select: none;
+  }
+  .float-bar button {
+    background: rgba(255,255,255,0.2); border: none; color: #fff;
+    border-radius: 4px; padding: 3px 9px; cursor: pointer; font-weight: 700;
+  }
+  .float-body { flex: 1; overflow-y: auto; position: relative; }
+  .float-body iframe { width: 100%; height: 100%; border: none; }
+
+  /* Directions Dropdown Modal */
+  .dir-modal {
+    position: fixed; top: 68px; left: 24px; width: 460px; max-width: 90vw;
+    background: #fff; border: 1px solid #bbb; border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18); padding: 18px; z-index: 450;
+    font-size: 13.5px; line-height: 1.6;
+  }
+
+  /* ================= SCORE REPORT ================= */
+  #report-screen {
+    flex: 1;
+    overflow-y: auto;
+    background: var(--cb-bg);
+    padding: 28px 16px 60px;
+  }
+  .report-wrap { max-width: 940px; margin: 0 auto; }
+  .report-header {
+    background: var(--cb-navy); color: #fff; border-radius: 12px;
+    padding: 28px 32px; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 20px;
+    margin-bottom: 22px;
+  }
+  .score-big { font-size: 52px; font-weight: 800; color: var(--cb-yellow); line-height: 1; }
+  .report-card {
+    background: #fff; border: 1px solid var(--cb-border);
+    border-radius: 10px; padding: 24px; margin-bottom: 20px;
+  }
+  .domain-bar-row { margin-bottom: 14px; }
+  .domain-bar-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+  .bar-track { height: 10px; background: #e6e9f0; border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--cb-blue); border-radius: 99px; }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .filter-pill {
+    padding: 6px 14px; border-radius: 99px; border: 1px solid #ccc;
+    background: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .filter-pill.active { background: var(--cb-navy); color: #fff; border-color: var(--cb-navy); }
+  .review-item {
+    border: 1px solid var(--cb-border); border-radius: 8px;
+    padding: 16px; margin-bottom: 12px;
+  }
+  .review-item.correct { border-left: 5px solid var(--cb-success); }
+  .review-item.incorrect { border-left: 5px solid var(--cb-danger); }
+  .exp-box { background: #f8f9fc; padding: 10px 14px; border-radius: 6px; margin-top: 10px; font-size: 14px; }
+
+  @media (max-width: 820px) {
+    .q-wrapper.spr-split { grid-template-columns: 1fr; }
+    .spr-guide { border-right: none; border-bottom: 2px solid #e4e7ef; padding-right: 0; padding-bottom: 18px; }
+  }
+  @media print {
+    body { height: auto; overflow: visible; }
+    .no-print { display: none !important; }
+  }
+</style>
 </head>
-<body class="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+<body>
 
-  <!-- ===================================================================== -->
-  <!-- 1. START / WELCOME SCREEN                                             -->
-  <!-- ===================================================================== -->
-  <div id="screen-start" class="min-h-screen flex flex-col justify-between bg-slate-50">
-    <!-- Top Branding Strip -->
-    <header class="bg-white border-b border-slate-200 px-6 py-4">
-      <div class="max-w-4xl mx-auto flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg bg-blue-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
-            P
-          </div>
-          <div>
-            <div class="text-sm font-bold tracking-tight text-slate-900">Digital PSAT/NMSQT® Practice</div>
-            <div class="text-xs text-slate-500">Bluebook-Style Adaptive Math Simulator</div>
-          </div>
-        </div>
-        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-          Section 2: Math
-        </span>
-      </div>
-    </header>
+<!-- ==================== 1. FRONT PAGE (PSAT BLUEBOOK LOBBY) ==================== -->
+<section id="front-screen">
+  <header class="bb-top-nav">
+    <div class="bb-brand">
+      <div class="bb-logo-icon">B</div>
+      <span>Bluebook™ Practice</span>
+    </div>
+    <span class="bb-badge">Digital PSAT/NMSQT® • Math</span>
+  </header>
 
-    <!-- Main Welcome Card -->
-    <main class="flex-1 flex items-center justify-center p-4 sm:p-8">
-      <div class="w-full max-w-2xl bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10">
-        <div class="mb-6">
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
-            Digital PSAT Math Mock Test
-          </h1>
-          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Experience the official adaptive testing format with built-in Desmos graphing calculator, interactive reference sheet, option eliminator, and a detailed diagnostic score report.
-          </p>
-        </div>
-
-        <!-- Test Format Overview -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-            <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 font-bold text-sm">2</div>
-            <div>
-              <div class="text-sm font-semibold text-slate-900">2 Adaptive Modules</div>
-              <div class="text-xs text-slate-600 mt-0.5">8 questions per module. Module 2 adapts based on Module 1 performance.</div>
-            </div>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-            <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
-            </div>
-            <div>
-              <div class="text-sm font-semibold text-slate-900">Built-In Desmos & Reference</div>
-              <div class="text-xs text-slate-600 mt-0.5">Access the graphing calculator and official formula sheet anytime.</div>
-            </div>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-            <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-            </div>
-            <div>
-              <div class="text-sm font-semibold text-slate-900">Mark for Review & Eliminator</div>
-              <div class="text-xs text-slate-600 mt-0.5">Flag tricky questions and cross out incorrect multiple-choice options.</div>
-            </div>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-            <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2zm0 0V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v10m-6 0a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2m0 0V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/></svg>
-            </div>
-            <div>
-              <div class="text-sm font-semibold text-slate-900">Tutor Diagnostic Export</div>
-              <div class="text-xs text-slate-600 mt-0.5">Scaled score estimate (160–760), domain breakdown, PDF & JSON export.</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Student Setup Form -->
-        <div class="space-y-5 border-t border-slate-200 pt-6">
-          <div>
-            <label for="student-name-input" class="block text-sm font-semibold text-slate-800 mb-1.5">
-              Student Name <span class="text-red-500">*</span>
-            </label>
-            <input
-              id="student-name-input"
-              type="text"
-              placeholder="e.g., Jordan Taylor"
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-700 focus:ring-2 focus:ring-blue-100 outline-none text-slate-900 text-sm transition"
-            />
-            <p id="name-error" class="hidden text-xs text-red-600 mt-1.5 font-medium">
-              Please enter your name so it appears on your score report.
-            </p>
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold text-slate-800 mb-2">
-              Timing Mode
-            </label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label class="relative flex items-center p-3.5 rounded-xl border-2 border-blue-700 bg-blue-50/40 cursor-pointer transition" id="mode-timed-card">
-                <input type="radio" name="timing-mode" value="timed" checked class="sr-only" onchange="selectTimingMode('timed')" />
-                <div class="flex-1">
-                  <div class="text-sm font-bold text-slate-900">Standard Timer</div>
-                  <div class="text-xs text-slate-600">35 minutes per module</div>
-                </div>
-                <div class="w-4 h-4 rounded-full border-4 border-blue-700 bg-white" id="mode-timed-dot"></div>
-              </label>
-
-              <label class="relative flex items-center p-3.5 rounded-xl border-2 border-slate-200 bg-white cursor-pointer hover:border-slate-300 transition" id="mode-untimed-card">
-                <input type="radio" name="timing-mode" value="untimed" class="sr-only" onchange="selectTimingMode('untimed')" />
-                <div class="flex-1">
-                  <div class="text-sm font-bold text-slate-900">Untimed Practice</div>
-                  <div class="text-xs text-slate-600">No countdown pressure</div>
-                </div>
-                <div class="w-4 h-4 rounded-full border-2 border-slate-300 bg-white" id="mode-untimed-dot"></div>
-              </label>
-            </div>
-          </div>
-
-          <button
-            onclick="startTest()"
-            class="w-full py-3.5 px-6 rounded-full bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>Start Section 2, Module 1</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-          </button>
-        </div>
-      </div>
-    </main>
-
-    <footer class="text-center py-4 text-xs text-slate-400">
-      Independent PSAT/NMSQT® Practice Tool • Designed for GitHub Pages
-    </footer>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- 2. AUTHENTIC BLUEBOOK-STYLE TESTING INTERFACE                         -->
-  <!-- ===================================================================== -->
-  <div id="screen-test" class="hidden h-screen flex flex-col bg-white overflow-hidden">
-
-    <!-- TOP BAR -->
-    <header class="h-16 px-4 sm:px-6 flex items-center justify-between bg-white bluebook-dashed-bottom shrink-0 z-20">
-      <!-- Left: Module Title -->
-      <div class="flex flex-col">
-        <h2 id="top-module-title" class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
-          Section 2, Module 1: Math
-        </h2>
-        <button onclick="openDirectionsModal()" class="text-xs text-slate-500 hover:text-blue-700 font-medium text-left flex items-center gap-1 mt-0.5 cursor-pointer">
-          <span>Directions</span>
-          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-        </button>
-      </div>
-
-      <!-- Center: Countdown Timer -->
-      <div class="flex flex-col items-center">
-        <div id="timer-display" class="text-base sm:text-lg font-bold tabular-nums tracking-tight text-slate-900">
-          35:00
-        </div>
-        <button
-          id="timer-toggle-btn"
-          onclick="toggleTimerVisibility()"
-          class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-slate-300 text-slate-600 hover:bg-slate-100 transition cursor-pointer"
-        >
-          Hide
-        </button>
-      </div>
-
-      <!-- Right: Calculator & Reference Tools -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button
-          id="btn-calculator"
-          onclick="toggleCalculator()"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition cursor-pointer"
-          title="Open Desmos Graphing Calculator"
-        >
-          <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/><line x1="14" y1="18" x2="16" y2="18"/></svg>
-          <span class="hidden sm:inline">Calculator</span>
-        </button>
-        <button
-          onclick="openReferenceModal()"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition cursor-pointer"
-          title="Open Math Reference Sheet"
-        >
-          <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          <span class="hidden sm:inline">Reference</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- MAIN WORKSPACE (Supports Side-by-Side Desmos Calculator) -->
-    <div class="flex-1 flex overflow-hidden relative">
-
-      <!-- DESMOS CALCULATOR SIDEBAR DRAWER -->
-      <aside id="desmos-drawer" class="hidden flex-col border-r border-slate-300 bg-slate-50 w-full md:w-[440px] lg:w-[480px] shrink-0 z-10 transition-all">
-        <div class="h-10 px-3 bg-slate-900 text-white flex items-center justify-between shrink-0">
-          <div class="flex items-center gap-2 text-xs font-semibold">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/></svg>
-            <span>Desmos Graphing Calculator</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="toggleCalculatorWidth()" class="p-1 hover:bg-slate-700 rounded text-xs font-medium cursor-pointer" title="Toggle Width" id="btn-calc-resize">
-              Expand
-            </button>
-            <button onclick="toggleCalculator()" class="p-1 hover:bg-slate-700 rounded cursor-pointer" title="Close Calculator">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-          </div>
-        </div>
-        <iframe
-          id="desmos-iframe"
-          src=""
-          class="flex-1 w-full border-0 bg-white"
-          title="Desmos Graphing Calculator"
-        ></iframe>
-      </aside>
-
-      <!-- QUESTION AREA -->
-      <main id="question-workspace" class="flex-1 overflow-y-auto px-4 sm:px-8 py-6 sm:py-8">
-        <!-- Active Question Container -->
-        <div id="question-view" class="max-w-3xl mx-auto">
-          <!-- Question Header Bar -->
-          <div class="flex items-center justify-between bg-slate-100 rounded-lg px-3 py-2 mb-6 border border-slate-200">
-            <div class="flex items-center gap-3">
-              <span id="q-number-badge" class="w-7 h-7 rounded bg-slate-900 text-white font-bold text-sm flex items-center justify-center">
-                1
-              </span>
-              <button
-                id="btn-mark-review"
-                onclick="toggleMarkForReview()"
-                class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-700 hover:text-blue-700 transition cursor-pointer"
-              >
-                <svg id="icon-mark-review" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                <span id="text-mark-review">Mark for Review</span>
-              </button>
-            </div>
-
-            <!-- ABC Option Eliminator Toggle (Visible for MCQ) -->
-            <button
-              id="btn-eliminator-mode"
-              onclick="toggleEliminatorMode()"
-              class="flex items-center gap-1.5 px-2.5 py-1 rounded border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 transition cursor-pointer"
-              title="Toggle Option Eliminator"
-            >
-              <span class="line-through">ABC</span>
-            </button>
-          </div>
-
-          <!-- Question Prompt -->
-          <div id="q-prompt" class="text-base sm:text-lg leading-relaxed text-slate-900 mb-7 space-y-3">
-            <!-- Rendered dynamically -->
-          </div>
-
-          <!-- Multiple Choice Options Container -->
-          <div id="q-mcq-container" class="space-y-3">
-            <!-- Rendered dynamically -->
-          </div>
-
-          <!-- Student-Produced Response (SPR) Container -->
-          <div id="q-spr-container" class="hidden">
-            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 max-w-md">
-              <label for="spr-input" class="block text-sm font-bold text-slate-800 mb-2">
-                Enter your answer
-              </label>
-              <input
-                id="spr-input"
-                type="text"
-                autocomplete="off"
-                placeholder="e.g., 5/13 or 0.75 or -5"
-                oninput="handleSprInput(this.value)"
-                class="w-full px-4 py-3 rounded-lg border-2 border-slate-300 focus:border-blue-700 focus:ring-2 focus:ring-blue-100 outline-none text-lg font-mono font-semibold text-slate-900 bg-white transition"
-              />
-              <div class="mt-3 text-xs text-slate-600 space-y-1">
-                <p><strong>Formatting Tips:</strong></p>
-                <ul class="list-disc pl-4 space-y-0.5">
-                  <li>Enter integers, fractions (like <code class="bg-slate-200 px-1 rounded">3/2</code>), or decimals (like <code class="bg-slate-200 px-1 rounded">1.5</code> or <code class="bg-slate-200 px-1 rounded">.75</code>).</li>
-                  <li>Do not include spaces, commas, or units (e.g., <code class="bg-slate-200 px-1 rounded">$</code> or <code class="bg-slate-200 px-1 rounded">%</code>).</li>
-                  <li>Negative answers are accepted (e.g., <code class="bg-slate-200 px-1 rounded">-5</code>).</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- CHECK YOUR WORK SCREEN (End of Module) -->
-        <div id="check-work-view" class="hidden max-w-2xl mx-auto py-4">
-          <div class="text-center mb-8">
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Check Your Work</h2>
-            <p class="text-slate-600 text-sm sm:text-base">
-              On test day, you won't be able to move on to the next module until time expires. Click any question below to review it, or submit this module now.
-            </p>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-8">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200">
-              <span id="check-work-module-label" class="font-bold text-slate-900">Section 2, Module 1: Math</span>
-              <div class="flex items-center gap-4 text-xs text-slate-600">
-                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-blue-700 inline-block"></span> Answered</span>
-                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border-2 border-dashed border-slate-400 inline-block"></span> Unanswered</span>
-                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> For Review</span>
-              </div>
-            </div>
-
-            <div id="check-work-grid" class="grid grid-cols-4 sm:grid-cols-8 gap-3">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-
-          <div class="flex items-center justify-center gap-4">
-            <button
-              onclick="returnFromCheckWork()"
-              class="px-6 py-3 rounded-full border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-100 transition cursor-pointer"
-            >
-              Back to Questions
-            </button>
-            <button
-              onclick="submitCurrentModule()"
-              class="px-8 py-3 rounded-full bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm shadow-sm transition cursor-pointer"
-            >
-              Submit Module
-            </button>
-          </div>
-        </div>
-      </main>
+  <main class="front-container">
+    <div class="front-hero">
+      <div class="eyebrow">Full-Length Adaptive Math Mock Exam</div>
+      <h1>PSAT/NMSQT® — Section 2: Math</h1>
+      <p>Official two-module adaptive format with built-in Desmos Graphing Calculator and Reference Sheet.</p>
     </div>
 
-    <!-- BOTTOM BAR -->
-    <footer class="h-16 px-4 sm:px-6 flex items-center justify-between bg-white bluebook-dashed-top shrink-0 relative z-20">
-      <!-- Left: Student Name -->
-      <div id="footer-student-name" class="text-xs sm:text-sm font-bold text-slate-800 truncate max-w-[120px] sm:max-w-[200px]">
-        Student
+    <div class="front-body">
+      <div class="exam-meta-grid">
+        <div class="meta-card"><div class="label">Total Questions</div><div class="val">44 Questions</div></div>
+        <div class="meta-card"><div class="label">Module Structure</div><div class="val">2 Modules (22 each)</div></div>
+        <div class="meta-card"><div class="label">Time Limit</div><div class="val">35 min / Module</div></div>
+        <div class="meta-card"><div class="label">Scoring Scale</div><div class="val">160 – 760</div></div>
       </div>
 
-      <!-- Center: Question Navigator Trigger -->
-      <div class="relative">
-        <button
-          id="btn-navigator"
-          onclick="toggleNavigatorPopover()"
-          class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm transition cursor-pointer"
-        >
-          <span id="nav-btn-label">Question 1 of 8</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
-        </button>
-
-        <!-- Question Navigator Popover -->
-        <div
-          id="navigator-popover"
-          class="hidden absolute bottom-14 left-1/2 -translate-x-1/2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-200 p-5 z-50"
-        >
-          <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
-            <h3 id="nav-popover-title" class="font-bold text-sm text-slate-900">Section 2, Module 1</h3>
-            <button onclick="toggleNavigatorPopover()" class="text-slate-400 hover:text-slate-700 cursor-pointer">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-          </div>
-          <div class="flex items-center justify-between text-[11px] text-slate-600 mb-4 px-1">
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-900 inline-block"></span> Current</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-blue-700 inline-block"></span> Answered</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded border border-dashed border-slate-400 inline-block"></span> Unanswered</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Flagged</span>
-          </div>
-          <div id="nav-grid" class="grid grid-cols-4 gap-2.5 mb-4">
-            <!-- Populated dynamically -->
-          </div>
-          <button
-            onclick="openCheckYourWork()"
-            class="w-full py-2 rounded-full border border-blue-700 text-blue-700 hover:bg-blue-50 font-bold text-xs transition cursor-pointer"
-          >
-            Go to Review Page
-          </button>
-        </div>
-      </div>
-
-      <!-- Right: Back / Next Buttons -->
-      <div class="flex items-center gap-2">
-        <button
-          id="btn-back"
-          onclick="prevQuestion()"
-          class="px-4 sm:px-5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-        >
-          Back
-        </button>
-        <button
-          id="btn-next"
-          onclick="nextQuestion()"
-          class="px-5 sm:px-6 py-2 rounded-full bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer"
-        >
-          Next
-        </button>
-      </div>
-    </footer>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- 3. INTERMISSION SCREEN (Between Module 1 & Module 2)                  -->
-  <!-- ===================================================================== -->
-  <div id="screen-intermission" class="hidden min-h-screen flex items-center justify-center bg-slate-50 p-4">
-    <div class="max-w-lg w-full bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center">
-      <div class="w-14 h-14 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center mx-auto mb-5">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-      </div>
-      <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Module 1 Complete</h2>
-      <p class="text-slate-600 text-sm leading-relaxed mb-6">
-        Your answers for Section 2, Module 1 have been saved. Based on your performance, the adaptive engine has prepared your personalized <strong>Section 2, Module 2</strong>.
-      </p>
-      <button
-        onclick="startModule2()"
-        class="w-full py-3.5 px-6 rounded-full bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer"
-      >
-        Continue to Section 2, Module 2
-      </button>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- 4. DIAGNOSTIC SCORE REPORT SCREEN                                     -->
-  <!-- ===================================================================== -->
-  <div id="screen-report" class="hidden min-h-screen bg-slate-50 py-8 px-4 sm:px-6">
-    <div class="max-w-4xl mx-auto space-y-6">
-
-      <!-- Report Header & Export Actions -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 print-shadow-none">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6 mb-6">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Diagnostic Score Report</span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
-              Digital PSAT/NMSQT® Math
-            </h1>
-            <p class="text-sm text-slate-600 mt-1">
-              Student: <strong id="report-student-name" class="text-slate-900"></strong> • Completed <span id="report-date"></span>
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2.5 no-print">
-            <button
-              onclick="window.print()"
-              class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-              <span>Print / Save PDF</span>
-            </button>
-            <button
-              onclick="downloadJsonReport()"
-              class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition cursor-pointer"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Download Report (.json)</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Score Hero & Summary Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
-          <div class="sm:col-span-1 p-5 rounded-xl bg-blue-700 text-white flex flex-col justify-center items-center text-center">
-            <span class="text-xs font-semibold uppercase tracking-wider text-blue-200">Estimated Score</span>
-            <div id="report-scaled-score" class="text-4xl font-extrabold mt-1">680</div>
-            <span class="text-[11px] text-blue-200 mt-1">160–760 Scale</span>
-          </div>
-
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center">
-            <span class="text-xs font-semibold text-slate-500">Raw Score</span>
-            <div id="report-raw-score" class="text-2xl font-extrabold text-slate-900 mt-1">14 / 16</div>
-            <span id="report-accuracy-pct" class="text-xs text-slate-600 mt-0.5">88% Accuracy</span>
-          </div>
-
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center">
-            <span class="text-xs font-semibold text-slate-500">Adaptive Path</span>
-            <div id="report-adaptive-path" class="text-lg font-extrabold text-slate-900 mt-1">Higher Module 2</div>
-            <span id="report-m1-score" class="text-xs text-slate-600 mt-0.5">Module 1: 7/8</span>
-          </div>
-
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center">
-            <span class="text-xs font-semibold text-slate-500">Total Time</span>
-            <div id="report-total-time" class="text-2xl font-extrabold text-slate-900 mt-1">18m 42s</div>
-            <span id="report-avg-time" class="text-xs text-slate-600 mt-0.5">Avg 70s / question</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Domain Mastery Breakdown -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 print-shadow-none print-break-inside-avoid">
-        <h2 class="text-lg font-bold text-slate-900 mb-4">Domain Mastery Breakdown</h2>
-        <div id="report-domains" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <!-- Populated dynamically -->
-        </div>
-      </div>
-
-      <!-- Question-by-Question Review -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 print-shadow-none">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-          <h2 class="text-lg font-bold text-slate-900">Question-by-Question Review</h2>
-          <div class="flex items-center gap-2 no-print">
-            <button onclick="filterReview('all')" id="filter-all" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white cursor-pointer">All</button>
-            <button onclick="filterReview('incorrect')" id="filter-incorrect" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Incorrect</button>
-            <button onclick="filterReview('flagged')" id="filter-flagged" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Flagged</button>
-          </div>
-        </div>
-
-        <div id="report-review-list" class="space-y-4">
-          <!-- Populated dynamically -->
-        </div>
-      </div>
-
-      <div class="text-center pb-8 no-print">
-        <button
-          onclick="location.reload()"
-          class="px-6 py-2.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-sm transition cursor-pointer"
-        >
-          Take Another Practice Test
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODALS: REFERENCE SHEET & DIRECTIONS                                  -->
-  <!-- ===================================================================== -->
-
-  <!-- Official PSAT/SAT Math Reference Sheet Modal -->
-  <div id="modal-reference" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
-      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
-        <h3 class="font-bold text-base">Reference Sheet</h3>
-        <button onclick="closeReferenceModal()" class="p-1 hover:bg-slate-700 rounded cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <div id="reference-content" class="p-6 overflow-y-auto space-y-6 text-sm text-slate-800">
-        <!-- 2D Geometry Grid -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-          <!-- Circle -->
-          <div class="p-3 rounded-xl border border-slate-200 flex flex-col items-center text-center">
-            <svg class="w-20 h-20 mb-2" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="36" fill="none" stroke="#1e293b" stroke-width="2"/>
-              <line x1="50" y1="50" x2="86" y2="50" stroke="#1d4ed8" stroke-width="2"/>
-              <circle cx="50" cy="50" r="2.5" fill="#1e293b"/>
-              <text x="65" y="45" font-size="12" font-style="italic" fill="#1d4ed8">r</text>
-            </svg>
-            <div class="text-xs font-medium">$A = \pi r^2$</div>
-            <div class="text-xs font-medium">$C = 2\pi r$</div>
-          </div>
-
-          <!-- Rectangle -->
-          <div class="p-3 rounded-xl border border-slate-200 flex flex-col items-center text-center">
-            <svg class="w-20 h-20 mb-2" viewBox="0 0 100 100">
-              <rect x="14" y="26" width="72" height="46" fill="none" stroke="#1e293b" stroke-width="2"/>
-              <text x="48" y="85" font-size="12" font-style="italic" fill="#1e293b">l</text>
-              <text x="3" y="54" font-size="12" font-style="italic" fill="#1e293b">w</text>
-            </svg>
-            <div class="text-xs font-medium">$A = lw$</div>
-          </div>
-
-          <!-- Triangle -->
-          <div class="p-3 rounded-xl border border-slate-200 flex flex-col items-center text-center">
-            <svg class="w-20 h-20 mb-2" viewBox="0 0 100 100">
-              <polygon points="15,78 85,78 45,20" fill="none" stroke="#1e293b" stroke-width="2"/>
-              <line x1="45" y1="20" x2="45" y2="78" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="3,3"/>
-              <text x="49" y="56" font-size="12" font-style="italic" fill="#1d4ed8">h</text>
-              <text x="47" y="92" font-size="12" font-style="italic" fill="#1e293b">b</text>
-            </svg>
-            <div class="text-xs font-medium">$A = \frac{1}{2}bh$</div>
-          </div>
-
-          <!-- Pythagorean Theorem -->
-          <div class="p-3 rounded-xl border border-slate-200 flex flex-col items-center text-center">
-            <svg class="w-20 h-20 mb-2" viewBox="0 0 100 100">
-              <polygon points="18,78 82,78 18,22" fill="none" stroke="#1e293b" stroke-width="2"/>
-              <rect x="18" y="68" width="10" height="10" fill="none" stroke="#1e293b" stroke-width="1.5"/>
-              <text x="8" y="54" font-size="12" font-style="italic" fill="#1e293b">a</text>
-              <text x="48" y="92" font-size="12" font-style="italic" fill="#1e293b">b</text>
-              <text x="54" y="46" font-size="12" font-style="italic" fill="#1d4ed8">c</text>
-            </svg>
-            <div class="text-xs font-medium">$c^2 = a^2 + b^2$</div>
-          </div>
-
-          <!-- 30-60-90 Triangle -->
-          <div class="p-3 rounded-xl border border-slate-200 flex flex-col items-center text-center">
-            <svg class="w-20 h-20 mb-2" viewBox="0 0 100 100">
-              <polygon points="18,78 82,78 18,20" fill="none" stroke="#1e293b" stroke-width="2"/>
-              <rect x="18" y="68" width="10" height="10" fill="none" stroke="#1e293b" stroke-width="1.5"/>
-              <text x="23" y="42" font-size="9" fill="#1e293b">30°</text>
-              <text x="58" y="74" font-size="9" fill="#1e293b">60°</text>
-              <text x="45" y="92" font-size="11" font-style="italic" fill="#1e293b">x</text>
-              <text x="52" y="45" font-size="11" font-style="italic" fill="#1d4ed8">2x</text>
-            </svg>
-            <div class="text-xs font-medium">Sides: $x,\ x\sqrt{3},\ 2x$</div>
-          </div>
-
-          <!-- 45-45-90 Triangle -->
-          <div class="p-3 rounded-xl border border-slate-200 flex flex-col items-center text-center">
-            <svg class="w-20 h-20 mb-2" viewBox="0 0 100 100">
-              <polygon points="20,78 78,78 20,20" fill="none" stroke="#1e293b" stroke-width="2"/>
-              <rect x="20" y="68" width="10" height="10" fill="none" stroke="#1e293b" stroke-width="1.5"/>
-              <text x="25" y="42" font-size="9" fill="#1e293b">45°</text>
-              <text x="54" y="74" font-size="9" fill="#1e293b">45°</text>
-              <text x="10" y="52" font-size="11" font-style="italic" fill="#1e293b">s</text>
-              <text x="46" y="92" font-size="11" font-style="italic" fill="#1e293b">s</text>
-            </svg>
-            <div class="text-xs font-medium">Sides: $s,\ s,\ s\sqrt{2}$</div>
-          </div>
-        </div>
-
-        <!-- 3D Volume Formulas -->
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-          <h4 class="font-bold text-slate-900 mb-3 text-xs uppercase tracking-wider">Volume Formulas</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-            <div><strong>Rectangular Prism:</strong> $V = lwh$</div>
-            <div><strong>Right Circular Cylinder:</strong> $V = \pi r^2 h$</div>
-            <div><strong>Sphere:</strong> $V = \frac{4}{3}\pi r^3$</div>
-            <div><strong>Right Circular Cone:</strong> $V = \frac{1}{3}\pi r^2 h$</div>
-            <div><strong>Rectangular Pyramid:</strong> $V = \frac{1}{3}lwh$</div>
-          </div>
-        </div>
-
-        <!-- Additional Facts -->
-        <div class="text-xs text-slate-600 space-y-1.5 border-t border-slate-200 pt-4">
-          <p>• The number of degrees of arc in a circle is $360$.</p>
-          <p>• The number of radians of arc in a circle is $2\pi$.</p>
-          <p>• The sum of the measures in degrees of the angles of a triangle is $180$.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Directions Modal -->
-  <div id="modal-directions" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden">
-      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
-        <h3 class="font-bold text-base">Math Section Directions</h3>
-        <button onclick="closeDirectionsModal()" class="p-1 hover:bg-slate-700 rounded cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="p-6 text-sm text-slate-700 space-y-3 leading-relaxed">
-        <p>The questions in this section address a number of important math skills. Use of a calculator is permitted for all questions.</p>
-        <p>Unless otherwise indicated:</p>
-        <ul class="list-disc pl-5 space-y-1.5">
-          <li>All variables and expressions represent real numbers.</li>
-          <li>Figures provided are drawn to scale.</li>
-          <li>All figures lie in a plane.</li>
-          <li>The domain of a given function $f$ is the set of all real numbers $x$ for which $f(x)$ is a real number.</li>
+      <div class="front-rules">
+        <h3>Before You Begin</h3>
+        <ul>
+          <li><strong>Adaptive Testing:</strong> Your performance on Module 1 determines whether you receive the Upper or Standard difficulty set for Module 2.</li>
+          <li><strong>Question Types:</strong> Each module includes multiple-choice questions and student-produced response (grid-in) questions.</li>
+          <li><strong>Tools Allowed:</strong> You may use the built-in <strong>Desmos Graphing Calculator</strong> and the <strong>Reference Sheet</strong> on every question.</li>
+          <li><strong>Navigation:</strong> You can move freely within a module, eliminate answer choices, and flag questions for review. Once a module ends, you cannot return to it.</li>
         </ul>
       </div>
+
+      <div class="front-form">
+        <div class="field-group">
+          <label for="student-name">Student Name</label>
+          <input type="text" id="student-name" placeholder="Enter student's name" />
+        </div>
+        <div class="field-group">
+          <label for="timer-mode">Timing Mode</label>
+          <select id="timer-mode">
+            <option value="timed">Standard Timed (35 min / module)</option>
+            <option value="untimed">Untimed Practice</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="showDirections(1)">Continue to Module 1 →</button>
+      </div>
     </div>
+  </main>
+</section>
+
+<!-- ==================== 2. MODULE DIRECTIONS SCREEN ==================== -->
+<section id="directions-screen" class="hidden">
+  <div class="dir-card">
+    <h2 id="dir-heading">Section 2, Module 1: Math</h2>
+    <div class="dir-sub" id="dir-subheading">35 MINUTES • 22 QUESTIONS</div>
+    <div class="dir-text">
+      <p><strong>DIRECTIONS:</strong> The questions in this section address a number of important math skills. Use of a calculator is permitted for all questions.</p>
+      <p><strong>NOTES:</strong> Unless otherwise indicated, all variables and expressions represent real numbers. Figures provided are drawn to scale. All figures lie in a plane. The domain of a given function $f$ is the set of all real numbers $x$ for which $f(x)$ is a real number.</p>
+      <p>For <strong>multiple-choice questions</strong>, solve each problem and choose the correct answer from the choices provided. For <strong>student-produced response questions</strong>, enter your answer in the box provided.</p>
+    </div>
+    <button class="btn-primary" onclick="beginModule()">Start Module</button>
   </div>
+</section>
 
-  <!-- ===================================================================== -->
-  <!-- APPLICATION JAVASCRIPT & QUESTION BANK                                -->
-  <!-- ===================================================================== -->
-  <script>
-    /**
-     * =========================================================================
-     * TUTOR-EDITABLE QUESTION BANK (24 Mathematically Verified Questions)
-     * =========================================================================
-     * Structure:
-     * - module1: 8 questions (6 MCQ, 2 SPR)
-     * - module2_hard: 8 harder questions (routed if Module 1 score >= 75%)
-     * - module2_standard: 8 standard questions (routed if Module 1 score < 75%)
-     *
-     * Domains:
-     * "Algebra" | "Advanced Math" | "Problem-Solving & Data Analysis" | "Geometry & Trigonometry"
-     */
-    const QUESTION_BANK = {
-      module1: [
-        {
-          id: "M1-Q1",
-          domain: "Algebra",
-          type: "mcq",
-          prompt: "If $4(x - 3) + 2x = 30$, what is the value of $x$?",
-          options: { A: "$3$", B: "$5$", C: "$7$", D: "$9$" },
-          answer: "C",
-          explanation: "Distribute $4$ to get $4x - 12 + 2x = 30$. Combine like terms: $6x - 12 = 30$. Add $12$ to both sides: $6x = 42$. Divide by $6$ to find $x = 7$."
-        },
-        {
-          id: "M1-Q2",
-          domain: "Problem-Solving & Data Analysis",
-          type: "mcq",
-          prompt: "A bookstore sells hardcover books for $\\$18$ each and paperback books for $\\$10$ each. Last Tuesday, the store sold a total of $45$ books and collected $\\$610$ in revenue. How many hardcover books were sold?",
-          options: { A: "$15$", B: "$20$", C: "$25$", D: "$30$" },
-          answer: "B",
-          explanation: "Let $h$ be the number of hardcover books and $p$ be the number of paperbacks. Then $h + p = 45 \\implies p = 45 - h$. Substitute into the revenue equation: $18h + 10(45 - h) = 610 \\implies 8h + 450 = 610 \\implies 8h = 160 \\implies h = 20$."
-        },
-        {
-          id: "M1-Q3",
-          domain: "Advanced Math",
-          type: "mcq",
-          prompt: "Which of the following expressions is equivalent to $(3x^2 - 5x + 2) - (x^2 + 4x - 6)$?",
-          options: {
-            A: "$2x^2 - x - 4$",
-            B: "$2x^2 - 9x - 4$",
-            C: "$2x^2 - 9x + 8$",
-            D: "$4x^2 - x - 4$"
-          },
-          answer: "C",
-          explanation: "Distribute the negative sign to the second polynomial: $3x^2 - 5x + 2 - x^2 - 4x + 6$. Combine like terms: $(3x^2 - x^2) + (-5x - 4x) + (2 + 6) = 2x^2 - 9x + 8$."
-        },
-        {
-          id: "M1-Q4",
-          domain: "Geometry & Trigonometry",
-          type: "spr",
-          prompt: "In a right triangle, the lengths of the two legs are $6$ and $8$. What is the length of the hypotenuse?",
-          answer: ["10"],
-          explanation: "By the Pythagorean theorem, $c^2 = a^2 + b^2 = 6^2 + 8^2 = 36 + 64 = 100$. Taking the positive square root gives $c = 10$."
-        },
-        {
-          id: "M1-Q5",
-          domain: "Algebra",
-          type: "mcq",
-          prompt: "Line $k$ passes through the points $(2, 5)$ and $(6, 17)$ in the $xy$-plane. What is the $y$-intercept of line $k$?",
-          options: { A: "$(0, -1)$", B: "$(0, 1)$", C: "$(0, 3)$", D: "$(0, -3)$" },
-          answer: "A",
-          explanation: "First, find the slope: $m = \\frac{17 - 5}{6 - 2} = \\frac{12}{4} = 3$. Using point-slope form with $(2, 5)$: $y - 5 = 3(x - 2) \\implies y = 3x - 1$. The $y$-intercept is $(0, -1)$."
-        },
-        {
-          id: "M1-Q6",
-          domain: "Problem-Solving & Data Analysis",
-          type: "mcq",
-          prompt: "The price of a jacket was $\\$80$. During a weekend sale, the price was reduced by $25\\%$. After the sale, the discounted price was increased by $20\\%$. What is the final price of the jacket?",
-          options: { A: "$\\$68$", B: "$\\$72$", C: "$\\$75$", D: "$\\$76$" },
-          answer: "B",
-          explanation: "After a $25\\%$ reduction, the price is $80 \\times 0.75 = \\$60$. Increasing $\\$60$ by $20\\%$ gives $60 \\times 1.20 = \\$72$."
-        },
-        {
-          id: "M1-Q7",
-          domain: "Advanced Math",
-          type: "spr",
-          prompt: "The function $f$ is defined by $f(x) = x^2 - 6x + 11$. What is the minimum value of $f(x)$?",
-          answer: ["2"],
-          explanation: "The parabola opens upward, so its minimum occurs at the vertex $x = -\\frac{b}{2a} = -\\frac{-6}{2(1)} = 3$. Evaluating $f(3) = 3^2 - 6(3) + 11 = 9 - 18 + 11 = 2$."
-        },
-        {
-          id: "M1-Q8",
-          domain: "Geometry & Trigonometry",
-          type: "mcq",
-          prompt: "A circle in the $xy$-plane has center $(3, -4)$ and a radius of $5$. Which of the following is an equation of the circle?",
-          options: {
-            A: "$(x - 3)^2 + (y + 4)^2 = 5$",
-            B: "$(x + 3)^2 + (y - 4)^2 = 25$",
-            C: "$(x - 3)^2 + (y + 4)^2 = 25$",
-            D: "$(x + 3)^2 + (y - 4)^2 = 5$"
-          },
-          answer: "C",
-          explanation: "The standard equation of a circle with center $(h, k)$ and radius $r$ is $(x - h)^2 + (y - k)^2 = r^2$. Substituting $(3, -4)$ and $r = 5$ gives $(x - 3)^2 + (y + 4)^2 = 25$."
-        }
-      ],
+<!-- ==================== 3. EXAM SCREEN ==================== -->
+<section id="exam-screen" class="hidden">
+  <header class="exam-header">
+    <div class="header-left">
+      <div class="module-title" id="hdr-module-title">Section 2, Module 1: Math</div>
+      <button class="dir-toggle" onclick="toggleDirModal()">Directions ▾</button>
+    </div>
+    <div class="header-center">
+      <div class="timer-display" id="timer-display">35:00</div>
+      <button class="timer-hide-btn" id="timer-hide-btn" onclick="toggleTimerVisibility()">Hide</button>
+    </div>
+    <div class="header-right">
+      <button class="tool-btn" id="btn-calc" onclick="toggleFloat('calc-win')">🖩 Calculator</button>
+      <button class="tool-btn" id="btn-ref" onclick="toggleFloat('ref-win')">📐 Reference</button>
+    </div>
+  </header>
+  <div class="bb-dashed-bar"></div>
 
-      module2_hard: [
-        {
-          id: "M2H-Q1",
-          domain: "Algebra",
-          type: "mcq",
-          prompt: "In the system of equations below, $a$ is a constant. If the system has no solution, what is the value of $a$? $$\\begin{cases} 3x - 4y = 12 \\\\ ax + 8y = 10 \\end{cases}$$",
-          options: { A: "$-6$", B: "$-3$", C: "$3$", D: "$6$" },
-          answer: "A",
-          explanation: "For a linear system to have no solution, the lines must be parallel with different $y$-intercepts. Thus, the ratios of the $x$ and $y$ coefficients must be equal: $\\frac{a}{3} = \\frac{8}{-4} = -2 \\implies a = -6$. Since $\\frac{10}{12} \\neq -2$, the lines are distinct and parallel."
-        },
-        {
-          id: "M2H-Q2",
-          domain: "Advanced Math",
-          type: "mcq",
-          prompt: "The quadratic equation $2x^2 + kx + 8 = 0$, where $k$ is a positive constant, has exactly one real solution. What is the value of $k$?",
-          options: { A: "$4$", B: "$8$", C: "$16$", D: "$32$" },
-          answer: "B",
-          explanation: "A quadratic equation has exactly one real solution when its discriminant $b^2 - 4ac = 0$. Here, $k^2 - 4(2)(8) = 0 \\implies k^2 = 64$. Because $k$ is positive, $k = 8$."
-        },
-        {
-          id: "M2H-Q3",
-          domain: "Problem-Solving & Data Analysis",
-          type: "mcq",
-          prompt: "A population of bacteria doubles every $3$ hours. If the initial population is $500$, which function $P(t)$ models the population after $t$ hours?",
-          options: {
-            A: "$P(t) = 500(2)^{3t}$",
-            B: "$P(t) = 500(2)^{t/3}$",
-            C: "$P(t) = 500(3)^{t/2}$",
-            D: "$P(t) = 500 + 2^{t/3}$"
-          },
-          answer: "B",
-          explanation: "Exponential growth with initial value $500$ and doubling period $3$ hours is modeled by $P(t) = 500(2)^{t/3}$. At $t = 3$, $P(3) = 500(2)^1 = 1000$."
-        },
-        {
-          id: "M2H-Q4",
-          domain: "Geometry & Trigonometry",
-          type: "spr",
-          prompt: "In right triangle $ABC$, angle $B$ is $90^\\circ$ and $\\sin(A) = \\frac{5}{13}$. What is the value of $\\cos(C)$?",
-          answer: ["5/13", "0.3846", ".3846", "0.385", ".385"],
-          explanation: "In right triangle $ABC$ with $\\angle B = 90^\\circ$, angles $A$ and $C$ are complementary ($A + C = 90^\\circ$). By the cofunction identity, $\\cos(C) = \\sin(A) = \\frac{5}{13}$."
-        },
-        {
-          id: "M2H-Q5",
-          domain: "Advanced Math",
-          type: "mcq",
-          prompt: "If $\\frac{x^2 - 9}{x - 3} = 11$ and $x \\neq 3$, what is the value of $x$?",
-          options: { A: "$5$", B: "$8$", C: "$11$", D: "$14$" },
-          answer: "B",
-          explanation: "Factor the numerator as a difference of squares: $\\frac{(x - 3)(x + 3)}{x - 3} = 11$. Since $x \\neq 3$, cancel $(x - 3)$ to get $x + 3 = 11 \\implies x = 8$."
-        },
-        {
-          id: "M2H-Q6",
-          domain: "Problem-Solving & Data Analysis",
-          type: "mcq",
-          prompt: "The mean of a set of $5$ numbers is $14$. When a sixth number is added to the set, the mean increases to $16$. What is the sixth number?",
-          options: { A: "$18$", B: "$22$", C: "$26$", D: "$30$" },
-          answer: "C",
-          explanation: "The sum of the original $5$ numbers is $5 \\times 14 = 70$. The sum of all $6$ numbers is $6 \\times 16 = 96$. Therefore, the sixth number is $96 - 70 = 26$."
-        },
-        {
-          id: "M2H-Q7",
-          domain: "Algebra",
-          type: "spr",
-          prompt: "Line $m$ is perpendicular to the line $2x + 3y = 12$ and passes through the point $(4, 1)$. What is the $y$-coordinate of the $y$-intercept of line $m$?",
-          answer: ["-5"],
-          explanation: "Rewrite $2x + 3y = 12$ as $y = -\\frac{2}{3}x + 4$, which has slope $-\\frac{2}{3}$. A perpendicular line has the negative reciprocal slope $\\frac{3}{2}$. Using $(4, 1)$: $y - 1 = \\frac{3}{2}(x - 4) \\implies y = \\frac{3}{2}x - 5$. The $y$-intercept is $-5$."
-        },
-        {
-          id: "M2H-Q8",
-          domain: "Geometry & Trigonometry",
-          type: "mcq",
-          prompt: "A right circular cylinder has a volume of $72\\pi$ cubic centimeters and a height of $8$ centimeters. What is the radius of the cylinder, in centimeters?",
-          options: { A: "$3$", B: "$4.5$", C: "$6$", D: "$9$" },
-          answer: "A",
-          explanation: "Using $V = \\pi r^2 h$, substitute $V = 72\\pi$ and $h = 8$: $72\\pi = \\pi r^2 (8) \\implies r^2 = 9 \\implies r = 3$."
-        }
-      ],
+  <main class="exam-main" id="exam-main"></main>
 
-      module2_standard: [
-        {
-          id: "M2S-Q1",
-          domain: "Algebra",
-          type: "mcq",
-          prompt: "If $5x - 7 = 23$, what is the value of $2x + 1$?",
-          options: { A: "$6$", B: "$11$", C: "$13$", D: "$15$" },
-          answer: "C",
-          explanation: "Solve for $x$: $5x = 30 \\implies x = 6$. Substitute $x = 6$ into $2x + 1$: $2(6) + 1 = 13$."
-        },
-        {
-          id: "M2S-Q2",
-          domain: "Problem-Solving & Data Analysis",
-          type: "mcq",
-          prompt: "A car travels $180$ miles in $3$ hours at a constant speed. At this same speed, how many miles will the car travel in $5$ hours?",
-          options: { A: "$240$", B: "$270$", C: "$300$", D: "$360$" },
-          answer: "C",
-          explanation: "The car's speed is $\\frac{180\\text{ miles}}{3\\text{ hours}} = 60\\text{ mph}$. In $5$ hours, it travels $60 \\times 5 = 300$ miles."
-        },
-        {
-          id: "M2S-Q3",
-          domain: "Advanced Math",
-          type: "mcq",
-          prompt: "What are the solutions to the equation $(x - 4)(x + 7) = 0$?",
-          options: {
-            A: "$x = -4$ and $x = 7$",
-            B: "$x = 4$ and $x = -7$",
-            C: "$x = 4$ and $x = 7$",
-            D: "$x = -4$ and $x = -7$"
-          },
-          answer: "B",
-          explanation: "By the zero-product property, set each factor equal to zero: $x - 4 = 0 \\implies x = 4$, and $x + 7 = 0 \\implies x = -7$."
-        },
-        {
-          id: "M2S-Q4",
-          domain: "Geometry & Trigonometry",
-          type: "spr",
-          prompt: "In a triangle, two of the interior angles measure $48^\\circ$ and $67^\\circ$. What is the measure, in degrees, of the third interior angle?",
-          answer: ["65"],
-          explanation: "The sum of the interior angles of a triangle is $180^\\circ$. Thus, the third angle is $180 - (48 + 67) = 180 - 115 = 65^\\circ$."
-        },
-        {
-          id: "M2S-Q5",
-          domain: "Algebra",
-          type: "mcq",
-          prompt: "Which of the following values of $x$ satisfies the inequality $3x + 4 > 19$?",
-          options: { A: "$3$", B: "$4$", C: "$5$", D: "$6$" },
-          answer: "D",
-          explanation: "Subtract $4$ from both sides: $3x > 15$. Divide by $3$: $x > 5$. Among the choices, only $6$ is strictly greater than $5$."
-        },
-        {
-          id: "M2S-Q6",
-          domain: "Problem-Solving & Data Analysis",
-          type: "mcq",
-          prompt: "A bag contains $4$ red marbles, $6$ blue marbles, and $10$ green marbles. If one marble is selected at random, what is the probability that it is blue?",
-          options: { A: "$\\frac{1}{5}$", B: "$\\frac{3}{10}$", C: "$\\frac{1}{2}$", D: "$\\frac{3}{5}$" },
-          answer: "B",
-          explanation: "There are $4 + 6 + 10 = 20$ marbles in total. The probability of selecting a blue marble is $\\frac{6}{20} = \\frac{3}{10}$."
-        },
-        {
-          id: "M2S-Q7",
-          domain: "Advanced Math",
-          type: "spr",
-          prompt: "If $g(x) = 2x^2 - 5$, what is the value of $g(3)$?",
-          answer: ["13"],
-          explanation: "Substitute $x = 3$ into $g(x)$: $g(3) = 2(3)^2 - 5 = 2(9) - 5 = 18 - 5 = 13$."
-        },
-        {
-          id: "M2S-Q8",
-          domain: "Geometry & Trigonometry",
-          type: "mcq",
-          prompt: "A rectangle has a length of $12$ inches and a width of $5$ inches. What is the perimeter of the rectangle, in inches?",
-          options: { A: "$17$", B: "$34$", C: "$60$", D: "$68$" },
-          answer: "B",
-          explanation: "The perimeter of a rectangle is $P = 2(l + w) = 2(12 + 5) = 2(17) = 34$ inches."
-        }
-      ]
-    };
+  <div class="bb-dashed-bar"></div>
+  <footer class="exam-footer">
+    <div class="footer-name" id="ftr-student-name">Student</div>
+    <button class="nav-trigger" id="nav-trigger" onclick="toggleNavPopover()">Question 1 of 22 ▴</button>
+    <div class="footer-right">
+      <button class="btn-outline" id="btn-back" onclick="prevQuestion()">Back</button>
+      <button class="btn-primary" id="btn-next" onclick="nextQuestion()">Next</button>
+    </div>
+  </footer>
+</section>
 
-    // =========================================================================
-    // APPLICATION STATE
-    // =========================================================================
-    const state = {
-      studentName: "",
-      timingMode: "timed", // "timed" | "untimed"
-      currentModule: 1, // 1 or 2
-      module2Path: null, // "hard" | "standard"
-      questions: [],
-      currentIndex: 0,
-      inCheckWork: false,
-      eliminatorMode: false,
-      timerHidden: false,
-      calculatorOpen: false,
-      calculatorExpanded: false,
-      desmosLoaded: false,
+<!-- Directions Popover -->
+<div id="dir-modal" class="dir-modal hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+    <strong>Math Directions</strong>
+    <button onclick="toggleDirModal()" style="border:none;background:none;font-size:16px;cursor:pointer;">✕</button>
+  </div>
+  <p>Calculator is permitted for all questions. Variables represent real numbers. Figures are drawn to scale unless otherwise indicated. Enter fractions, decimals, or integers for student-produced responses.</p>
+</div>
 
-      // Per-question tracking keyed by question ID
-      responses: {},     // { [qId]: "A" | "10" }
-      flagged: {},       // { [qId]: true }
-      eliminated: {},    // { [qId]: { A: true, B: false } }
-      timeSpent: {},     // { [qId]: seconds }
+<!-- Question Navigator Popover -->
+<div id="nav-popover" class="nav-popover hidden">
+  <div class="nav-pop-head">
+    <strong id="nav-pop-title">Section 2, Module 1: Math</strong>
+    <button onclick="toggleNavPopover()" style="border:none;background:none;font-size:16px;cursor:pointer;">✕</button>
+  </div>
+  <div class="nav-legend">
+    <span>■ Answered</span>
+    <span>⬜ Unanswered</span>
+    <span>⚑ For Review</span>
+  </div>
+  <div class="nav-grid" id="nav-grid"></div>
+  <div style="text-align:center;">
+    <button class="btn-outline" onclick="openCheckWork()">Go to Review Page</button>
+  </div>
+</div>
 
-      // Timers
-      moduleTimeLeft: 35 * 60, // 35 min in seconds
-      timerInterval: null,
-      questionStartTime: null,
+<!-- Draggable Desmos Calculator -->
+<div id="calc-win" class="float-win hidden">
+  <div class="float-bar" onmousedown="startDrag(event, 'calc-win')">
+    <span>Graphing Calculator (Desmos)</span>
+    <button onclick="toggleFloat('calc-win')">✕</button>
+  </div>
+  <div class="float-body">
+    <iframe src="https://www.desmos.com/testing/cb-sat-ap/graphing" title="Desmos Graphing Calculator"></iframe>
+  </div>
+</div>
 
-      // Final compiled results for report & export
-      completedResults: null
-    };
+<!-- Draggable Reference Sheet -->
+<div id="ref-win" class="float-win hidden" style="right:60px;width:500px;height:520px;">
+  <div class="float-bar" onmousedown="startDrag(event, 'ref-win')">
+    <span>Reference Sheet</span>
+    <button onclick="toggleFloat('ref-win')">✕</button>
+  </div>
+  <div class="float-body" style="padding:18px;font-size:14px;line-height:1.7;">
+    <h4 style="margin-bottom:10px;color:var(--cb-navy);">Geometry & Trigonometry Formulas</h4>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+      <div style="border:1px solid #ddd;padding:10px;border-radius:6px;">
+        <strong>Circle</strong><br>$A = \pi r^2$<br>$C = 2\pi r$
+      </div>
+      <div style="border:1px solid #ddd;padding:10px;border-radius:6px;">
+        <strong>Rectangle / Triangle</strong><br>$A = \ell w$<br>$A = \frac{1}{2}bh$
+      </div>
+      <div style="border:1px solid #ddd;padding:10px;border-radius:6px;">
+        <strong>Pythagorean Theorem</strong><br>$c^2 = a^2 + b^2$
+      </div>
+      <div style="border:1px solid #ddd;padding:10px;border-radius:6px;">
+        <strong>Special Right Triangles</strong><br>$30^\circ\text{-}60^\circ\text{-}90^\circ: x, x\sqrt{3}, 2x$<br>$45^\circ\text{-}45^\circ\text{-}90^\circ: s, s, s\sqrt{2}$
+      </div>
+      <div style="border:1px solid #ddd;padding:10px;border-radius:6px;">
+        <strong>Rectangular Prism</strong><br>$V = \ell w h$
+      </div>
+      <div style="border:1px solid #ddd;padding:10px;border-radius:6px;">
+        <strong>Right Circular Cylinder</strong><br>$V = \pi r^2 h$
+      </div>
+      <div style="border:1px solid #ddd;padding:10px;border-radius:6px;">
+        <strong>Sphere</strong><br>$V = \frac{4}{3}\pi r^3$
+      </div>
+      <div style="border:1px solid #ddd;padding:10px;border-radius:6px;">
+        <strong>Cone / Pyramid</strong><br>$V = \frac{1}{3}\pi r^2 h$<br>$V = \frac{1}{3}\ell w h$
+      </div>
+    </div>
+    <p>• The number of degrees of arc in a circle is $360$.<br>
+       • The number of radians of arc in a circle is $2\pi$.<br>
+       • The sum of the measures in degrees of the angles of a triangle is $180$.</p>
+  </div>
+</div>
 
-    // =========================================================================
-    // UTILITY: KATEX RENDERER
-    // =========================================================================
-    function renderMathIn(element) {
-      if (typeof renderMathInElement === "function" && element) {
-        renderMathInElement(element, {
-          delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "$", right: "$", display: false }
-          ],
-          throwOnError: false
-        });
-      }
-    }
+<!-- ==================== 4. DIAGNOSTIC SCORE REPORT ==================== -->
+<section id="report-screen" class="hidden">
+  <div class="report-wrap" id="report-content"></div>
+</section>
 
-    // =========================================================================
-    // START SCREEN LOGIC
-    // =========================================================================
-    function selectTimingMode(mode) {
-      state.timingMode = mode;
-      const timedCard = document.getElementById("mode-timed-card");
-      const untimedCard = document.getElementById("mode-untimed-card");
-      const timedDot = document.getElementById("mode-timed-dot");
-      const untimedDot = document.getElementById("mode-untimed-dot");
+<script>
+// ================= SVG & TABLE VISUAL HELPERS =================
+const VISUALS = {
+  parallel: `<svg width="260" height="140" viewBox="0 0 260 140"><line x1="20" y1="40" x2="240" y2="40" stroke="#111" stroke-width="2"/><line x1="20" y1="100" x2="240" y2="100" stroke="#111" stroke-width="2"/><line x1="75" y1="10" x2="185" y2="130" stroke="#111" stroke-width="2"/><text x="15" y="34" font-size="13" font-style="italic">m</text><text x="15" y="94" font-size="13" font-style="italic">n</text><text x="115" y="34" font-size="13">115°</text><text x="165" y="94" font-size="13" font-style="italic">x°</text></svg>`,
+  rightTri: `<svg width="220" height="140" viewBox="0 0 220 140"><polygon points="40,115 180,115 40,25" fill="none" stroke="#111" stroke-width="2"/><rect x="40" y="103" width="12" height="12" fill="none" stroke="#111" stroke-width="1.5"/><text x="20" y="75" font-size="14">6</text><text x="105" y="133" font-size="14">8</text></svg>`,
+  scatter: `<svg width="280" height="175" viewBox="0 0 280 175"><line x1="40" y1="150" x2="260" y2="150" stroke="#222" stroke-width="1.5"/><line x1="40" y1="150" x2="40" y2="15" stroke="#222" stroke-width="1.5"/><line x1="40" y1="130" x2="245" y2="35" stroke="#324dc7" stroke-width="2" stroke-dasharray="5,3"/><circle cx="75" cy="118" r="3.5" fill="#111"/><circle cx="115" cy="94" r="3.5" fill="#111"/><circle cx="155" cy="82" r="3.5" fill="#111"/><circle cx="195" cy="46" r="4" fill="#c62828"/><text x="202" y="44" font-size="11" fill="#c62828">(20, 46)</text><text x="135" y="169" font-size="12">x</text><text x="20" y="85" font-size="12">y</text></svg>`,
+  twoWay: `<table class="q-data-table"><tr><th></th><th>Spanish</th><th>French</th><th>Total</th></tr><tr><th>Grade 10</th><td>28</td><td>12</td><td>40</td></tr><tr><th>Grade 11</th><td>32</td><td>28</td><td>60</td></tr><tr><th>Total</th><td>60</td><td>40</td><td>100</td></tr></table>`
+};
 
-      if (mode === "timed") {
-        timedCard.className = "relative flex items-center p-3.5 rounded-xl border-2 border-blue-700 bg-blue-50/40 cursor-pointer transition";
-        timedDot.className = "w-4 h-4 rounded-full border-4 border-blue-700 bg-white";
-        untimedCard.className = "relative flex items-center p-3.5 rounded-xl border-2 border-slate-200 bg-white cursor-pointer hover:border-slate-300 transition";
-        untimedDot.className = "w-4 h-4 rounded-full border-2 border-slate-300 bg-white";
-      } else {
-        untimedCard.className = "relative flex items-center p-3.5 rounded-xl border-2 border-blue-700 bg-blue-50/40 cursor-pointer transition";
-        untimedDot.className = "w-4 h-4 rounded-full border-4 border-blue-700 bg-white";
-        timedCard.className = "relative flex items-center p-3.5 rounded-xl border-2 border-slate-200 bg-white cursor-pointer hover:border-slate-300 transition";
-        timedDot.className = "w-4 h-4 rounded-full border-2 border-slate-300 bg-white";
-      }
-    }
+// ================= 66-QUESTION ADAPTIVE PSAT MATH BANK =================
+// Domains: Algebra, Advanced Math, Problem-Solving & Data Analysis, Geometry & Trigonometry
+const BANK = {
+  m1: [
+    { d:"Algebra", t:"mcq", q:"If $3x + 7 = 22$, what is the value of $6x - 4$?", o:["$18$","$26$","$30$","$34$"], a:"B", e:"$3x = 15 \\implies x = 5$. Then $6(5) - 4 = 26$." },
+    { d:"Problem-Solving & Data Analysis", t:"mcq", q:"What is $15\\%$ of $240$?", o:["$24$","$30$","$36$","$42$"], a:"C", e:"$0.15 \\times 240 = 36$." },
+    { d:"Algebra", t:"mcq", q:"What is the $y$-intercept of the graph of $y = -2x + 9$ in the $xy$-plane?", o:["$(0, -2)$","$(0, 9)$","$(9, 0)$","$(-2, 9)$"], a:"B", e:"In $y = mx + b$, the $y$-intercept is $(0, b) = (0, 9)$." },
+    { d:"Advanced Math", t:"mcq", q:"The function $f$ is defined by $f(x) = x^2 - 4x + 7$. What is the value of $f(3)$?", o:["$4$","$7$","$10$","$28$"], a:"A", e:"$f(3) = 3^2 - 4(3) + 7 = 9 - 12 + 7 = 4$." },
+    { d:"Geometry & Trigonometry", t:"mcq", q:"In a triangle, two interior angles measure $42^\\circ$ and $68^\\circ$. What is the measure, in degrees, of the third interior angle?", o:["$60^\\circ$","$70^\\circ$","$80^\\circ$","$110^\\circ$"], a:"B", e:"$180^\\circ - (42^\\circ + 68^\\circ) = 70^\\circ$." },
+    { d:"Algebra", t:"spr", q:"What value of $x$ satisfies the equation $5(x - 2) = 3x + 6$?", a:["8"], e:"$5x - 10 = 3x + 6 \\implies 2x = 16 \\implies x = 8$." },
+    { d:"Problem-Solving & Data Analysis", t:"mcq", q:"What is the mean of the data set $12, 15, 18, 21, 24$?", o:["$15$","$17$","$18$","$20$"], a:"C", e:"Sum is $90$; $90 \\div 5 = 18$." },
+    { d:"Advanced Math", t:"mcq", q:"Which expression is equivalent to $(2x^2 + 3x - 5) - (x^2 - 4x + 2)$?", o:["$x^2 - x - 3$","$x^2 + 7x - 7$","$x^2 + 7x - 3$","$3x^2 - x - 7$"], a:"B", e:"Distribute the negative: $2x^2 - x^2 + 3x + 4x - 5 - 2 = x^2 + 7x - 7$." },
+    { d:"Algebra", t:"mcq", q:"If $x + y = 14$ and $x - y = 4$, what is the value of $xy$?", o:["$28$","$40$","$45$","$48$"], a:"C", e:"Adding gives $2x = 18 \\implies x = 9$, so $y = 5$. Thus $xy = 45$." },
+    { d:"Geometry & Trigonometry", t:"mcq", v:"parallel", q:"In the figure above, lines $m$ and $n$ are parallel. What is the value of $x$?", o:["$55$","$65$","$75$","$115$"], a:"B", e:"Consecutive interior angles are supplementary: $180 - 115 = 65$." },
+    { d:"Advanced Math", t:"spr", q:"If $2^{x+1} = 32$, what is the value of $x$?", a:["4"], e:"$32 = 2^5$, so $x + 1 = 5 \\implies x = 4$." },
+    { d:"Problem-Solving & Data Analysis", t:"mcq", v:"twoWay", q:"The table summarizes language enrollment for 100 students. If a Grade 10 student is selected at random, what is the probability the student is enrolled in French?", o:["$0.12$","$0.30$","$0.40$","$0.70$"], a:"B", e:"Out of 40 Grade 10 students, 12 take French: $12/40 = 0.30$." },
+    { d:"Algebra", t:"mcq", q:"Which equation defines the line passing through $(2, 5)$ and $(6, 13)$?", o:["$y = 2x + 1$","$y = 2x + 3$","$y = 4x - 3$","$y = \\frac{1}{2}x + 4$"], a:"A", e:"Slope $m = (13-5)/(6-2) = 2$. Using $(2,5)$: $5 = 2(2)+b \\implies b = 1$." },
+    { d:"Advanced Math", t:"mcq", q:"What is the positive solution to the equation $x^2 - 5x - 24 = 0$?", o:["$3$","$6$","$8$","$12$"], a:"C", e:"Factoring gives $(x - 8)(x + 3) = 0$, so the positive solution is $8$." },
+    { d:"Geometry & Trigonometry", t:"spr", v:"rightTri", q:"What is the perimeter of the right triangle shown above?", a:["24"], e:"Hypotenuse $= \\sqrt{6^2 + 8^2} = 10$. Perimeter $= 6 + 8 + 10 = 24$." },
+    { d:"Algebra", t:"mcq", q:"For what value of $k$ does the system $kx - 4y = 12$ and $6x - 8y = 20$ have no solution?", o:["$2$","$3$","$4$","$12$"], a:"B", e:"Parallel lines require $k/6 = -4/-8 = 1/2 \\implies k = 3$." },
+    { d:"Problem-Solving & Data Analysis", t:"mcq", v:"scatter", q:"The line of best fit shown has equation $y = 1.5x + 10$. For the data point at $x = 20$, how much greater is the actual $y$-value than the predicted $y$-value?", o:["$4$","$6$","$8$","$10$"], a:"B", e:"Predicted $y = 1.5(20) + 10 = 40$. Actual is $46$, so $46 - 40 = 6$." },
+    { d:"Advanced Math", t:"spr", q:"The equation $x^2 - 10x + c = 0$ has exactly one real solution. What is the value of $c$?", a:["25"], e:"Discriminant $b^2 - 4ac = 0 \\implies 100 - 4c = 0 \\implies c = 25$." },
+    { d:"Algebra", t:"mcq", q:"What is the least integer value of $x$ that satisfies $4x - 7 > 2x + 5$?", o:["$5$","$6$","$7$","$8$"], a:"C", e:"$2x > 12 \\implies x > 6$. The least integer greater than $6$ is $7$." },
+    { d:"Advanced Math", t:"mcq", q:"The value of a machine after $t$ years is modeled by $V(t) = 800(0.85)^t$. Which statement best interprets $0.85$?", o:["The value increases by $85\\%$ each year.","The value decreases by $85\\%$ each year.","The value decreases by $15\\%$ each year.","The initial value is $\\$85$."], a:"C", e:"A factor of $0.85 = 1 - 0.15$ indicates a $15\\%$ annual decrease." },
+    { d:"Geometry & Trigonometry", t:"spr", q:"A circle in the $xy$-plane has equation $(x - 3)^2 + (y + 4)^2 = 49$. What is the length of the diameter of the circle?", a:["14"], e:"$r^2 = 49 \\implies r = 7$. Diameter $= 2r = 14$." },
+    { d:"Advanced Math", t:"spr", q:"The graph of $y = 2(x - 3)^2 - 8$ is shifted upward by $5$ units. What is the minimum $y$-value of the resulting graph?", a:["-3"], e:"Original minimum is $-8$. Shifting up $5$ gives $-8 + 5 = -3$." }
+  ],
+  m2_upper: [
+    { d:"Algebra", t:"mcq", q:"If $\\frac{2}{3}x - 4 = 10$, what is the value of $x$?", o:["$9$","$14$","$21$","$28$"], a:"C", e:"$\\frac{2}{3}x = 14 \\implies x = 14 \\cdot \\frac{3}{2} = 21$." },
+    { d:"Advanced Math", t:"mcq", q:"What is the solution to $\\sqrt{3x + 1} = 5$?", o:["$4$","$8$","$12$","$24$"], a:"B", e:"Squaring both sides: $3x + 1 = 25 \\implies 3x = 24 \\implies x = 8$." },
+    { d:"Problem-Solving & Data Analysis", t:"mcq", q:"A jacket's price increased by $20\\%$ and was then reduced by $20\\%$. Compared to the original price, the final price is:", o:["The same","$4\\%$ less","$4\\%$ greater","$20\\%$ less"], a:"B", e:"$1.20 \\times 0.80 = 0.96$, which is a $4\\%$ decrease." },
+    { d:"Algebra", t:"mcq", q:"Line $p$ is perpendicular to $y = \\frac{3}{4}x - 2$ and passes through $(0, 5)$. What is the equation of line $p$?", o:["$y = \\frac{4}{3}x + 5$","$y = -\\frac{4}{3}x + 5$","$y = -\\frac{3}{4}x + 5$","$y = -\\frac{4}{3}x - 2$"], a:"B", e:"Perpendicular slope is the negative reciprocal: $-4/3$, with $y$-intercept $5$." },
+    { d:"Geometry & Trigonometry", t:"mcq", q:"Triangles $ABC$ and $DEF$ are similar, with side lengths in the ratio $2:5$. If the area of $\\triangle ABC$ is $12$, what is the area of $\\triangle DEF$?", o:["$30$","$48$","$60$","$75$"], a:"D", e:"Area scales by $(5/2)^2 = 25/4$. $12 \\times 25/4 = 75$." },
+    { d:"Algebra", t:"spr", q:"What is the sum of all solutions to $|2x - 5| = 11$?", a:["5"], e:"$2x - 5 = 11 \\implies x = 8$; $2x - 5 = -11 \\implies x = -3$. Sum $= 8 + (-3) = 5$." },
+    { d:"Advanced Math", t:"mcq", q:"What is the minimum value of the function $g(x) = 3x^2 - 12x + 5$?", o:["$-7$","$-5$","$2$","$5$"], a:"A", e:"Vertex at $x = 12/6 = 2$. $g(2) = 3(4) - 24 + 5 = -7$." },
+    { d:"Problem-Solving & Data Analysis", t:"mcq", q:"Data set A is $\\{2, 4, 6, 8, 10\\}$ and data set B is $\\{102, 104, 106, 108, 110\\}$. How do their standard deviations compare?", o:["Set A is greater","Set B is greater","They are equal","Cannot be determined"], a:"C", e:"Adding a constant (100) to every value shifts the mean but does not change spread/standard deviation." },
+    { d:"Algebra", t:"mcq", q:"If $3x + 2y = 19$ and $5x - 2y = 13$, what is the value of $x + 2y$?", o:["$7$","$11$","$13$","$15$"], a:"B", e:"Add equations: $8x = 32 \\implies x = 4$. Then $2y = 19 - 12 = 7$, so $x + 2y = 11$." },
+    { d:"Geometry & Trigonometry", t:"mcq", q:"In a right triangle, $\\sin(A^\\circ) = \\frac{5}{13}$. What is the value of $\\cos((90 - A)^\\circ)$?", o:["$\\frac{5}{13}$","$\\frac{12}{13}$","$\\frac{5}{12}$","$\\frac{13}{5}$"], a:"A", e:"Cofunction identity: $\\cos(90^\\circ - A) = \\sin(A) = 5/13$." },
+    { d:"Advanced Math", t:"spr", q:"If $r$ and $s$ are the solutions to $2x^2 - 11x + 5 = 0$, what is the value of $r + s$?", a:["5.5","11/2"], e:"By Vieta's formulas, sum of roots $= -b/a = 11/2 = 5.5$." },
+    { d:"Problem-Solving & Data Analysis", t:"mcq", q:"A random sample of 500 residents found $64\\%$ support a new park, with a margin of error of $\\pm 4\\%$. Which percentage is NOT a plausible value for all residents?", o:["$60\\%$","$62\\%$","$67\\%$","$70\\%$"], a:"D", e:"Plausible interval is $64\\% \\pm 4\\% = [60\\%, 68\\%]$. $70\\%$ lies outside." },
+    { d:"Algebra", t:"mcq", q:"For what value of $k$ does the system $y = 3x + k$ and $6x - 2y = 10$ have infinitely many solutions?", o:["$-10$","$-5$","$5$","$10$"], a:"B", e:"Rewrite $6x - 2y = 10$ as $y = 3x - 5$. Thus $k = -5$." },
+    { d:"Advanced Math", t:"mcq", q:"For $x > 3$, which expression is equivalent to $\\frac{x^2 - 9}{x^2 - x - 6}$?", o:["$\\frac{x + 3}{x + 2}$","$\\frac{x - 3}{x + 2}$","$\\frac{x + 3}{x - 2}$","$\\frac{3}{2}$"], a:"A", e:"$\\frac{(x-3)(x+3)}{(x-3)(x+2)} = \\frac{x+3}{x+2}$." },
+    { d:"Geometry & Trigonometry", t:"spr", q:"A circle has radius $12$. The length of an arc intercepted by a $60^\\circ$ central angle is $k\\pi$. What is the value of $k$?", a:["4"], e:"Arc length $= \\frac{60}{360}(2\\pi \\cdot 12) = 4\\pi \\implies k = 4$." },
+    { d:"Algebra", t:"mcq", q:"A store sells $x$ notebooks at $\\$4$ each and $y$ pens at $\\$1.50$ each. A customer buys at most $30$ items and spends at least $\\$75$. Which system models this?", o:["$x+y \\le 30$; $4x+1.5y \\ge 75$","$x+y \\ge 30$; $4x+1.5y \\le 75$","$x+y \\le 75$; $4x+1.5y \\ge 30$","$4x+y \\le 30$; $x+1.5y \\ge 75$"], a:"A", e:"'At most 30' is $\\le 30$; 'at least 75' is $\\ge 75$." },
+    { d:"Advanced Math", t:"mcq", q:"A quadratic function $f(x) = a(x - 2)(x + 6)$ has $y$-intercept $(0, -24)$. What is the minimum value of $f(x)$?", o:["$-36$","$-32$","$-24$","$-16$"], a:"B", e:"$-24 = a(-2)(6) \\implies a = 2$. Vertex at $x = -2$: $f(-2) = 2(-4)(4) = -32$." },
+    { d:"Problem-Solving & Data Analysis", t:"spr", q:"A car travels $120$ miles at $60$ mph and then returns along the same $120$-mile route at $40$ mph. What is the car's average speed, in mph, for the round trip?", a:["48"], e:"Total time $= 2 + 3 = 5$ hours. Total distance $= 240$ miles. Average speed $= 240/5 = 48$." },
+    { d:"Advanced Math", t:"mcq", q:"If $4^{2x} = 8^{x+3}$, what is the value of $x$?", o:["$3$","$6$","$9$","$12$"], a:"C", e:"$2^{4x} = 2^{3x+9} \\implies 4x = 3x + 9 \\implies x = 9$." },
+    { d:"Geometry & Trigonometry", t:"mcq", q:"A right circular cylinder has volume $144\\pi$ and height $9$. What is its lateral surface area ($2\\pi rh$)?", o:["$36\\pi$","$48\\pi$","$72\\pi$","$96\\pi$"], a:"C", e:"$\\pi r^2(9) = 144\\pi \\implies r = 4$. Lateral area $= 2\\pi(4)(9) = 72\\pi$." },
+    { d:"Advanced Math", t:"spr", q:"What is the radius of the circle given by $x^2 + y^2 - 8x + 6y = 11$?", a:["6"], e:"Complete the square: $(x-4)^2 + (y+3)^2 = 11 + 16 + 9 = 36 \\implies r = 6$." },
+    { d:"Algebra", t:"spr", q:"The equation $ax + 4 = 3(x + b)$ has infinitely many solutions. What is the value of $ab$?", a:["4"], e:"$a = 3$ and $3b = 4 \\implies b = 4/3$. Thus $ab = 3(4/3) = 4$." }
+  ],
+  m2_lower: [
+    { d:"Algebra", t:"mcq", q:"If $4x = 36$, what is the value of $x$?", o:["$6$","$8$","$9$","$12$"], a:"C", e:"$36 \\div 4 = 9$." },
+    { d:"Problem-Solving & Data Analysis", t:"mcq", q:"In a shelter, the ratio of cats to dogs is $3:5$. If there are $15$ cats, how many dogs are there?", o:["$9$","$20$","$25$","$30$"], a:"C", e:"$3/5 = 15/d \\implies d = 25$." },
+    { d:"Algebra", t:"mcq", q:"If $y = 3x - 2$, what is the value of $y$ when $x = 4$?", o:["$8$","$10$","$12$","$14$"], a:"B", e:"$y = 3(4) - 2 = 10$." },
+    { d:"Advanced Math", t:"mcq", q:"Which expression is equivalent to $3x^2 + 5x^2$?", o:["$8x^2$","$8x^4$","$15x^2$","$15x^4$"], a:"A", e:"Combine like terms: $(3 + 5)x^2 = 8x^2$." },
+    { d:"Geometry & Trigonometry", t:"mcq", q:"What is the perimeter of a rectangle with length $9$ and width $4$?", o:["$13$","$22$","$26$","$36$"], a:"C", e:"$P = 2(9 + 4) = 26$." },
+    { d:"Algebra", t:"spr", q:"What value of $x$ satisfies $2x + 9 = 25$?", a:["8"], e:"$2x = 16 \\implies x = 8$." },
+    { d:"Problem-Solving & Data Analysis", t:"mcq", q:"What is the median of the numbers $3, 7, 9, 12, 20$?", o:["$7$","$9$","$10.2$","$12$"], a:"B", e:"The middle value of the ordered 5-number set is $9$." },
+    { d:"Advanced Math", t:"mcq", q:"Which expression is equivalent to $(x + 4)(x + 2)$?", o:["$x^2 + 6x + 6$","$x^2 + 6x + 8$","$x^2 + 8x + 6$","$x^2 + 8$"], a:"B", e:"FOIL: $x^2 + 2x + 4x + 8 = x^2 + 6x + 8$." },
+    { d:"Algebra", t:"mcq", q:"A gym charges a $\\$25$ sign-up fee plus $\\$30$ per month. Which equation gives total cost $C$ after $m$ months?", o:["$C = 25m + 30$","$C = 30m + 25$","$C = 55m$","$C = 30m - 25$"], a:"B", e:"Rate is $30$ per month plus fixed fee $25$: $C = 30m + 25$." },
+    { d:"Geometry & Trigonometry", t:"mcq", q:"What is the area of a triangle with base $10$ and height $7$?", o:["$17$","$35$","$70$","$140$"], a:"B", e:"$A = \\frac{1}{2}(10)(7) = 35$." },
+    { d:"Advanced Math", t:"spr", q:"If $f(x) = 2x^2 + 1$, what is the value of $f(4)$?", a:["33"], e:"$f(4) = 2(16) + 1 = 33$." },
+    { d:"Problem-Solving & Data Analysis", t:"mcq", q:"A shirt originally costs $\\$40$ and is on sale for $25\\%$ off. What is the sale price?", o:["$\\$10$","$\\$15$","$\\$30$","$\\$35$"], a:"C", e:"$25\\%$ of $40$ is $10$; $40 - 10 = 30$." },
+    { d:"Algebra", t:"mcq", q:"What is the slope of the line $y = -5x + 12$?", o:["$-5$","$5$","$12$","$-12$"], a:"A", e:"In $y = mx + b$, the slope $m = -5$." },
+    { d:"Advanced Math", t:"mcq", q:"Which expression is equivalent to $x^3 \\cdot x^4$?", o:["$x^7$","$x^{12}$","$2x^7$","$2x^{12}$"], a:"A", e:"Add exponents when multiplying same bases: $x^{3+4} = x^7$." },
+    { d:"Geometry & Trigonometry", t:"spr", q:"Two angles are supplementary. If one angle measures $124^\\circ$, what is the measure, in degrees, of the other angle?", a:["56"], e:"$180 - 124 = 56$." },
+    { d:"Algebra", t:"mcq", q:"If $y = 2x$ and $x + y = 18$, what is the value of $x$?", o:["$4$","$6$","$9$","$12$"], a:"B", e:"Substitute: $x + 2x = 18 \\implies 3x = 18 \\implies x = 6$." },
+    { d:"Problem-Solving & Data Analysis", t:"mcq", q:"A bag contains $4$ red, $6$ blue, and $10$ green marbles. What is the probability of randomly selecting a blue marble?", o:["$\\frac{1}{5}$","$\\frac{3}{10}$","$\\frac{1}{2}$","$\\frac{3}{5}$"], a:"B", e:"Total $= 20$; $P(\\text{blue}) = 6/20 = 3/10$." },
+    { d:"Advanced Math", t:"spr", q:"What is the positive solution to $x^2 = 81$?", a:["9"], e:"$\\sqrt{81} = 9$." },
+    { d:"Algebra", t:"mcq", q:"What is the solution to $3(x + 4) = 27$?", o:["$5$","$7$","$9$","$13$"], a:"A", e:"Divide by 3: $x + 4 = 9 \\implies x = 5$." },
+    { d:"Advanced Math", t:"mcq", q:"The population of a town is modeled by $P(t) = 500(1.06)^t$. What is the initial population at $t = 0$?", o:["$6$","$106$","$500$","$530$"], a:"C", e:"At $t = 0$, $P(0) = 500(1) = 500$." },
+    { d:"Geometry & Trigonometry", t:"spr", q:"What is the volume of a rectangular prism with length $4$, width $5$, and height $6$?", a:["120"], e:"$V = 4 \\times 5 \\times 6 = 120$." },
+    { d:"Algebra", t:"spr", q:"What is the slope of the line passing through $(0, 3)$ and $(2, 11)$?", a:["4"], e:"$m = (11 - 3)/(2 - 0) = 8/2 = 4$." }
+  ]
+};
 
-    function startTest() {
-      const nameInput = document.getElementById("student-name-input");
-      const nameError = document.getElementById("name-error");
-      const name = nameInput.value.trim();
+// ================= APP STATE =================
+let state = {
+  studentName: "Student",
+  timed: true,
+  moduleNum: 1,
+  track: "m1",
+  qIdx: 0,
+  inReviewPage: false,
+  elimMode: false,
+  timerSec: 35 * 60,
+  timerInterval: null,
+  timerHidden: false,
+  responses: { m1: {}, m2: {} },
+  flags: { m1: {}, m2: {} },
+  elims: { m1: {}, m2: {} }
+};
 
-      if (!name) {
-        nameError.classList.remove("hidden");
-        nameInput.focus();
-        return;
-      }
-      nameError.classList.add("hidden");
-      state.studentName = name;
-      document.getElementById("footer-student-name").textContent = name;
+function renderMath(el) {
+  if (window.renderMathInElement) {
+    renderMathInElement(el || document.body, {
+      delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}],
+      throwOnError: false
+    });
+  }
+}
 
-      // Initialize Module 1
-      state.currentModule = 1;
-      state.questions = QUESTION_BANK.module1;
-      state.currentIndex = 0;
-      state.inCheckWork = false;
+function showScreen(id) {
+  ["front-screen", "directions-screen", "exam-screen", "report-screen"].forEach(s => {
+    document.getElementById(s).classList.toggle("hidden", s !== id);
+  });
+}
 
-      document.getElementById("screen-start").classList.add("hidden");
-      document.getElementById("screen-test").classList.remove("hidden");
+// ================= FLOW CONTROLS =================
+function showDirections(modNum) {
+  if (modNum === 1) {
+    state.studentName = document.getElementById("student-name").value.trim() || "Student";
+    state.timed = document.getElementById("timer-mode").value === "timed";
+  }
+  state.moduleNum = modNum;
+  document.getElementById("dir-heading").textContent = `Section 2, Module ${modNum}: Math`;
+  document.getElementById("dir-subheading").textContent = state.timed ? "35 MINUTES • 22 QUESTIONS" : "UNTIMED PRACTICE • 22 QUESTIONS";
+  showScreen("directions-screen");
+  renderMath(document.getElementById("directions-screen"));
+}
 
-      startModuleSession();
-    }
+function beginModule() {
+  state.qIdx = 0;
+  state.inReviewPage = false;
+  state.timerSec = 35 * 60;
+  document.getElementById("hdr-module-title").textContent = `Section 2, Module ${state.moduleNum}: Math`;
+  document.getElementById("nav-pop-title").textContent = `Section 2, Module ${state.moduleNum}: Math`;
+  document.getElementById("ftr-student-name").textContent = state.studentName;
+  showScreen("exam-screen");
+  startTimer();
+  renderQuestion();
+}
 
-    function startModuleSession() {
-      const title = `Section 2, Module ${state.currentModule}: Math`;
-      document.getElementById("top-module-title").textContent = title;
-      document.getElementById("nav-popover-title").textContent = title;
-      document.getElementById("check-work-module-label").textContent = title;
-
-      state.inCheckWork = false;
-      state.currentIndex = 0;
-      state.eliminatorMode = false;
-      updateEliminatorButtonUI();
-
-      // Setup timer
+function startTimer() {
+  clearInterval(state.timerInterval);
+  const el = document.getElementById("timer-display");
+  const btn = document.getElementById("timer-hide-btn");
+  if (!state.timed) {
+    el.textContent = "Untimed";
+    el.classList.remove("warn");
+    btn.classList.add("hidden");
+    return;
+  }
+  btn.classList.remove("hidden");
+  const tick = () => {
+    const m = Math.floor(state.timerSec / 60);
+    const s = state.timerSec % 60;
+    el.textContent = state.timerHidden ? "⏱" : `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+    el.classList.toggle("warn", state.timerSec <= 300);
+    if (state.timerSec <= 0) {
       clearInterval(state.timerInterval);
-      if (state.timingMode === "timed") {
-        state.moduleTimeLeft = 35 * 60;
-        document.getElementById("timer-toggle-btn").classList.remove("hidden");
-        updateTimerDisplay();
-        state.timerInterval = setInterval(() => {
-          state.moduleTimeLeft--;
-          updateTimerDisplay();
-          if (state.moduleTimeLeft <= 0) {
-            clearInterval(state.timerInterval);
-            submitCurrentModule();
-          }
-        }, 1000);
-      } else {
-        document.getElementById("timer-display").textContent = "Untimed";
-        document.getElementById("timer-toggle-btn").classList.add("hidden");
-      }
-
-      showQuestionView();
-      renderCurrentQuestion();
+      finishModule();
     }
-
-    // =========================================================================
-    // TIMER & TIME-PER-QUESTION TRACKING
-    // =========================================================================
-    function updateTimerDisplay() {
-      const display = document.getElementById("timer-display");
-      if (state.timerHidden) {
-        display.innerHTML = `<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
-        return;
-      }
-      const mins = Math.floor(Math.max(0, state.moduleTimeLeft) / 60);
-      const secs = Math.max(0, state.moduleTimeLeft) % 60;
-      display.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-      if (state.moduleTimeLeft <= 300) {
-        display.classList.add("text-red-600");
-        display.classList.remove("text-slate-900");
-      } else {
-        display.classList.remove("text-red-600");
-        display.classList.add("text-slate-900");
-      }
-    }
-
-    function toggleTimerVisibility() {
-      state.timerHidden = !state.timerHidden;
-      document.getElementById("timer-toggle-btn").textContent = state.timerHidden ? "Show" : "Hide";
-      updateTimerDisplay();
-    }
-
-    function recordCurrentQuestionTime() {
-      if (state.questionStartTime && !state.inCheckWork && state.questions[state.currentIndex]) {
-        const qId = state.questions[state.currentIndex].id;
-        const elapsedSec = Math.round((Date.now() - state.questionStartTime) / 1000);
-        state.timeSpent[qId] = (state.timeSpent[qId] || 0) + elapsedSec;
-      }
-      state.questionStartTime = Date.now();
-    }
-
-    // =========================================================================
-    // QUESTION RENDERING & INTERACTIONS
-    // =========================================================================
-    function showQuestionView() {
-      state.inCheckWork = false;
-      document.getElementById("question-view").classList.remove("hidden");
-      document.getElementById("check-work-view").classList.add("hidden");
-      state.questionStartTime = Date.now();
-    }
-
-    function renderCurrentQuestion() {
-      const q = state.questions[state.currentIndex];
-      const total = state.questions.length;
-
-      // Update header & footer
-      document.getElementById("q-number-badge").textContent = state.currentIndex + 1;
-      document.getElementById("nav-btn-label").textContent = `Question ${state.currentIndex + 1} of ${total}`;
-      document.getElementById("btn-back").disabled = state.currentIndex === 0;
-      document.getElementById("btn-next").textContent = state.currentIndex === total - 1 ? "Review" : "Next";
-
-      // Update Mark for Review state
-      updateMarkForReviewUI(q.id);
-
-      // Render Prompt
-      const promptEl = document.getElementById("q-prompt");
-      promptEl.innerHTML = `<p>${q.prompt}</p>`;
-      renderMathIn(promptEl);
-
-      // MCQ vs SPR
-      const mcqContainer = document.getElementById("q-mcq-container");
-      const sprContainer = document.getElementById("q-spr-container");
-      const eliminatorBtn = document.getElementById("btn-eliminator-mode");
-
-      if (q.type === "mcq") {
-        mcqContainer.classList.remove("hidden");
-        sprContainer.classList.add("hidden");
-        eliminatorBtn.classList.remove("hidden");
-        renderMcqOptions(q);
-      } else {
-        mcqContainer.classList.add("hidden");
-        sprContainer.classList.remove("hidden");
-        eliminatorBtn.classList.add("hidden");
-        const sprInput = document.getElementById("spr-input");
-        sprInput.value = state.responses[q.id] || "";
-      }
-
-      closeNavigatorPopover();
-    }
-
-    function renderMcqOptions(q) {
-      const container = document.getElementById("q-mcq-container");
-      container.innerHTML = "";
-      const selected = state.responses[q.id];
-      const elimMap = state.eliminated[q.id] || {};
-
-      ["A", "B", "C", "D"].forEach((letter) => {
-        const isSelected = selected === letter;
-        const isEliminated = !!elimMap[letter];
-
-        const row = document.createElement("div");
-        row.className = `flex items-center gap-2.5 ${isEliminated ? "option-eliminated" : ""}`;
-
-        const card = document.createElement("button");
-        card.type = "button";
-        card.onclick = () => selectMcqOption(q.id, letter);
-        card.className = `flex-1 flex items-center gap-4 p-4 rounded-xl border-2 text-left transition cursor-pointer ${
-          isSelected
-            ? "border-blue-700 bg-blue-50/60 shadow-xs"
-            : "border-slate-200 hover:border-slate-400 bg-white"
-        }`;
-
-        card.innerHTML = `
-          <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 border-2 ${
-            isSelected
-              ? "bg-blue-700 border-blue-700 text-white"
-              : "border-slate-400 text-slate-700 bg-white"
-          }">${letter}</span>
-          <span class="option-content text-sm sm:text-base text-slate-900 font-medium">${q.options[letter]}</span>
-        `;
-
-        row.appendChild(card);
-
-        // Option Eliminator Button (shown when ABC mode is active)
-        if (state.eliminatorMode) {
-          const elimBtn = document.createElement("button");
-          elimBtn.type = "button";
-          elimBtn.onclick = () => toggleOptionElimination(q.id, letter);
-          elimBtn.className = `w-9 h-9 rounded-full border text-xs font-bold flex items-center justify-center shrink-0 transition cursor-pointer ${
-            isEliminated
-              ? "bg-slate-800 text-white border-slate-800"
-              : "bg-white text-slate-500 border-slate-300 hover:bg-slate-100"
-          }`;
-          elimBtn.title = isEliminated ? "Undo eliminate" : `Eliminate ${letter}`;
-          elimBtn.innerHTML = isEliminated ? "Undo" : `<span class="line-through">${letter}</span>`;
-          row.appendChild(elimBtn);
-        }
-
-        container.appendChild(row);
-      });
-
-      renderMathIn(container);
-    }
-
-    function selectMcqOption(qId, letter) {
-      state.responses[qId] = letter;
-      // If it was eliminated, un-eliminate it on selection
-      if (state.eliminated[qId] && state.eliminated[qId][letter]) {
-        state.eliminated[qId][letter] = false;
-      }
-      renderMcqOptions(state.questions[state.currentIndex]);
-    }
-
-    function handleSprInput(val) {
-      const q = state.questions[state.currentIndex];
-      state.responses[q.id] = val.trim();
-    }
-
-    function toggleEliminatorMode() {
-      state.eliminatorMode = !state.eliminatorMode;
-      updateEliminatorButtonUI();
-      const q = state.questions[state.currentIndex];
-      if (q && q.type === "mcq") renderMcqOptions(q);
-    }
-
-    function updateEliminatorButtonUI() {
-      const btn = document.getElementById("btn-eliminator-mode");
-      if (state.eliminatorMode) {
-        btn.className = "flex items-center gap-1.5 px-2.5 py-1 rounded border border-blue-700 bg-blue-700 text-xs font-bold text-white transition cursor-pointer";
-      } else {
-        btn.className = "flex items-center gap-1.5 px-2.5 py-1 rounded border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 transition cursor-pointer";
-      }
-    }
-
-    function toggleOptionElimination(qId, letter) {
-      if (!state.eliminated[qId]) state.eliminated[qId] = {};
-      state.eliminated[qId][letter] = !state.eliminated[qId][letter];
-      renderMcqOptions(state.questions[state.currentIndex]);
-    }
-
-    function toggleMarkForReview() {
-      const q = state.questions[state.currentIndex];
-      state.flagged[q.id] = !state.flagged[q.id];
-      updateMarkForReviewUI(q.id);
-    }
-
-    function updateMarkForReviewUI(qId) {
-      const isFlagged = !!state.flagged[qId];
-      const icon = document.getElementById("icon-mark-review");
-      const text = document.getElementById("text-mark-review");
-      if (isFlagged) {
-        icon.setAttribute("fill", "#d97706");
-        icon.setAttribute("stroke", "#d97706");
-        text.classList.add("text-amber-700");
-      } else {
-        icon.setAttribute("fill", "none");
-        icon.setAttribute("stroke", "currentColor");
-        text.classList.remove("text-amber-700");
-      }
-    }
-
-    // =========================================================================
-    // NAVIGATION & CHECK YOUR WORK
-    // =========================================================================
-    function prevQuestion() {
-      if (state.inCheckWork) {
-        returnFromCheckWork();
-        return;
-      }
-      if (state.currentIndex > 0) {
-        recordCurrentQuestionTime();
-        state.currentIndex--;
-        renderCurrentQuestion();
-      }
-    }
-
-    function nextQuestion() {
-      if (state.inCheckWork) {
-        submitCurrentModule();
-        return;
-      }
-      recordCurrentQuestionTime();
-      if (state.currentIndex < state.questions.length - 1) {
-        state.currentIndex++;
-        renderCurrentQuestion();
-      } else {
-        openCheckYourWork();
-      }
-    }
-
-    function jumpToQuestion(idx) {
-      recordCurrentQuestionTime();
-      state.currentIndex = idx;
-      showQuestionView();
-      renderCurrentQuestion();
-    }
-
-    function toggleNavigatorPopover() {
-      const pop = document.getElementById("navigator-popover");
-      const isHidden = pop.classList.contains("hidden");
-      if (isHidden) {
-        renderNavigatorGrid();
-        pop.classList.remove("hidden");
-      } else {
-        pop.classList.add("hidden");
-      }
-    }
-
-    function closeNavigatorPopover() {
-      document.getElementById("navigator-popover").classList.add("hidden");
-    }
-
-    function renderNavigatorGrid() {
-      const grid = document.getElementById("nav-grid");
-      grid.innerHTML = "";
-      state.questions.forEach((q, idx) => {
-        const answered = !!(state.responses[q.id] && state.responses[q.id].length > 0);
-        const flagged = !!state.flagged[q.id];
-        const isCurrent = !state.inCheckWork && idx === state.currentIndex;
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.onclick = () => jumpToQuestion(idx);
-        btn.className = `relative h-10 rounded-lg font-bold text-sm flex items-center justify-center transition cursor-pointer ${
-          isCurrent
-            ? "bg-slate-900 text-white ring-2 ring-offset-1 ring-slate-900"
-            : answered
-            ? "bg-blue-700 text-white hover:bg-blue-800"
-            : "bg-white text-slate-700 border-2 border-dashed border-slate-300 hover:border-slate-500"
-        }`;
-        btn.textContent = idx + 1;
-
-        if (flagged) {
-          const dot = document.createElement("span");
-          dot.className = "absolute -top-1 -right-1 w-3 h-3 rounded-full bg-amber-500 border-2 border-white";
-          btn.appendChild(dot);
-        }
-        grid.appendChild(btn);
-      });
-    }
-
-    function openCheckYourWork() {
-      recordCurrentQuestionTime();
-      closeNavigatorPopover();
-      state.inCheckWork = true;
-      document.getElementById("question-view").classList.add("hidden");
-      document.getElementById("check-work-view").classList.remove("hidden");
-      document.getElementById("btn-next").textContent = "Submit Module";
-      document.getElementById("btn-back").disabled = false;
-
-      const grid = document.getElementById("check-work-grid");
-      grid.innerHTML = "";
-      state.questions.forEach((q, idx) => {
-        const answered = !!(state.responses[q.id] && state.responses[q.id].length > 0);
-        const flagged = !!state.flagged[q.id];
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.onclick = () => jumpToQuestion(idx);
-        btn.className = `relative h-12 rounded-xl font-bold text-sm flex items-center justify-center transition cursor-pointer ${
-          answered
-            ? "bg-blue-700 text-white hover:bg-blue-800"
-            : "bg-white text-slate-700 border-2 border-dashed border-slate-300 hover:border-slate-500"
-        }`;
-        btn.textContent = idx + 1;
-
-        if (flagged) {
-          const dot = document.createElement("span");
-          dot.className = "absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-amber-500 border-2 border-white";
-          btn.appendChild(dot);
-        }
-        grid.appendChild(btn);
-      });
-    }
-
-    function returnFromCheckWork() {
-      showQuestionView();
-      renderCurrentQuestion();
-    }
-
-    // =========================================================================
-    // TOOLS: DESMOS CALCULATOR & REFERENCE SHEET
-    // =========================================================================
-    function toggleCalculator() {
-      const drawer = document.getElementById("desmos-drawer");
-      const iframe = document.getElementById("desmos-iframe");
-      state.calculatorOpen = !state.calculatorOpen;
-
-      if (state.calculatorOpen) {
-        if (!state.desmosLoaded) {
-          iframe.src = "https://www.desmos.com/calculator";
-          state.desmosLoaded = true;
-        }
-        drawer.classList.remove("hidden");
-        drawer.classList.add("flex");
-      } else {
-        drawer.classList.add("hidden");
-        drawer.classList.remove("flex");
-      }
-    }
-
-    function toggleCalculatorWidth() {
-      const drawer = document.getElementById("desmos-drawer");
-      const btn = document.getElementById("btn-calc-resize");
-      state.calculatorExpanded = !state.calculatorExpanded;
-      if (state.calculatorExpanded) {
-        drawer.classList.remove("md:w-[440px]", "lg:w-[480px]");
-        drawer.classList.add("md:w-[640px]", "lg:w-[720px]");
-        btn.textContent = "Shrink";
-      } else {
-        drawer.classList.remove("md:w-[640px]", "lg:w-[720px]");
-        drawer.classList.add("md:w-[440px]", "lg:w-[480px]");
-        btn.textContent = "Expand";
-      }
-    }
-
-    function openReferenceModal() {
-      const modal = document.getElementById("modal-reference");
-      modal.classList.remove("hidden");
-      renderMathIn(document.getElementById("reference-content"));
-    }
-
-    function closeReferenceModal() {
-      document.getElementById("modal-reference").classList.add("hidden");
-    }
-
-    function openDirectionsModal() {
-      const modal = document.getElementById("modal-directions");
-      modal.classList.remove("hidden");
-      renderMathIn(modal);
-    }
-
-    function closeDirectionsModal() {
-      document.getElementById("modal-directions").classList.add("hidden");
-    }
-
-    // =========================================================================
-    // SMART GRADING & ADAPTIVE ROUTING
-    // =========================================================================
-    function parseNumericValue(str) {
-      if (!str) return NaN;
-      const cleaned = str.replace(/\s+/g, "");
-      if (/^-?\d+\/\d+$/.test(cleaned)) {
-        const [num, den] = cleaned.split("/").map(Number);
-        return den === 0 ? NaN : num / den;
-      }
-      const num = Number(cleaned);
-      return isNaN(num) ? NaN : num;
-    }
-
-    function isAnswerCorrect(q, userAnswer) {
-      if (!userAnswer || !userAnswer.trim()) return false;
-      const cleanUser = userAnswer.trim();
-
-      if (q.type === "mcq") {
-        return cleanUser.toUpperCase() === q.answer.toUpperCase();
-      }
-
-      // SPR smart grading: exact string match OR numeric equivalence (fractions & decimals)
-      const acceptedList = Array.isArray(q.answer) ? q.answer : [q.answer];
-      if (acceptedList.some((ans) => ans.toLowerCase() === cleanUser.toLowerCase())) {
-        return true;
-      }
-
-      const userVal = parseNumericValue(cleanUser);
-      if (!isNaN(userVal)) {
-        return acceptedList.some((ans) => {
-          const ansVal = parseNumericValue(ans);
-          return !isNaN(ansVal) && Math.abs(userVal - ansVal) < 0.001;
-        });
-      }
-      return false;
-    }
-
-    function submitCurrentModule() {
-      recordCurrentQuestionTime();
-      clearInterval(state.timerInterval);
-
-      if (state.currentModule === 1) {
-        // Grade Module 1 to determine adaptive routing (>= 75% => Hard, < 75% => Standard)
-        let m1Correct = 0;
-        QUESTION_BANK.module1.forEach((q) => {
-          if (isAnswerCorrect(q, state.responses[q.id])) m1Correct++;
-        });
-
-        const m1Pct = m1Correct / QUESTION_BANK.module1.length;
-        state.module2Path = m1Pct >= 0.75 ? "hard" : "standard";
-
-        // Show Intermission Screen
-        document.getElementById("screen-test").classList.add("hidden");
-        document.getElementById("screen-intermission").classList.remove("hidden");
-      } else {
-        // Module 2 finished => Generate Diagnostic Report
-        document.getElementById("screen-test").classList.add("hidden");
-        generateScoreReport();
-      }
-    }
-
-    function startModule2() {
-      state.currentModule = 2;
-      state.questions = state.module2Path === "hard"
-        ? QUESTION_BANK.module2_hard
-        : QUESTION_BANK.module2_standard;
-
-      document.getElementById("screen-intermission").classList.add("hidden");
-      document.getElementById("screen-test").classList.remove("hidden");
-      startModuleSession();
-    }
-
-    // =========================================================================
-    // DIAGNOSTIC SCORE REPORT & TUTOR EXPORT
-    // =========================================================================
-    function calculateScaledScore(m1Correct, m2Correct, path) {
-      // Realistic PSAT/NMSQT Math scale: 160 to 760 (in increments of 10)
-      const totalCorrect = m1Correct + m2Correct;
-      let rawEstimate;
-
-      if (path === "hard") {
-        // Higher Module 2 ceiling: 760, floor around 460
-        rawEstimate = 400 + (totalCorrect / 16) * 360;
-      } else {
-        // Standard Module 2 ceiling capped around 560, floor 160
-        rawEstimate = 160 + (totalCorrect / 16) * 400;
-      }
-
-      const clamped = Math.max(160, Math.min(760, rawEstimate));
-      return Math.round(clamped / 10) * 10;
-    }
-
-    function formatDuration(totalSec) {
-      const m = Math.floor(totalSec / 60);
-      const s = totalSec % 60;
-      return `${m}m ${s}s`;
-    }
-
-    function generateScoreReport() {
-      const m1Questions = QUESTION_BANK.module1;
-      const m2Questions = state.module2Path === "hard"
-        ? QUESTION_BANK.module2_hard
-        : QUESTION_BANK.module2_standard;
-
-      const allQuestions = [...m1Questions, ...m2Questions];
-
-      let m1Correct = 0;
-      let m2Correct = 0;
-      let totalTimeSec = 0;
-
-      const domains = {
-        "Algebra": { correct: 0, total: 0 },
-        "Advanced Math": { correct: 0, total: 0 },
-        "Problem-Solving & Data Analysis": { correct: 0, total: 0 },
-        "Geometry & Trigonometry": { correct: 0, total: 0 }
-      };
-
-      const detailedItems = allQuestions.map((q, index) => {
-        const moduleNum = index < m1Questions.length ? 1 : 2;
-        const userAns = state.responses[q.id] || "";
-        const correct = isAnswerCorrect(q, userAns);
-        const flagged = !!state.flagged[q.id];
-        const sec = state.timeSpent[q.id] || 0;
-
-        totalTimeSec += sec;
-        if (moduleNum === 1 && correct) m1Correct++;
-        if (moduleNum === 2 && correct) m2Correct++;
-
-        if (domains[q.domain]) {
-          domains[q.domain].total++;
-          if (correct) domains[q.domain].correct++;
-        }
-
-        return {
-          number: index + 1,
-          module: moduleNum,
-          id: q.id,
-          domain: q.domain,
-          type: q.type,
-          prompt: q.prompt,
-          options: q.options || null,
-          studentAnswer: userAns || "Unanswered",
-          correctAnswer: Array.isArray(q.answer) ? q.answer[0] : q.answer,
-          isCorrect: correct,
-          isFlagged: flagged,
-          timeSpentSec: sec,
-          explanation: q.explanation
-        };
-      });
-
-      const totalCorrect = m1Correct + m2Correct;
-      const scaledScore = calculateScaledScore(m1Correct, m2Correct, state.module2Path);
-
-      // Save for JSON export & filtering
-      state.completedResults = {
-        studentName: state.studentName,
-        completedAt: new Date().toISOString(),
-        timingMode: state.timingMode,
-        estimatedScaledScore: scaledScore,
-        rawScore: `${totalCorrect}/${allQuestions.length}`,
-        module1Score: `${m1Correct}/${m1Questions.length}`,
-        module2Path: state.module2Path === "hard" ? "Higher Module 2" : "Lower Module 2",
-        module2Score: `${m2Correct}/${m2Questions.length}`,
-        totalTimeSeconds: totalTimeSec,
-        domainMastery: domains,
-        questions: detailedItems
-      };
-
-      // Populate Header & Summary Cards
-      document.getElementById("report-student-name").textContent = state.studentName;
-      document.getElementById("report-date").textContent = new Date().toLocaleDateString(undefined, {
-        year: "numeric", month: "short", day: "numeric"
-      });
-      document.getElementById("report-scaled-score").textContent = scaledScore;
-      document.getElementById("report-raw-score").textContent = `${totalCorrect} / ${allQuestions.length}`;
-      document.getElementById("report-accuracy-pct").textContent = `${Math.round((totalCorrect / allQuestions.length) * 100)}% Accuracy`;
-      document.getElementById("report-adaptive-path").textContent = state.module2Path === "hard" ? "Higher Module 2" : "Lower Module 2";
-      document.getElementById("report-m1-score").textContent = `Module 1: ${m1Correct}/${m1Questions.length}`;
-      document.getElementById("report-total-time").textContent = formatDuration(totalTimeSec);
-      document.getElementById("report-avg-time").textContent = `Avg ${Math.round(totalTimeSec / allQuestions.length)}s / question`;
-
-      // Populate Domain Mastery Bars
-      const domainContainer = document.getElementById("report-domains");
-      domainContainer.innerHTML = "";
-      Object.entries(domains).forEach(([domainName, stats]) => {
-        const pct = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
-        const barColor = pct >= 75 ? "bg-emerald-600" : pct >= 50 ? "bg-amber-500" : "bg-red-500";
-        domainContainer.innerHTML += `
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="flex items-center justify-between text-sm font-bold text-slate-900 mb-2">
-              <span>${domainName}</span>
-              <span>${stats.correct}/${stats.total} (${pct}%)</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-              <div class="h-full ${barColor} rounded-full transition-all" style="width: ${pct}%"></div>
-            </div>
+    state.timerSec--;
+  };
+  tick();
+  state.timerInterval = setInterval(tick, 1000);
+}
+
+function toggleTimerVisibility() {
+  state.timerHidden = !state.timerHidden;
+  document.getElementById("timer-hide-btn").textContent = state.timerHidden ? "Show" : "Hide";
+}
+
+function currentKey() { return state.moduleNum === 1 ? "m1" : "m2"; }
+function currentBank() { return BANK[state.track]; }
+
+// ================= QUESTION RENDERING =================
+function renderQuestion() {
+  state.inReviewPage = false;
+  closePopovers();
+  const list = currentBank();
+  const q = list[state.qIdx];
+  const key = currentKey();
+  const ans = state.responses[key][state.qIdx] || "";
+  const isFlagged = !!state.flags[key][state.qIdx];
+  const elims = state.elims[key][state.qIdx] || {};
+
+  document.getElementById("nav-trigger").textContent = `Question ${state.qIdx + 1} of ${list.length} ▴`;
+  document.getElementById("btn-back").style.visibility = state.qIdx === 0 ? "hidden" : "visible";
+  document.getElementById("btn-next").textContent = state.qIdx === list.length - 1 ? "Review" : "Next";
+
+  const main = document.getElementById("exam-main");
+  const visualHtml = q.v ? `<div class="q-visual">${VISUALS[q.v]}</div>` : "";
+  const toolbarHtml = `
+    <div class="q-toolbar">
+      <div class="q-toolbar-left">
+        <div class="q-num-badge">${state.qIdx + 1}</div>
+        <button class="flag-btn ${isFlagged ? "flagged" : ""}" onclick="toggleFlag()">
+          ${isFlagged ? "⚑ Marked for Review" : "⚐ Mark for Review"}
+        </button>
+      </div>
+      ${q.t === "mcq" ? `<button class="elim-toggle ${state.elimMode ? "active" : ""}" onclick="toggleElimMode()">ABC</button>` : ""}
+    </div>`;
+
+  if (q.t === "mcq") {
+    const letters = ["A","B","C","D"];
+    const optsHtml = q.o.map((opt, i) => {
+      const L = letters[i];
+      const sel = ans === L ? "selected" : "";
+      const elim = elims[L] ? "eliminated" : "";
+      return `
+        <div class="mcq-row">
+          <div class="mcq-option ${sel} ${elim}" onclick="selectMcq('${L}')">
+            <div class="opt-letter">${L}</div>
+            <div>${opt}</div>
           </div>
-        `;
-      });
+          ${state.elimMode ? `<button class="elim-x" onclick="toggleElim('${L}')">${elims[L] ? "↺" : "✕"}</button>` : ""}
+        </div>`;
+    }).join("");
 
-      // Render Review List
-      renderReviewList("all");
-
-      // Show Report Screen
-      document.getElementById("screen-report").classList.remove("hidden");
-      window.scrollTo(0, 0);
-    }
-
-    function filterReview(filterType) {
-      ["all", "incorrect", "flagged"].forEach((t) => {
-        const btn = document.getElementById(`filter-${t}`);
-        if (t === filterType) {
-          btn.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white cursor-pointer";
-        } else {
-          btn.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
-        }
-      });
-      renderReviewList(filterType);
-    }
-
-    function renderReviewList(filterType) {
-      const container = document.getElementById("report-review-list");
-      container.innerHTML = "";
-
-      const items = state.completedResults.questions.filter((item) => {
-        if (filterType === "incorrect") return !item.isCorrect;
-        if (filterType === "flagged") return item.isFlagged;
-        return true;
-      });
-
-      if (items.length === 0) {
-        container.innerHTML = `<div class="text-center py-8 text-slate-500 text-sm">No questions match this filter.</div>`;
-        return;
-      }
-
-      items.forEach((item) => {
-        const statusBadge = item.isCorrect
-          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Correct</span>`
-          : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800">Incorrect</span>`;
-
-        const flagBadge = item.isFlagged
-          ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Flagged</span>`
-          : "";
-
-        const card = document.createElement("details");
-        card.className = "group rounded-xl border border-slate-200 bg-white overflow-hidden print-break-inside-avoid";
-        card.open = !item.isCorrect; // Auto-expand incorrect questions for immediate learning
-
-        card.innerHTML = `
-          <summary class="flex flex-wrap items-center justify-between gap-2 p-4 cursor-pointer hover:bg-slate-50 list-none">
-            <div class="flex items-center gap-3">
-              <span class="w-7 h-7 rounded-lg bg-slate-900 text-white font-bold text-xs flex items-center justify-center shrink-0">
-                ${item.number}
-              </span>
-              <div>
-                <div class="text-sm font-bold text-slate-900">
-                  Module ${item.module} • ${item.domain}
-                </div>
-                <div class="text-xs text-slate-500">
-                  Your Answer: <strong class="${item.isCorrect ? "text-emerald-700" : "text-red-700"}">${item.studentAnswer}</strong>
-                  &nbsp;|&nbsp; Correct: <strong class="text-slate-900">${item.correctAnswer}</strong>
-                  &nbsp;|&nbsp; Time: ${item.timeSpentSec}s
-                </div>
-              </div>
-            </div>
-            <div class="flex items-center gap-2">
-              ${flagBadge}
-              ${statusBadge}
-            </div>
-          </summary>
-          <div class="p-4 pt-3 border-t border-slate-100 bg-slate-50/60 space-y-3 text-sm">
-            <div class="text-slate-900 leading-relaxed">${item.prompt}</div>
-            <div class="p-3.5 rounded-lg bg-blue-50/70 border border-blue-100 text-slate-800">
-              <div class="text-xs font-bold uppercase tracking-wider text-blue-800 mb-1">Step-by-Step Explanation</div>
-              <div class="leading-relaxed">${item.explanation}</div>
-            </div>
+    main.innerHTML = `
+      <div class="q-wrapper">
+        ${toolbarHtml}
+        ${visualHtml}
+        <div class="q-stem">${q.q}</div>
+        <div class="mcq-list">${optsHtml}</div>
+      </div>`;
+  } else {
+    main.innerHTML = `
+      <div class="q-wrapper spr-split">
+        <div class="spr-guide">
+          <h4>Student-Produced Response Directions</h4>
+          <ul>
+            <li>If you find <strong>more than one correct answer</strong>, enter only one answer.</li>
+            <li>You can enter up to <strong>5 characters</strong> for a positive answer and up to <strong>6 characters</strong> (including the negative sign) for a negative answer.</li>
+            <li>If your answer is a <strong>fraction</strong> that doesn't fit, enter the decimal equivalent.</li>
+            <li>If your answer is a <strong>decimal</strong> with more digits than will fit, round or truncate it.</li>
+            <li>Do not enter mixed numbers (e.g., enter $3.5$ or $7/2$, not $3\\ 1/2$).</li>
+          </ul>
+          <table class="spr-table">
+            <tr><th>Answer</th><th>Acceptable</th><th>Unacceptable</th></tr>
+            <tr><td>$3.5$</td><td>3.5, 3.50, 7/2</td><td>3 1/2, 31/2</td></tr>
+            <tr><td>$\\frac{2}{3}$</td><td>2/3, .666, .667</td><td>0.66, .67</td></tr>
+            <tr><td>$-\\frac{1}{3}$</td><td>-1/3, -.333</td><td>-.33</td></tr>
+          </table>
+        </div>
+        <div>
+          ${toolbarHtml}
+          ${visualHtml}
+          <div class="q-stem">${q.q}</div>
+          <div class="spr-box-wrap">
+            <input class="spr-input" id="spr-input" type="text" value="${ans}" placeholder="Enter answer" oninput="handleSpr(this)" autocomplete="off" />
+            <div class="spr-preview" id="spr-preview">Answer Preview: <strong>${ans || "—"}</strong></div>
           </div>
-        `;
-        container.appendChild(card);
-      });
+        </div>
+      </div>`;
+  }
+  renderMath(main);
+}
 
-      renderMathIn(container);
-    }
+function selectMcq(L) {
+  const key = currentKey();
+  state.responses[key][state.qIdx] = L;
+  renderQuestion();
+}
 
-    function downloadJsonReport() {
-      if (!state.completedResults) return;
-      const dataStr = JSON.stringify(state.completedResults, null, 2);
-      const blob = new Blob([dataStr], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      const safeName = state.studentName.replace(/[^a-z0-9]/gi, "_").toLowerCase();
-      a.href = url;
-      a.download = `psat_math_report_${safeName}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-  </script>
+function handleSpr(input) {
+  let v = input.value.replace(/[^0-9.\-\/]/g, "");
+  const maxLen = v.startsWith("-") ? 6 : 5;
+  if (v.length > maxLen) v = v.slice(0, maxLen);
+  input.value = v;
+  state.responses[currentKey()][state.qIdx] = v;
+  document.getElementById("spr-preview").innerHTML = `Answer Preview: <strong>${v || "—"}</strong>`;
+}
+
+function toggleFlag() {
+  const key = currentKey();
+  state.flags[key][state.qIdx] = !state.flags[key][state.qIdx];
+  renderQuestion();
+}
+function toggleElimMode() { state.elimMode = !state.elimMode; renderQuestion(); }
+function toggleElim(L) {
+  const key = currentKey();
+  state.elims[key][state.qIdx] = state.elims[key][state.qIdx] || {};
+  state.elims[key][state.qIdx][L] = !state.elims[key][state.qIdx][L];
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (state.inReviewPage) { renderQuestion(); return; }
+  if (state.qIdx > 0) { state.qIdx--; renderQuestion(); }
+}
+
+function nextQuestion() {
+  if (state.inReviewPage) { finishModule(); return; }
+  if (state.qIdx < currentBank().length - 1) { state.qIdx++; renderQuestion(); }
+  else { openCheckWork(); }
+}
+
+// ================= NAVIGATOR & CHECK YOUR WORK =================
+function toggleNavPopover() {
+  const pop = document.getElementById("nav-popover");
+  if (!pop.classList.contains("hidden")) { pop.classList.add("hidden"); return; }
+  const grid = document.getElementById("nav-grid");
+  const key = currentKey();
+  grid.innerHTML = currentBank().map((_, i) => {
+    const ans = !!(state.responses[key][i] && state.responses[key][i].trim());
+    const flg = !!state.flags[key][i];
+    const cur = (!state.inReviewPage && i === state.qIdx) ? "current" : "";
+    return `<button class="nav-cell ${ans ? "answered" : ""} ${flg ? "flagged" : ""} ${cur}" onclick="jumpTo(${i})">${i+1}</button>`;
+  }).join("");
+  pop.classList.remove("hidden");
+}
+
+function jumpTo(i) { state.qIdx = i; renderQuestion(); }
+function closePopovers() {
+  document.getElementById("nav-popover").classList.add("hidden");
+  document.getElementById("dir-modal").classList.add("hidden");
+}
+function toggleDirModal() { document.getElementById("dir-modal").classList.toggle("hidden"); }
+
+function openCheckWork() {
+  closePopovers();
+  state.inReviewPage = true;
+  document.getElementById("btn-back").style.visibility = "visible";
+  document.getElementById("btn-next").textContent = state.moduleNum === 1 ? "Submit Module 1" : "Finish Exam";
+  const key = currentKey();
+  const cells = currentBank().map((_, i) => {
+    const ans = !!(state.responses[key][i] && state.responses[key][i].trim());
+    const flg = !!state.flags[key][i];
+    return `<button class="nav-cell ${ans ? "answered" : ""} ${flg ? "flagged" : ""}" onclick="jumpTo(${i})">${i+1}</button>`;
+  }).join("");
+  document.getElementById("exam-main").innerHTML = `
+    <div class="review-grid-wrap">
+      <h2>Check Your Work</h2>
+      <p>On test day, you won't be able to move on to the next module until time expires. Click any question to review, or click <strong>${state.moduleNum === 1 ? "Submit Module 1" : "Finish Exam"}</strong> to continue.</p>
+      <div class="review-box">
+        <div style="font-weight:700;margin-bottom:14px;">Section 2, Module ${state.moduleNum}: Math Questions</div>
+        <div class="nav-grid" style="grid-template-columns:repeat(auto-fill,minmax(48px,1fr));">${cells}</div>
+      </div>
+    </div>`;
+}
+
+// ================= SCORING & ADAPTIVE ROUTING =================
+function normalizeNum(str) {
+  if (!str) return null;
+  const s = str.trim();
+  if (s.includes("/")) {
+    const [n, d] = s.split("/").map(Number);
+    return d ? n / d : null;
+  }
+  const num = Number(s);
+  return isNaN(num) ? null : num;
+}
+
+function isCorrect(q, userAns) {
+  if (!userAns || !userAns.trim()) return false;
+  if (q.t === "mcq") return userAns === q.a;
+  const uVal = normalizeNum(userAns);
+  return q.a.some(acc => {
+    if (userAns.trim() === acc) return true;
+    const aVal = normalizeNum(acc);
+    return uVal !== null && aVal !== null && Math.abs(uVal - aVal) < 0.005;
+  });
+}
+
+function finishModule() {
+  clearInterval(state.timerInterval);
+  if (state.moduleNum === 1) {
+    let m1Score = 0;
+    BANK.m1.forEach((q, i) => { if (isCorrect(q, state.responses.m1[i])) m1Score++; });
+    state.track = m1Score >= 15 ? "m2_upper" : "m2_lower";
+    showDirections(2);
+  } else {
+    renderReport();
+  }
+}
+
+function renderReport(filter = "all") {
+  showScreen("report-screen");
+  const allItems = [];
+  let m1Raw = 0, m2Raw = 0;
+  const domains = {};
+
+  BANK.m1.forEach((q, i) => {
+    const u = state.responses.m1[i] || "";
+    const ok = isCorrect(q, u);
+    if (ok) m1Raw++;
+    domains[q.d] = domains[q.d] || { c: 0, t: 0 };
+    domains[q.d].t++; if (ok) domains[q.d].c++;
+    allItems.push({ mod: 1, num: i+1, q, u, ok, flg: !!state.flags.m1[i] });
+  });
+  BANK[state.track].forEach((q, i) => {
+    const u = state.responses.m2[i] || "";
+    const ok = isCorrect(q, u);
+    if (ok) m2Raw++;
+    domains[q.d] = domains[q.d] || { c: 0, t: 0 };
+    domains[q.d].t++; if (ok) domains[q.d].c++;
+    allItems.push({ mod: 2, num: i+1, q, u, ok, flg: !!state.flags.m2[i] });
+  });
+
+  const totalRaw = m1Raw + m2Raw;
+  const isUpper = state.track === "m2_upper";
+  const scaled = isUpper
+    ? Math.min(760, Math.round((360 + (totalRaw / 44) * 400) / 10) * 10)
+    : Math.min(580, Math.round((160 + (totalRaw / 44) * 420) / 10) * 10);
+
+  const domainHtml = Object.entries(domains).map(([name, d]) => {
+    const pct = Math.round((d.c / d.t) * 100);
+    return `<div class="domain-bar-row">
+      <div class="domain-bar-head"><span>${name}</span><span>${d.c}/${d.t} (${pct}%)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join("");
+
+  const filtered = allItems.filter(it =>
+    filter === "all" ? true : filter === "wrong" ? !it.ok : it.flg
+  );
+
+  const itemsHtml = filtered.map(it => `
+    <div class="review-item ${it.ok ? "correct" : "incorrect"}">
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--cb-muted);margin-bottom:6px;">
+        <strong>Module ${it.mod}, Q${it.num} • ${it.q.d}</strong>
+        <span>${it.ok ? "✓ Correct" : "✕ Incorrect"} ${it.flg ? "• ⚑ Marked" : ""}</span>
+      </div>
+      <div style="margin-bottom:8px;">${it.q.q}</div>
+      <div style="font-size:14px;">Your Answer: <strong>${it.u || "(Blank)"}</strong>  |  Correct Answer: <strong>${Array.isArray(it.q.a) ? it.q.a[0] : it.q.a}</strong></div>
+      <div class="exp-box"><strong>Explanation:</strong> ${it.q.e}</div>
+    </div>`).join("");
+
+  document.getElementById("report-content").innerHTML = `
+    <div class="report-header">
+      <div>
+        <div style="font-size:13px;opacity:0.85;">Digital PSAT/NMSQT Math Diagnostic Report</div>
+        <h2 style="font-size:26px;margin:4px 0;">${state.studentName}</h2>
+        <div style="font-size:14px;opacity:0.9;">Raw Score: ${totalRaw}/44 (M1: ${m1Raw}/22, M2: ${m2Raw}/22 • ${isUpper ? "Upper Track" : "Standard Track"})</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:12px;text-transform:uppercase;letter-spacing:1px;">Estimated Scaled Score</div>
+        <div class="score-big">${scaled}</div>
+        <div style="font-size:12px;opacity:0.8;">out of 760</div>
+      </div>
+    </div>
+
+    <div class="report-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+        <h3>Domain Mastery Breakdown</h3>
+        <div class="no-print" style="display:flex;gap:8px;">
+          <button class="btn-outline" onclick="window.print()">Print / Save PDF</button>
+          <button class="btn-primary" onclick="downloadJson(${scaled}, ${totalRaw})">Download Tutor JSON</button>
+        </div>
+      </div>
+      ${domainHtml}
+    </div>
+
+    <div class="report-card">
+      <h3 style="margin-bottom:12px;">Question-by-Question Review</h3>
+      <div class="filter-bar no-print">
+        <button class="filter-pill ${filter==='all'?'active':''}" onclick="renderReport('all')">All (44)</button>
+        <button class="filter-pill ${filter==='wrong'?'active':''}" onclick="renderReport('wrong')">Incorrect (${allItems.filter(x=>!x.ok).length})</button>
+        <button class="filter-pill ${filter==='flagged'?'active':''}" onclick="renderReport('flagged')">Marked (${allItems.filter(x=>x.flg).length})</button>
+      </div>
+      ${itemsHtml || "<p>No questions match this filter.</p>"}
+    </div>`;
+  renderMath(document.getElementById("report-content"));
+}
+
+function downloadJson(scaled, totalRaw) {
+  const payload = {
+    student: state.studentName,
+    date: new Date().toISOString(),
+    scaledScore: scaled,
+    rawScore: `${totalRaw}/44`,
+    module2Track: state.track,
+    responses: state.responses
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `PSAT_Math_Report_${state.studentName.replace(/\s+/g,"_")}.json`;
+  a.click();
+}
+
+// ================= FLOATING DRAGGABLE WINDOWS =================
+function toggleFloat(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle("hidden");
+  if (!el.classList.contains("hidden")) renderMath(el);
+}
+
+let dragEl = null, dx = 0, dy = 0;
+function startDrag(e, id) {
+  dragEl = document.getElementById(id);
+  const rect = dragEl.getBoundingClientRect();
+  dx = e.clientX - rect.left;
+  dy = e.clientY - rect.top;
+  document.onmousemove = ev => {
+    if (!dragEl) return;
+    dragEl.style.left = Math.max(0, ev.clientX - dx) + "px";
+    dragEl.style.top = Math.max(0, ev.clientY - dy) + "px";
+    dragEl.style.right = "auto";
+  };
+  document.onmouseup = () => { dragEl = null; document.onmousemove = null; };
+}
+</script>
 </body>
 </html>
