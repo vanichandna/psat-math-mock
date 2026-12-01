@@ -9,246 +9,184 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>
   :root {
-    --cb-navy: #122140;
-    --cb-blue: #324dc7;
-    --cb-blue-hover: #253ba1;
-    --cb-sky: #e8f0fe;
-    --cb-yellow: #ffd200;
-    --cb-bg: #f4f6fa;
-    --cb-border: #d5d9e2;
-    --cb-text: #1b1e23;
-    --cb-muted: #5a6270;
-    --cb-danger: #c62828;
-    --cb-success: #1b7f46;
-    --cb-warn: #d97706;
+    --cb-navy:#122140; --cb-blue:#324dc7; --cb-blue-hover:#253ba1; --cb-sky:#e8f0fe;
+    --cb-yellow:#ffd200; --cb-bg:#f4f6fa; --cb-border:#d5d9e2; --cb-text:#1b1e23;
+    --cb-muted:#5a6270; --cb-danger:#c62828; --cb-success:#1b7f46;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: var(--cb-text);
-    background: #fff;
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--cb-text); background:#fff; height:100vh; overflow:hidden; display:flex; flex-direction:column;
   }
-  .hidden { display: none !important; }
+  .hidden { display:none !important; }
 
-  /* ================= FRONT PAGE (BLUEBOOK LOBBY) ================= */
-  #front-screen {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    background: var(--cb-bg);
-    display: block;
-    padding-bottom: 48px;
+  /* FRONT PAGE */
+  #front-screen { flex:1; min-height:0; overflow-y:auto; background:var(--cb-bg); display:block; padding-bottom:48px; }
+  .bb-top-nav { background:var(--cb-navy); color:#fff; padding:14px 28px; display:flex; align-items:center; justify-content:space-between; border-bottom:4px solid var(--cb-yellow); }
+  .bb-brand { display:flex; align-items:center; gap:12px; font-size:20px; font-weight:700; }
+  .bb-logo-icon { width:30px; height:30px; background:var(--cb-blue); border:2px solid #fff; border-radius:6px; display:grid; place-items:center; font-weight:800; font-size:16px; }
+  .bb-badge { font-size:12px; background:rgba(255,255,255,0.16); padding:4px 10px; border-radius:99px; font-weight:600; }
+  .front-container { max-width:880px; width:92%; margin:28px auto 0; background:#fff; border:1px solid var(--cb-border); border-radius:12px; box-shadow:0 6px 24px rgba(18,33,64,0.07); overflow:hidden; }
+  .front-hero { background:linear-gradient(135deg,#122140 0%,#243b73 100%); color:#fff; padding:28px 36px; }
+  .front-hero .eyebrow { font-size:12px; text-transform:uppercase; letter-spacing:1.2px; color:var(--cb-yellow); font-weight:700; margin-bottom:8px; }
+  .front-hero h1 { font-size:28px; font-weight:700; margin-bottom:8px; }
+  .front-hero p { font-size:15px; opacity:0.9; }
+  .front-body { padding:26px 36px 32px; }
+  .exam-meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:20px; }
+  .meta-card { background:var(--cb-bg); border:1px solid var(--cb-border); border-radius:8px; padding:14px 16px; }
+  .meta-card .label { font-size:11.5px; color:var(--cb-muted); font-weight:700; text-transform:uppercase; }
+  .meta-card .val { font-size:17px; font-weight:700; margin-top:4px; color:var(--cb-navy); }
+  .front-rules { border:1px solid var(--cb-border); border-radius:8px; padding:16px 22px; margin-bottom:20px; background:#fcfdff; }
+  .front-rules h3 { font-size:15px; margin-bottom:8px; color:var(--cb-navy); }
+  .front-rules ul { padding-left:20px; font-size:14px; line-height:1.6; color:#333; }
+  .front-form { display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end; justify-content:space-between; padding-top:14px; border-top:1px solid var(--cb-border); }
+  .field-group { display:flex; flex-direction:column; gap:6px; min-width:190px; flex:1; }
+  .field-group label { font-size:13px; font-weight:600; color:var(--cb-navy); }
+  .field-group input,.field-group select { padding:10px 12px; border:1px solid #b8bfcc; border-radius:6px; font-size:14px; }
+  .btn-primary { background:var(--cb-blue); color:#fff; border:none; border-radius:99px; padding:11px 26px; font-size:15px; font-weight:600; cursor:pointer; }
+  .btn-primary:hover { background:var(--cb-blue-hover); }
+  .btn-outline { background:#fff; color:var(--cb-navy); border:1.5px solid var(--cb-navy); border-radius:99px; padding:8px 18px; font-size:14px; font-weight:600; cursor:pointer; }
+  .btn-outline:hover { background:var(--cb-bg); }
+
+  /* DIRECTIONS */
+  #directions-screen { flex:1; min-height:0; overflow-y:auto; background:#fff; display:block; padding:40px 20px; }
+  .dir-card { max-width:720px; width:100%; margin:0 auto; border:1px solid var(--cb-border); border-radius:10px; padding:36px; box-shadow:0 4px 18px rgba(0,0,0,0.06); }
+  .dir-card h2 { font-size:24px; color:var(--cb-navy); margin-bottom:6px; }
+  .dir-sub { font-size:14.5px; color:var(--cb-muted); margin-bottom:20px; font-weight:700; }
+  .dir-text { font-size:14.5px; line-height:1.7; color:#222; margin-bottom:24px; }
+  .dir-text p { margin-bottom:12px; }
+
+  /* EXAM INTERFACE */
+  #exam-screen { flex:1; min-height:0; display:flex; flex-direction:column; height:100vh; overflow:hidden; }
+  .exam-header { height:62px; flex-shrink:0; background:#f8f9fc; padding:0 24px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
+  .header-left { display:flex; flex-direction:column; }
+  .module-title { font-size:16px; font-weight:700; }
+  .dir-toggle { background:none; border:none; padding:0; font-size:13px; color:var(--cb-muted); cursor:pointer; text-align:left; font-weight:600; width:fit-content; }
+  .header-center { text-align:center; }
+  .timer-display { font-size:20px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .timer-display.warn { color:var(--cb-danger); }
+  .timer-hide-btn { background:#fff; border:1px solid #bbb; border-radius:99px; font-size:11px; padding:2px 10px; cursor:pointer; margin-top:2px; }
+  .header-right { display:flex; justify-content:flex-end; gap:10px; align-items:center; }
+  .tool-btn { background:#fff; border:1px solid #c5cad6; border-radius:6px; padding:6px 12px; font-size:13px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:6px; }
+  .tool-btn:hover { background:var(--cb-sky); border-color:var(--cb-blue); color:var(--cb-blue); }
+  .bb-dashed-bar { height:3px; flex-shrink:0; background:repeating-linear-gradient(90deg,#1b1e23 0 18px,transparent 18px 22px); opacity:0.75; }
+  .exam-main { flex:1; min-height:0; overflow-y:auto; padding:28px 32px; background:#fff; }
+  .q-wrapper { max-width:780px; margin:0 auto; }
+  .q-wrapper.spr-split { max-width:1160px; display:grid; grid-template-columns:1fr 1.15fr; gap:36px; align-items:start; }
+  .spr-guide { border-right:2px solid #e4e7ef; padding-right:28px; font-size:13.5px; line-height:1.55; color:#2b2f38; }
+  .spr-guide h4 { font-size:15px; margin-bottom:10px; color:var(--cb-navy); }
+  .spr-guide ul { padding-left:18px; margin-bottom:14px; }
+  .spr-guide li { margin-bottom:6px; }
+  .spr-table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:8px; }
+  .spr-table th,.spr-table td { border:1px solid #cfd5e0; padding:6px 8px; text-align:left; }
+  .spr-table th { background:#f1f3f8; }
+  .q-toolbar { display:flex; align-items:center; justify-content:space-between; background:#f1f3f8; border-bottom:2px dashed #aeb5c2; padding:6px 12px; margin-bottom:20px; }
+  .q-toolbar-left { display:flex; align-items:center; gap:14px; }
+  .q-num-badge { background:#1b1e23; color:#fff; font-weight:700; font-size:15px; min-width:30px; height:30px; display:grid; place-items:center; }
+  .flag-btn { background:none; border:none; cursor:pointer; font-size:13.5px; font-weight:600; color:#333; display:flex; align-items:center; gap:6px; }
+  .flag-btn.flagged { color:var(--cb-danger); }
+  .elim-toggle { background:#fff; border:1px solid #999; border-radius:4px; padding:3px 8px; font-size:12px; font-weight:700; cursor:pointer; text-decoration:line-through; }
+  .elim-toggle.active { background:var(--cb-navy); color:#fff; border-color:var(--cb-navy); }
+  .q-stem { font-size:16.5px; line-height:1.65; margin-bottom:20px; color:#111; }
+  .q-visual { margin:14px 0 22px; display:flex; justify-content:center; }
+  .q-data-table { border-collapse:collapse; font-size:14.5px; min-width:300px; }
+  .q-data-table th,.q-data-table td { border:1px solid #333; padding:8px 14px; text-align:center; }
+  .q-data-table th { background:#f1f3f8; font-weight:700; }
+  .mcq-list { display:flex; flex-direction:column; gap:12px; }
+  .mcq-row { display:flex; align-items:center; gap:10px; }
+  .mcq-option { flex:1; display:flex; align-items:center; gap:14px; border:1.5px solid #444; border-radius:8px; padding:12px 16px; cursor:pointer; background:#fff; font-size:16px; }
+  .mcq-option:hover { background:#f5f8ff; }
+  .mcq-option.selected { border:2px solid var(--cb-blue); background:var(--cb-sky); }
+  .mcq-option.eliminated { opacity:0.38; text-decoration:line-through; }
+  .opt-letter { width:28px; height:28px; border-radius:50%; border:1.5px solid #333; display:grid; place-items:center; font-weight:700; font-size:14px; flex-shrink:0; }
+  .mcq-option.selected .opt-letter { background:var(--cb-blue); border-color:var(--cb-blue); color:#fff; }
+  .elim-x { background:#fff; border:1px solid #999; border-radius:50%; width:26px; height:26px; font-size:12px; font-weight:700; cursor:pointer; color:#444; flex-shrink:0; }
+  .spr-input { width:190px; padding:12px 14px; font-size:20px; font-weight:600; border:2px solid #333; border-radius:6px; }
+  .spr-preview { margin-top:12px; font-size:15px; color:var(--cb-muted); min-height:28px; }
+  .exam-footer { height:62px; flex-shrink:0; background:#f8f9fc; padding:0 24px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
+  .footer-name { font-size:14px; font-weight:600; }
+  .nav-trigger { background:#1b1e23; color:#fff; border:none; border-radius:8px; padding:9px 18px; font-size:14px; font-weight:700; cursor:pointer; }
+  .footer-right { display:flex; justify-content:flex-end; gap:10px; }
+
+  .nav-popover { position:fixed; bottom:74px; left:50%; transform:translateX(-50%); width:440px; max-width:94vw; background:#fff; border:1px solid #c5cad6; border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,0.22); padding:20px; z-index:400; }
+  .nav-pop-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .nav-legend { display:flex; gap:14px; font-size:12px; color:var(--cb-muted); margin-bottom:14px; border-bottom:1px solid #eee; padding-bottom:10px; }
+  .nav-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin-bottom:16px; }
+  .nav-cell { height:36px; border:1.5px dashed #777; background:#fff; border-radius:4px; font-weight:700; font-size:14px; cursor:pointer; position:relative; color:var(--cb-blue); }
+  .nav-cell.answered { border:1.5px solid var(--cb-blue); background:var(--cb-blue); color:#fff; }
+  .nav-cell.current { outline:2.5px solid #1b1e23; outline-offset:2px; }
+  .nav-cell.flagged::after { content:"⚑"; position:absolute; top:-7px; right:-4px; color:var(--cb-danger); font-size:12px; background:#fff; border-radius:50%; }
+  .review-grid-wrap { max-width:720px; margin:20px auto; text-align:center; }
+  .review-box { border:1px solid var(--cb-border); border-radius:10px; padding:24px; background:#fff; margin-top:20px; }
+
+  .float-win { position:fixed; top:76px; right:24px; width:480px; height:540px; max-width:92vw; max-height:80vh; background:#fff; border:1px solid #9aa2b1; border-radius:10px; box-shadow:0 12px 34px rgba(0,0,0,0.25); z-index:500; display:flex; flex-direction:column; overflow:hidden; resize:both; }
+  .float-bar { background:var(--cb-navy); color:#fff; padding:10px 14px; cursor:move; display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:700; user-select:none; }
+  .float-bar button { background:rgba(255,255,255,0.2); border:none; color:#fff; border-radius:4px; padding:3px 9px; cursor:pointer; font-weight:700; }
+  .float-body { flex:1; overflow-y:auto; }
+  .float-body iframe { width:100%; height:100%; border:none; }
+  .dir-modal { position:fixed; top:68px; left:24px; width:460px; max-width:90vw; background:#fff; border:1px solid #bbb; border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,0.18); padding:18px; z-index:450; font-size:13.5px; line-height:1.6; }
+
+  /* SCORE REPORT */
+  #report-screen { flex:1; min-height:0; overflow-y:auto; background:#eef1f7; padding:26px 16px 60px; }
+  .cb-report { max-width:960px; margin:0 auto; }
+  .cb-banner { background:#fff; border:1px solid var(--cb-border); border-top:6px solid var(--cb-navy); border-radius:8px; padding:24px 30px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .cb-banner-title { font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--cb-blue); font-weight:800; }
+  .cb-banner h1 { font-size:26px; color:var(--cb-navy); margin:4px 0; }
+  .cb-student-meta { font-size:13.5px; color:var(--cb-muted); }
+  .cb-score-grid { display:grid; grid-template-columns:1.5fr 1fr; gap:18px; margin-bottom:18px; }
+  .cb-card { background:#fff; border:1px solid var(--cb-border); border-radius:8px; padding:24px 26px; margin-bottom:18px; }
+  .cb-card h2 { font-size:18px; color:var(--cb-navy); margin-bottom:14px; border-bottom:1px solid #eaedf4; padding-bottom:8px; }
+  .score-hero-row { display:flex; align-items:baseline; gap:16px; margin-bottom:12px; }
+  .cb-big-num { font-size:56px; font-weight:800; color:var(--cb-navy); line-height:1; }
+  .cb-scale-label { font-size:14px; color:var(--cb-muted); font-weight:600; }
+  .scale-bar-wrap { position:relative; margin:22px 0 18px; }
+  .scale-track { height:12px; background:#e3e7f0; border-radius:99px; position:relative; }
+  .scale-fill { height:100%; background:var(--cb-blue); border-radius:99px; }
+  .scale-bench-pin { position:absolute; top:-6px; width:3px; height:24px; background:#111; }
+  .scale-labels { display:flex; justify-content:space-between; font-size:12px; color:var(--cb-muted); margin-top:6px; font-weight:600; }
+  .bench-pill { display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:6px; font-size:13.5px; font-weight:700; margin-top:6px; }
+  .bench-green { background:#e6f6ec; color:#136336; border:1px solid #a7dfbe; }
+  .bench-yellow { background:#fef5e7; color:#9a5b04; border:1px solid #f7d59c; }
+  .bench-red { background:#fdecec; color:#a31d1d; border:1px solid #f5bcbc; }
+  .stat-mini-list { display:flex; flex-direction:column; gap:12px; }
+  .stat-mini { background:#f8f9fc; border:1px solid #e4e8f1; border-radius:6px; padding:12px 14px; }
+  .stat-mini .k { font-size:11.5px; text-transform:uppercase; color:var(--cb-muted); font-weight:700; }
+  .stat-mini .v { font-size:20px; font-weight:800; color:var(--cb-navy); margin-top:2px; }
+  .stat-mini .s { font-size:12px; color:var(--cb-muted); margin-top:2px; }
+  .ks-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .ks-box { border:1px solid #e2e6ef; border-radius:8px; padding:16px; background:#fcfdff; }
+  .ks-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px; }
+  .ks-name { font-size:15px; font-weight:700; color:var(--cb-navy); }
+  .ks-band-txt { font-size:12.5px; font-weight:700; color:var(--cb-blue); }
+  .ks-meta { font-size:12px; color:var(--cb-muted); margin-bottom:10px; }
+  .cb-7bars { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+  .cb-seg { height:11px; background:#dfe4ee; border-radius:2px; }
+  .cb-seg.filled { background:var(--cb-blue); }
+  .subskill-table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  .subskill-table th,.subskill-table td { border-bottom:1px solid #eaedf4; padding:9px 10px; text-align:left; }
+  .subskill-table th { font-size:11.5px; text-transform:uppercase; color:var(--cb-muted); background:#f8f9fc; }
+  .tag-pill { display:inline-block; padding:2px 9px; border-radius:99px; font-size:11.5px; font-weight:700; }
+  .tag-weak { background:#fdecec; color:#a31d1d; }
+  .tag-mid { background:#fef5e7; color:#9a5b04; }
+  .tag-strong { background:#e6f6ec; color:#136336; }
+  .sub-tag-inline { display:inline-block; background:#eef2ff; color:#2b44b5; padding:2px 8px; border-radius:4px; font-size:11.5px; font-weight:700; margin-left:6px; }
+  .filter-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .filter-pill { padding:6px 14px; border-radius:99px; border:1px solid #ccc; background:#fff; font-size:13px; font-weight:600; cursor:pointer; }
+  .filter-pill.active { background:var(--cb-navy); color:#fff; border-color:var(--cb-navy); }
+  .review-item { border:1px solid var(--cb-border); border-radius:8px; padding:16px; margin-bottom:12px; }
+  .review-item.correct { border-left:5px solid var(--cb-success); }
+  .review-item.incorrect { border-left:5px solid var(--cb-danger); }
+  .exp-box { background:#f8f9fc; padding:10px 14px; border-radius:6px; margin-top:10px; font-size:14px; }
+
+  @media (max-width:820px) {
+    .q-wrapper.spr-split,.cb-score-grid,.ks-grid { grid-template-columns:1fr; }
+    .spr-guide { border-right:none; border-bottom:2px solid #e4e7ef; padding-right:0; padding-bottom:18px; }
   }
-  .bb-top-nav {
-    background: var(--cb-navy); color: #fff; padding: 14px 28px;
-    display: flex; align-items: center; justify-content: space-between;
-    border-bottom: 4px solid var(--cb-yellow);
-  }
-  .bb-brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; }
-  .bb-logo-icon {
-    width: 30px; height: 30px; background: var(--cb-blue); border: 2px solid #fff;
-    border-radius: 6px; display: grid; place-items: center; font-weight: 800; font-size: 16px;
-  }
-  .bb-badge { font-size: 12px; background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 99px; font-weight: 600; }
-  .front-container {
-    max-width: 880px; width: 92%; margin: 28px auto 0; background: #fff;
-    border: 1px solid var(--cb-border); border-radius: 12px;
-    box-shadow: 0 6px 24px rgba(18,33,64,0.07); overflow: hidden;
-  }
-  .front-hero { background: linear-gradient(135deg, #122140 0%, #243b73 100%); color: #fff; padding: 28px 36px; }
-  .front-hero .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--cb-yellow); font-weight: 700; margin-bottom: 8px; }
-  .front-hero h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
-  .front-hero p { font-size: 15px; opacity: 0.9; }
-  .front-body { padding: 26px 36px 32px; }
-  .exam-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 20px; }
-  .meta-card { background: var(--cb-bg); border: 1px solid var(--cb-border); border-radius: 8px; padding: 14px 16px; }
-  .meta-card .label { font-size: 11.5px; color: var(--cb-muted); font-weight: 700; text-transform: uppercase; }
-  .meta-card .val { font-size: 17px; font-weight: 700; margin-top: 4px; color: var(--cb-navy); }
-  .front-rules { border: 1px solid var(--cb-border); border-radius: 8px; padding: 16px 22px; margin-bottom: 20px; background: #fcfdff; }
-  .front-rules h3 { font-size: 15px; margin-bottom: 8px; color: var(--cb-navy); }
-  .front-rules ul { padding-left: 20px; font-size: 14px; line-height: 1.6; color: #333; }
-  .front-form { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--cb-border); }
-  .field-group { display: flex; flex-direction: column; gap: 6px; min-width: 190px; flex: 1; }
-  .field-group label { font-size: 13px; font-weight: 600; color: var(--cb-navy); }
-  .field-group input, .field-group select { padding: 10px 12px; border: 1px solid #b8bfcc; border-radius: 6px; font-size: 14px; }
-  .btn-primary { background: var(--cb-blue); color: #fff; border: none; border-radius: 99px; padding: 11px 26px; font-size: 15px; font-weight: 600; cursor: pointer; }
-  .btn-primary:hover { background: var(--cb-blue-hover); }
-  .btn-outline { background: #fff; color: var(--cb-navy); border: 1.5px solid var(--cb-navy); border-radius: 99px; padding: 8px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
-  .btn-outline:hover { background: var(--cb-bg); }
-
-  /* ================= DIRECTIONS INTERSTITIAL ================= */
-  #directions-screen {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    background: #fff;
-    display: block;
-    padding: 40px 20px;
-  }
-  .dir-card {
-    max-width: 720px;
-    width: 100%;
-    margin: 0 auto;
-    border: 1px solid var(--cb-border);
-    border-radius: 10px;
-    padding: 36px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
-  }
-  .dir-card h2 { font-size: 24px; color: var(--cb-navy); margin-bottom: 6px; }
-  .dir-sub { font-size: 14.5px; color: var(--cb-muted); margin-bottom: 20px; font-weight: 700; }
-  .dir-text { font-size: 14.5px; line-height: 1.7; color: #222; margin-bottom: 24px; }
-  .dir-text p { margin-bottom: 12px; }
-
-  /* ================= EXAM INTERFACE ================= */
-  #exam-screen { flex: 1; min-height: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-  .exam-header { height: 62px; flex-shrink: 0; background: #f8f9fc; padding: 0 24px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
-  .header-left { display: flex; flex-direction: column; }
-  .module-title { font-size: 16px; font-weight: 700; }
-  .dir-toggle { background: none; border: none; padding: 0; font-size: 13px; color: var(--cb-muted); cursor: pointer; text-align: left; font-weight: 600; width: fit-content; }
-  .header-center { text-align: center; }
-  .timer-display { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .timer-display.warn { color: var(--cb-danger); }
-  .timer-hide-btn { background: #fff; border: 1px solid #bbb; border-radius: 99px; font-size: 11px; padding: 2px 10px; cursor: pointer; margin-top: 2px; }
-  .header-right { display: flex; justify-content: flex-end; gap: 10px; align-items: center; }
-  .tool-btn { background: #fff; border: 1px solid #c5cad6; border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; }
-  .tool-btn:hover { background: var(--cb-sky); border-color: var(--cb-blue); color: var(--cb-blue); }
-  .bb-dashed-bar { height: 3px; flex-shrink: 0; background: repeating-linear-gradient(90deg, #1b1e23 0 18px, transparent 18px 22px); opacity: 0.75; }
-  .exam-main { flex: 1; min-height: 0; overflow-y: auto; padding: 28px 32px; background: #fff; }
-  .q-wrapper { max-width: 780px; margin: 0 auto; }
-  .q-wrapper.spr-split { max-width: 1160px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 36px; align-items: start; }
-  .spr-guide { border-right: 2px solid #e4e7ef; padding-right: 28px; font-size: 13.5px; line-height: 1.55; color: #2b2f38; }
-  .spr-guide h4 { font-size: 15px; margin-bottom: 10px; color: var(--cb-navy); }
-  .spr-guide ul { padding-left: 18px; margin-bottom: 14px; }
-  .spr-guide li { margin-bottom: 6px; }
-  .spr-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
-  .spr-table th, .spr-table td { border: 1px solid #cfd5e0; padding: 6px 8px; text-align: left; }
-  .spr-table th { background: #f1f3f8; }
-  .q-toolbar { display: flex; align-items: center; justify-content: space-between; background: #f1f3f8; border-bottom: 2px dashed #aeb5c2; padding: 6px 12px; margin-bottom: 20px; }
-  .q-toolbar-left { display: flex; align-items: center; gap: 14px; }
-  .q-num-badge { background: #1b1e23; color: #fff; font-weight: 700; font-size: 15px; min-width: 30px; height: 30px; display: grid; place-items: center; }
-  .flag-btn { background: none; border: none; cursor: pointer; font-size: 13.5px; font-weight: 600; color: #333; display: flex; align-items: center; gap: 6px; }
-  .flag-btn.flagged { color: var(--cb-danger); }
-  .elim-toggle { background: #fff; border: 1px solid #999; border-radius: 4px; padding: 3px 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: line-through; }
-  .elim-toggle.active { background: var(--cb-navy); color: #fff; border-color: var(--cb-navy); }
-  .q-stem { font-size: 16.5px; line-height: 1.65; margin-bottom: 20px; color: #111; }
-  .q-visual { margin: 14px 0 22px; display: flex; justify-content: center; }
-  .q-data-table { border-collapse: collapse; font-size: 14.5px; min-width: 300px; }
-  .q-data-table th, .q-data-table td { border: 1px solid #333; padding: 8px 14px; text-align: center; }
-  .q-data-table th { background: #f1f3f8; font-weight: 700; }
-  .mcq-list { display: flex; flex-direction: column; gap: 12px; }
-  .mcq-row { display: flex; align-items: center; gap: 10px; }
-  .mcq-option { flex: 1; display: flex; align-items: center; gap: 14px; border: 1.5px solid #444; border-radius: 8px; padding: 12px 16px; cursor: pointer; background: #fff; font-size: 16px; }
-  .mcq-option:hover { background: #f5f8ff; }
-  .mcq-option.selected { border: 2px solid var(--cb-blue); background: var(--cb-sky); }
-  .mcq-option.eliminated { opacity: 0.38; text-decoration: line-through; }
-  .opt-letter { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #333; display: grid; place-items: center; font-weight: 700; font-size: 14px; flex-shrink: 0; }
-  .mcq-option.selected .opt-letter { background: var(--cb-blue); border-color: var(--cb-blue); color: #fff; }
-  .elim-x { background: #fff; border: 1px solid #999; border-radius: 50%; width: 26px; height: 26px; font-size: 12px; font-weight: 700; cursor: pointer; color: #444; flex-shrink: 0; }
-  .spr-input { width: 190px; padding: 12px 14px; font-size: 20px; font-weight: 600; border: 2px solid #333; border-radius: 6px; }
-  .spr-preview { margin-top: 12px; font-size: 15px; color: var(--cb-muted); min-height: 28px; }
-  .exam-footer { height: 62px; flex-shrink: 0; background: #f8f9fc; padding: 0 24px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
-  .footer-name { font-size: 14px; font-weight: 600; }
-  .nav-trigger { background: #1b1e23; color: #fff; border: none; border-radius: 8px; padding: 9px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
-  .footer-right { display: flex; justify-content: flex-end; gap: 10px; }
-
-  .nav-popover { position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%); width: 440px; max-width: 94vw; background: #fff; border: 1px solid #c5cad6; border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.22); padding: 20px; z-index: 400; }
-  .nav-pop-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .nav-legend { display: flex; gap: 14px; font-size: 12px; color: var(--cb-muted); margin-bottom: 14px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
-  .nav-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 16px; }
-  .nav-cell { height: 36px; border: 1.5px dashed #777; background: #fff; border-radius: 4px; font-weight: 700; font-size: 14px; cursor: pointer; position: relative; color: var(--cb-blue); }
-  .nav-cell.answered { border: 1.5px solid var(--cb-blue); background: var(--cb-blue); color: #fff; }
-  .nav-cell.current { outline: 2.5px solid #1b1e23; outline-offset: 2px; }
-  .nav-cell.flagged::after { content: "⚑"; position: absolute; top: -7px; right: -4px; color: var(--cb-danger); font-size: 12px; background: #fff; border-radius: 50%; }
-  .review-grid-wrap { max-width: 720px; margin: 20px auto; text-align: center; }
-  .review-box { border: 1px solid var(--cb-border); border-radius: 10px; padding: 24px; background: #fff; margin-top: 20px; }
-
-  .float-win { position: fixed; top: 76px; right: 24px; width: 480px; height: 540px; max-width: 92vw; max-height: 80vh; background: #fff; border: 1px solid #9aa2b1; border-radius: 10px; box-shadow: 0 12px 34px rgba(0,0,0,0.25); z-index: 500; display: flex; flex-direction: column; overflow: hidden; resize: both; }
-  .float-bar { background: var(--cb-navy); color: #fff; padding: 10px 14px; cursor: move; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; user-select: none; }
-  .float-bar button { background: rgba(255,255,255,0.2); border: none; color: #fff; border-radius: 4px; padding: 3px 9px; cursor: pointer; font-weight: 700; }
-  .float-body { flex: 1; overflow-y: auto; }
-  .float-body iframe { width: 100%; height: 100%; border: none; }
-  .dir-modal { position: fixed; top: 68px; left: 24px; width: 460px; max-width: 90vw; background: #fff; border: 1px solid #bbb; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.18); padding: 18px; z-index: 450; font-size: 13.5px; line-height: 1.6; }
-
-  /* ================= OFFICIAL COLLEGE BOARD-STYLE PSAT SCORE REPORT ================= */
-  #report-screen {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    background: #eef1f7;
-    padding: 26px 16px 60px;
-  }
-  .cb-report { max-width: 960px; margin: 0 auto; }
-  .cb-banner {
-    background: #fff; border: 1px solid var(--cb-border); border-top: 6px solid var(--cb-navy);
-    border-radius: 8px; padding: 24px 30px; margin-bottom: 18px;
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
-  }
-  .cb-banner-title { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--cb-blue); font-weight: 800; }
-  .cb-banner h1 { font-size: 26px; color: var(--cb-navy); margin: 4px 0; }
-  .cb-student-meta { font-size: 13.5px; color: var(--cb-muted); }
-
-  .cb-score-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; margin-bottom: 18px; }
-  .cb-card { background: #fff; border: 1px solid var(--cb-border); border-radius: 8px; padding: 24px 26px; margin-bottom: 18px; }
-  .cb-card h2 { font-size: 18px; color: var(--cb-navy); margin-bottom: 14px; border-bottom: 1px solid #eaedf4; padding-bottom: 8px; }
-
-  .score-hero-row { display: flex; align-items: baseline; gap: 16px; margin-bottom: 12px; }
-  .cb-big-num { font-size: 56px; font-weight: 800; color: var(--cb-navy); line-height: 1; }
-  .cb-scale-label { font-size: 14px; color: var(--cb-muted); font-weight: 600; }
-
-  /* 160-760 Scale Bar */
-  .scale-bar-wrap { position: relative; margin: 22px 0 18px; }
-  .scale-track { height: 12px; background: #e3e7f0; border-radius: 99px; position: relative; }
-  .scale-fill { height: 100%; background: var(--cb-blue); border-radius: 99px; }
-  .scale-bench-pin { position: absolute; top: -6px; width: 3px; height: 24px; background: #111; }
-  .scale-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--cb-muted); margin-top: 6px; font-weight: 600; }
-
-  .bench-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 6px; font-size: 13.5px; font-weight: 700; margin-top: 6px; }
-  .bench-green { background: #e6f6ec; color: #136336; border: 1px solid #a7dfbe; }
-  .bench-yellow { background: #fef5e7; color: #9a5b04; border: 1px solid #f7d59c; }
-  .bench-red { background: #fdecec; color: #a31d1d; border: 1px solid #f5bcbc; }
-
-  .stat-mini-list { display: flex; flex-direction: column; gap: 12px; }
-  .stat-mini { background: #f8f9fc; border: 1px solid #e4e8f1; border-radius: 6px; padding: 12px 14px; }
-  .stat-mini .k { font-size: 11.5px; text-transform: uppercase; color: var(--cb-muted); font-weight: 700; }
-  .stat-mini .v { font-size: 20px; font-weight: 800; color: var(--cb-navy); margin-top: 2px; }
-  .stat-mini .s { font-size: 12px; color: var(--cb-muted); margin-top: 2px; }
-
-  /* Knowledge & Skills 7-Bar Grid */
-  .ks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .ks-box { border: 1px solid #e2e6ef; border-radius: 8px; padding: 16px; background: #fcfdff; }
-  .ks-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
-  .ks-name { font-size: 15px; font-weight: 700; color: var(--cb-navy); }
-  .ks-band-txt { font-size: 12.5px; font-weight: 700; color: var(--cb-blue); }
-  .ks-meta { font-size: 12px; color: var(--cb-muted); margin-bottom: 10px; }
-  .cb-7bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-  .cb-seg { height: 11px; background: #dfe4ee; border-radius: 2px; }
-  .cb-seg.filled { background: var(--cb-blue); }
-
-  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-  .filter-pill { padding: 6px 14px; border-radius: 99px; border: 1px solid #ccc; background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .filter-pill.active { background: var(--cb-navy); color: #fff; border-color: var(--cb-navy); }
-  .review-item { border: 1px solid var(--cb-border); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
-  .review-item.correct { border-left: 5px solid var(--cb-success); }
-  .review-item.incorrect { border-left: 5px solid var(--cb-danger); }
-  .exp-box { background: #f8f9fc; padding: 10px 14px; border-radius: 6px; margin-top: 10px; font-size: 14px; }
-
-  @media (max-width: 820px) {
-    .q-wrapper.spr-split, .cb-score-grid, .ks-grid { grid-template-columns: 1fr; }
-    .spr-guide { border-right: none; border-bottom: 2px solid #e4e7ef; padding-right: 0; padding-bottom: 18px; }
-  }
-  @media print {
-    body { height: auto; overflow: visible; }
-    .no-print { display: none !important; }
-  }
+  @media print { body { height:auto; overflow:visible; } .no-print { display:none !important; } }
 </style>
 </head>
 <body>
 
-<!-- ==================== 1. FRONT PAGE ==================== -->
 <section id="front-screen">
   <header class="bb-top-nav">
     <div class="bb-brand"><div class="bb-logo-icon">B</div><span>Bluebook™ Practice</span></div>
@@ -258,7 +196,7 @@
     <div class="front-hero">
       <div class="eyebrow">Full-Length Adaptive Math Mock Exam</div>
       <h1>PSAT/NMSQT® — Section 2: Math</h1>
-      <p>Official two-module adaptive format with built-in Desmos Graphing Calculator, Reference Sheet, and PSAT Score Report.</p>
+      <p>Official two-module adaptive format with built-in Desmos Graphing Calculator, Reference Sheet, and PSAT Diagnostic Score Report.</p>
     </div>
     <div class="front-body">
       <div class="exam-meta-grid">
@@ -301,7 +239,6 @@
   </main>
 </section>
 
-<!-- ==================== 2. DIRECTIONS ==================== -->
 <section id="directions-screen" class="hidden">
   <div class="dir-card">
     <h2 id="dir-heading">Section 2, Module 1: Math</h2>
@@ -315,7 +252,6 @@
   </div>
 </section>
 
-<!-- ==================== 3. EXAM SCREEN ==================== -->
 <section id="exam-screen" class="hidden">
   <header class="exam-header">
     <div class="header-left">
@@ -363,7 +299,7 @@
 </div>
 
 <div id="calc-win" class="float-win hidden">
-  <div class="float-bar" onmousedown="startDrag(event, 'calc-win')">
+  <div class="float-bar" onmousedown="startDrag(event,'calc-win')">
     <span>Graphing Calculator (Desmos)</span>
     <button onclick="toggleFloat('calc-win')">✕</button>
   </div>
@@ -371,7 +307,7 @@
 </div>
 
 <div id="ref-win" class="float-win hidden" style="right:60px;width:500px;height:520px;">
-  <div class="float-bar" onmousedown="startDrag(event, 'ref-win')">
+  <div class="float-bar" onmousedown="startDrag(event,'ref-win')">
     <span>Reference Sheet</span>
     <button onclick="toggleFloat('ref-win')">✕</button>
   </div>
@@ -391,7 +327,6 @@
   </div>
 </div>
 
-<!-- ==================== 4. PSAT SCORE REPORT ==================== -->
 <section id="report-screen" class="hidden">
   <div class="cb-report" id="report-content"></div>
 </section>
@@ -405,100 +340,100 @@ const VISUALS = {
   quadTable: `<table class="q-data-table"><tr><th>$x$</th><td>$-2$</td><td>$0$</td><td>$4$</td></tr><tr><th>$h(x)$</th><td>$0$</td><td>$-16$</td><td>$0$</td></tr></table>`
 };
 
-// ================= AUTHENTIC PSAT/NMSQT 66-QUESTION ADAPTIVE BANK =================
 const BANK = {
   m1: [
-    { d:"Algebra", t:"mcq", q:"A streaming service charges a one-time activation fee of $\\$15$ plus $\\$12$ per month. Which equation gives the total cost $C$, in dollars, for $m$ months of service?", o:["$C = 15m + 12$","$C = 12m + 15$","$C = 27m$","$C = 12(m + 15)$"], a:"B", e:"Fixed fee is $15$ and monthly rate is $12$, giving $C = 12m + 15$." },
-    { d:"Problem-Solving and Data Analysis", t:"mcq", q:"Out of $320$ trees planted in a park, $35\\%$ are oak trees. How many oak trees were planted?", o:["$96$","$112$","$128$","$208$"], a:"B", e:"$0.35 \\times 320 = 112$." },
-    { d:"Algebra", t:"mcq", q:"If $4x - 9 = 19$, what is the value of $8x + 3$?", o:["$28$","$53$","$59$","$65$"], a:"C", e:"$4x = 28 \\implies 8x = 56$. Thus $8x + 3 = 59$." },
-    { d:"Advanced Math", t:"mcq", q:"The function $f$ is defined by $f(x) = 2x^2 - 5x + 3$. What is the value of $f(-2)$?", o:["$-9$","$1$","$15$","$21$"], a:"D", e:"$f(-2) = 2(4) - 5(-2) + 3 = 8 + 10 + 3 = 21$." },
-    { d:"Geometry and Trigonometry", t:"mcq", q:"In $\\triangle ABC$, the measure of $\\angle A$ is $38^\\circ$ and the measure of $\\angle B$ is twice the measure of $\\angle A$. What is the measure, in degrees, of $\\angle C$?", o:["$66^\\circ$","$76^\\circ$","$104^\\circ$","$114^\\circ$"], a:"A", e:"$\\angle B = 76^\\circ$. $\\angle C = 180^\\circ - (38^\\circ + 76^\\circ) = 66^\\circ$." },
-    { d:"Algebra", t:"spr", q:"A bakery sells boxes of $6$ muffins and boxes of $10$ muffins. If a customer buys $x$ boxes of $6$ and $4$ boxes of $10$ for a total of $82$ muffins, what is the value of $x$?", a:["7"], e:"$6x + 40 = 82 \\implies 6x = 42 \\implies x = 7$." },
-    { d:"Problem-Solving and Data Analysis", t:"mcq", v:"twoWay", q:"The table summarizes club preferences for $120$ students. If a student who prefers Arts is selected at random, what is the probability the student is in Grade 11?", o:["$0.20$","$0.34$","$0.60$","$0.70$"], a:"C", e:"Out of $40$ Arts students, $24$ are in Grade 11: $24/40 = 0.60$." },
-    { d:"Advanced Math", t:"mcq", q:"Which expression is equivalent to $(3x^2 - 4x + 7) - 2(x^2 + 3x - 1)$?", o:["$x^2 - 10x + 9$","$x^2 - 10x + 5$","$x^2 + 2x + 9$","$5x^2 + 2x + 5$"], a:"A", e:"$3x^2 - 4x + 7 - 2x^2 - 6x + 2 = x^2 - 10x + 9$." },
-    { d:"Algebra", t:"mcq", v:"linTable", q:"The table shows three values of $x$ and their corresponding values of $f(x)$ for a linear function $f$. What is the $y$-intercept of the graph of $y = f(x)$?", o:["$(0, 3)$","$(0, 4)$","$(0, 5)$","$(0, 7)$"], a:"A", e:"Slope $m = (23-11)/(5-2) = 4$. Using $(2,11)$: $11 = 4(2)+b \\implies b = 3$." },
-    { d:"Geometry and Trigonometry", t:"mcq", v:"parallel", q:"In the figure above, lines $m$ and $n$ are parallel. What is the value of $x$?", o:["$25$","$30$","$34$","$40$"], a:"B", e:"Consecutive interior angles are supplementary: $(3x+10) + (2x+20) = 180 \\implies 5x = 150 \\implies x = 30$." },
-    { d:"Advanced Math", t:"spr", q:"The equation $3^{2x - 1} = 27^x$ has one solution. What is the value of $x$?", a:["-1"], e:"$3^{2x-1} = 3^{3x} \\implies 2x - 1 = 3x \\implies x = -1$." },
-    { d:"Problem-Solving and Data Analysis", t:"mcq", v:"scatter", q:"The line of best fit shown has equation $y = 1.5x + 10$. For the data point at $x = 20$, how much greater is the actual $y$-value than the predicted $y$-value?", o:["$4$","$6$","$8$","$10$"], a:"B", e:"Predicted $y = 1.5(20) + 10 = 40$. Actual is $46$, so $46 - 40 = 6$." },
-    { d:"Algebra", t:"mcq", q:"A system of two linear equations is given by $kx - 6y = 18$ and $4x - 8y = 12$, where $k$ is a constant. If the system has no solution, what is the value of $k$?", o:["$2$","$3$","$6$","$12$"], a:"B", e:"For parallel lines, $k/4 = -6/-8 = 3/4 \\implies k = 3$." },
-    { d:"Advanced Math", t:"mcq", q:"The population $P(t)$ of a bacteria colony $t$ hours after observation begins is modeled by $P(t) = 450(1.08)^{t/2}$. Which statement best interprets $1.08$?", o:["The population increases by $8\\%$ every hour.","The population increases by $8\\%$ every $2$ hours.","The population increases by $108\\%$ every $2$ hours.","The initial population is $108$."], a:"B", e:"The exponent $t/2$ means the growth factor $1.08$ (an $8\\%$ increase) applies once every $2$ hours." },
-    { d:"Geometry and Trigonometry", t:"spr", q:"A right triangle has legs of length $9$ and $12$. What is the value of $\\sin(\\theta)$ if $\\theta$ is the angle opposite the leg of length $9$?", a:["0.6",".6","3/5"], e:"Hypotenuse $= \\sqrt{9^2 + 12^2} = 15$. $\\sin(\\theta) = 9/15 = 3/5 = 0.6$." },
-    { d:"Algebra", t:"mcq", q:"An online store sells posters for $\\$14$ each and frames for $\\$22$ each. A customer spends at most $\\$160$ and buys at least $8$ items. If $p$ is the number of posters and $f$ is the number of frames, which system represents this?", o:["$p+f \\ge 8$; $14p+22f \\le 160$","$p+f \\le 8$; $14p+22f \\ge 160$","$p+f \\ge 160$; $14p+22f \\le 8$","$14p+f \\ge 8$; $p+22f \\le 160$"], a:"A", e:"At least $8$ items is $p+f \\ge 8$; at most $\\$160$ is $14p+22f \\le 160$." },
-    { d:"Problem-Solving and Data Analysis", t:"mcq", q:"A machine produces $240$ bolts per minute. At this rate, how many bolts does it produce in $3.5$ hours?", o:["$840$","$14,400$","$50,400$","$86,400$"], a:"C", e:"$3.5\\text{ hr} = 210\\text{ min}$. $240 \\times 210 = 50,400$." },
-    { d:"Advanced Math", t:"spr", q:"The quadratic equation $x^2 - 14x + c = 0$ has exactly one real solution. What is the value of $c$?", a:["49"], e:"Discriminant $b^2 - 4ac = 0 \\implies (-14)^2 - 4c = 0 \\implies c = 49$." },
-    { d:"Algebra", t:"mcq", q:"Line $k$ passes through $(2, 7)$ and is perpendicular to the line $2x + 5y = 15$. What is the slope of line $k$?", o:["$-\\frac{5}{2}$","$-\\frac{2}{5}$","$\\frac{2}{5}$","$\\frac{5}{2}$"], a:"D", e:"Given line has slope $-2/5$. Perpendicular slope is the negative reciprocal: $5/2$." },
-    { d:"Advanced Math", t:"mcq", v:"quadTable", q:"The table gives three points on the graph of a quadratic function $h$. What is the minimum value of $h(x)$?", o:["$-18$","$-16$","$-12$","$-8$"], a:"A", e:"Roots are $-2$ and $4$, so $h(x) = a(x+2)(x-4)$. Using $(0,-16)$: $-16 = -8a \\implies a = 2$. Vertex at $x = 1$: $h(1) = 2(3)(-3) = -18$." },
-    { d:"Geometry and Trigonometry", t:"spr", q:"A circle in the $xy$-plane has equation $(x + 5)^2 + (y - 2)^2 = 64$. What is the circumference of the circle, divided by $\\pi$?", a:["16"], e:"$r^2 = 64 \\implies r = 8$. Circumference $= 2\\pi r = 16\\pi$, so divided by $\\pi$ is $16$." },
-    { d:"Advanced Math", t:"spr", q:"If $x > 0$ and $(x - 3)^2 = 4(x - 3) + 12$, what is one possible value of $x$?", a:["9","1"], e:"Let $u = x - 3$: $u^2 - 4u - 12 = 0 \\implies (u - 6)(u + 2) = 0$. Thus $u = 6 \\implies x = 9$ or $u = -2 \\implies x = 1$. Both $9$ and $1$ are positive solutions." }
+    { d:"Algebra", s:"Linear Functions & Modeling", t:"mcq", q:"A bike-sharing program charges a flat membership fee of $\\$18$ plus $\\$0.35$ per minute of riding. Which equation gives the total cost $C$, in dollars, for a member who rides $m$ minutes?", o:["$C = 18m + 0.35$","$C = 0.35m + 18$","$C = 18.35m$","$C = 0.35(m + 18)$"], a:"B", e:"Fixed fee is $18$ and per-minute rate is $0.35$, giving $C = 0.35m + 18$." },
+    { d:"Problem-Solving and Data Analysis", s:"Percentages & Compound Changes", t:"mcq", q:"A botanist inspected $450$ seedlings in a greenhouse and found that $28\\%$ had sprouted early. How many seedlings sprouted early?", o:["$112$","$126$","$144$","$324$"], a:"B", e:"$0.28 \\times 450 = 126$." },
+    { d:"Algebra", s:"Linear Equations in 1 Variable", t:"mcq", q:"If $5x - 7 = 18$, what is the value of $10x + 9$?", o:["$34$","$50$","$59$","$64$"], a:"C", e:"$5x = 25 \\implies 10x = 50$. Thus $10x + 9 = 59$." },
+    { d:"Advanced Math", s:"Equivalent Expressions & Factoring", t:"mcq", q:"Which expression is equivalent to $(4x^3 - 3x^2 + 5x) - (2x^3 + 5x^2 - 7x)$?", o:["$2x^3 + 2x^2 - 2x$","$2x^3 - 8x^2 - 2x$","$2x^3 - 8x^2 + 12x$","$6x^3 + 2x^2 - 2x$"], a:"C", e:"Distribute the negative: $4x^3 - 2x^3 - 3x^2 - 5x^2 + 5x + 7x = 2x^3 - 8x^2 + 12x$." },
+    { d:"Geometry and Trigonometry", s:"Lines, Angles & Triangles", t:"mcq", q:"In $\\triangle RST$, the measure of $\\angle R$ is $34^\\circ$ and the measure of $\\angle S$ is three times the measure of $\\angle R$. What is the measure, in degrees, of $\\angle T$?", o:["$44^\\circ$","$54^\\circ$","$78^\\circ$","$102^\\circ$"], a:"A", e:"$\\angle S = 3(34^\\circ) = 102^\\circ$. $\\angle T = 180^\\circ - (34^\\circ + 102^\\circ) = 44^\\circ$." },
+    { d:"Algebra", s:"Linear Equations in 1 Variable", t:"spr", q:"A print shop packs flyers in small boxes of $12$ and large boxes of $25$. If an order contains $x$ small boxes and $6$ large boxes for a total of $258$ flyers, what is the value of $x$?", a:["9"], e:"$12x + 6(25) = 258 \\implies 12x + 150 = 258 \\implies 12x = 108 \\implies x = 9$." },
+    { d:"Problem-Solving and Data Analysis", s:"Probability & Two-Way Tables", t:"mcq", v:"twoWay", q:"The table summarizes club preferences for $120$ students. If a student who prefers Arts is selected at random, what is the probability the student is in Grade 11?", o:["$0.20$","$0.34$","$0.60$","$0.70$"], a:"C", e:"Out of $40$ Arts students, $24$ are in Grade 11: $24/40 = 0.60$." },
+    { d:"Advanced Math", s:"Exponential Functions & Growth/Decay", t:"mcq", q:"The value $V(t)$, in dollars, of a piece of lab equipment $t$ years after purchase is modeled by $V(t) = 3,200(0.88)^t$. Which statement best interprets $0.88$ in this context?", o:["The value decreases by $88\\%$ each year.","The value increases by $12\\%$ each year.","The value decreases by $12\\%$ each year.","The value decreases by $\\$88$ each year."], a:"C", e:"A base of $0.88 = 1 - 0.12$ represents a $12\\%$ annual decrease." },
+    { d:"Algebra", s:"Linear Functions & Modeling", t:"mcq", v:"linTable", q:"The table shows three values of $x$ and their corresponding values of $f(x)$ for a linear function $f$. What is the $y$-intercept of the graph of $y = f(x)$?", o:["$(0, 3)$","$(0, 4)$","$(0, 5)$","$(0, 7)$"], a:"A", e:"Slope $m = (23-11)/(5-2) = 4$. Using $(2,11)$: $11 = 4(2)+b \\implies b = 3$." },
+    { d:"Geometry and Trigonometry", s:"Lines, Angles & Triangles", t:"mcq", v:"parallel", q:"In the figure above, lines $m$ and $n$ are parallel. What is the value of $x$?", o:["$25$","$30$","$34$","$40$"], a:"B", e:"Consecutive interior angles are supplementary: $(3x+10) + (2x+20) = 180 \\implies 5x = 150 \\implies x = 30$." },
+    { d:"Advanced Math", s:"Exponential Functions & Growth/Decay", t:"spr", q:"If $4^{x+2} = 8^{2x-1}$, what is the value of $x$?", a:["1.75","7/4"], e:"Rewrite with base $2$: $2^{2x+4} = 2^{6x-3} \\implies 2x + 4 = 6x - 3 \\implies 4x = 7 \\implies x = 7/4 = 1.75$." },
+    { d:"Problem-Solving and Data Analysis", s:"Scatterplots & Models", t:"mcq", v:"scatter", q:"The line of best fit shown has equation $y = 1.5x + 10$. For the data point at $x = 20$, how much greater is the actual $y$-value than the predicted $y$-value?", o:["$4$","$6$","$8$","$10$"], a:"B", e:"Predicted $y = 1.5(20) + 10 = 40$. Actual is $46$, so $46 - 40 = 6$." },
+    { d:"Algebra", s:"Systems of Linear Equations", t:"mcq", q:"In the system $kx - 6y = 18$ and $4x - 8y = 12$, $k$ is a constant. If the system has no solution, what is the value of $k$?", o:["$2$","$3$","$6$","$12$"], a:"B", e:"Parallel lines require $k/4 = -6/-8 = 3/4 \\implies k = 3$ (and $18/12 \\ne 3/4$, confirming no solution)." },
+    { d:"Advanced Math", s:"Exponential Functions & Growth/Decay", t:"mcq", q:"The mass $M(t)$, in grams, of a culture $t$ hours after observation begins is modeled by $M(t) = 240(1.06)^{t/3}$. Which statement best interprets $1.06$?", o:["The mass increases by $6\\%$ every hour.","The mass increases by $6\\%$ every $3$ hours.","The mass increases by $106\\%$ every $3$ hours.","The mass increases by $18\\%$ every hour."], a:"B", e:"The exponent $t/3$ means the $1.06$ growth factor ($6\\%$ increase) applies once every $3$ hours." },
+    { d:"Geometry and Trigonometry", s:"Right Triangles & Trigonometry", t:"spr", q:"In right triangle $ABC$, $\\angle B = 90^\\circ$, $AB = 9$, and $BC = 12$. What is the value of $\\sin(C)$?", a:["0.6",".6","3/5"], e:"Hypotenuse $AC = \\sqrt{9^2 + 12^2} = 15$. Opposite to $\\angle C$ is $AB = 9$, so $\\sin(C) = 9/15 = 3/5 = 0.6$." },
+    { d:"Algebra", s:"Linear Inequalities", t:"mcq", q:"A community center buys folding chairs at $\\$18$ each and tables at $\\$65$ each. The director must purchase at least $20$ items in total while spending no more than $\\$850$. If $c$ is the number of chairs and $t$ is the number of tables, which system represents these constraints?", o:["$c + t \\ge 20$; $18c + 65t \\le 850$","$c + t \\le 20$; $18c + 65t \\ge 850$","$c + t \\ge 850$; $18c + 65t \\le 20$","$18c + t \\ge 20$; $c + 65t \\le 850$"], a:"A", e:"At least $20$ items is $c + t \\ge 20$; no more than $\\$850$ is $18c + 65t \\le 850$." },
+    { d:"Problem-Solving and Data Analysis", s:"Ratios, Rates & Unit Conversions", t:"mcq", q:"A conveyor belt moves grain at a constant rate of $18$ kilograms per minute. At this rate, how many metric tons of grain does it move in $5$ hours? ($1\\text{ metric ton} = 1,000\\text{ kilograms}$)", o:["$0.09$","$0.54$","$5.4$","$54$"], a:"C", e:"$5\\text{ hr} = 300\\text{ min}$. $18 \\times 300 = 5,400\\text{ kg} = 5.4\\text{ metric tons}$." },
+    { d:"Advanced Math", s:"Quadratic Equations & Discriminant", t:"spr", q:"The quadratic equation $2x^2 - 12x + c = 0$ has exactly one real solution, where $c$ is a constant. What is the value of $c$?", a:["18"], e:"Set the discriminant to zero: $(-12)^2 - 4(2)(c) = 0 \\implies 144 - 8c = 0 \\implies c = 18$." },
+    { d:"Algebra", s:"Linear Equations in 2 Variables", t:"mcq", q:"Line $k$ in the $xy$-plane passes through $(4, -3)$ and is perpendicular to the line $2x + 5y = 20$. What is the $y$-intercept of line $k$?", o:["$(0, -13)$","$(0, -7)$","$(0, 7)$","$(0, 13)$"], a:"A", e:"Given slope is $-2/5$, so perpendicular slope is $5/2$. Using $(4, -3)$: $-3 = \\frac{5}{2}(4) + b \\implies b = -13$." },
+    { d:"Advanced Math", s:"Vertex Form & Transformations", t:"mcq", v:"quadTable", q:"The table gives three points on the graph of a quadratic function $h$. What is the minimum value of $h(x)$?", o:["$-18$","$-16$","$-12$","$-8$"], a:"A", e:"Zeros are $-2$ and $4$, so $h(x) = a(x+2)(x-4)$. $h(0) = -8a = -16 \\implies a = 2$. Vertex at $x = 1$: $h(1) = 2(3)(-3) = -18$." },
+    { d:"Algebra", s:"Systems of Linear Equations", t:"spr", q:"If $(x, y)$ is the solution to the system $3x + 4y = 26$ and $5x - 2y = 13$, what is the value of $x + y$?", a:["7.5","15/2"], e:"Double the second equation: $10x - 4y = 26$. Add to the first: $13x = 52 \\implies x = 4$. Then $12 + 4y = 26 \\implies y = 3.5$. Thus $x + y = 7.5$." },
+    { d:"Advanced Math", s:"Nonlinear Systems & Polynomials", t:"spr", q:"In the $xy$-plane, the graph of $y = x^2 - 6x + 11$ intersects the line $y = 2x - 4$ at two points. What is the sum of the $x$-coordinates of the two intersection points?", a:["8"], e:"Set equal: $x^2 - 6x + 11 = 2x - 4 \\implies x^2 - 8x + 15 = 0$. Sum of roots $= -b/a = 8$ (roots are $3$ and $5$)." }
   ],
   m2_upper: [
-    { d:"Algebra", t:"mcq", q:"A consultant charges a flat fee of $d$ dollars plus $\\$85$ per hour. If a $6$-hour project costs $\\$690$, what is the value of $d$?", o:["$120$","$160$","$180$","$210$"], a:"C", e:"$d + 85(6) = 690 \\implies d = 690 - 510 = 180$." },
-    { d:"Advanced Math", t:"mcq", q:"What is the sum of the solutions to the equation $2x^2 - 9x - 18 = 0$?", o:["$-9$","$-4.5$","$4.5$","$9$"], a:"C", e:"By Vieta's formulas, sum of roots $= -b/a = 9/2 = 4.5$." },
-    { d:"Problem-Solving and Data Analysis", t:"mcq", q:"The price of a laptop was discounted by $20\\%$, and then an $8\\%$ sales tax was applied to the discounted price. The final price is what percent of the original price?", o:["$86.4\\%$","$88.0\\%$","$92.0\\%$","$108.0\\%$"], a:"A", e:"$0.80 \\times 1.08 = 0.864 = 86.4\\%$." },
-    { d:"Algebra", t:"mcq", q:"If $\\frac{3x - 2y}{4} = 5$ and $x + 2y = 12$, what is the value of $x$?", o:["$4$","$6$","$8$","$10$"], a:"C", e:"$3x - 2y = 20$. Add $x + 2y = 12$: $4x = 32 \\implies x = 8$." },
-    { d:"Geometry and Trigonometry", t:"mcq", q:"Triangles $PQR$ and $XYZ$ are similar, where $P$ corresponds to $X$ and $Q$ corresponds to $Y$. If $PQ = 6$, $XY = 15$, and the area of $\\triangle PQR$ is $20$, what is the area of $\\triangle XYZ$?", o:["$50$","$80$","$100$","$125$"], a:"D", e:"Scale factor is $15/6 = 2.5$. Area scales by $2.5^2 = 6.25$. $20 \\times 6.25 = 125$." },
-    { d:"Algebra", t:"spr", q:"What is the sum of all solutions to $|3x - 7| = 14$?", a:["14/3","4.66","4.67"], e:"$3x - 7 = 14 \\implies x = 7$; $3x - 7 = -14 \\implies x = -7/3$. Sum $= 7 - 7/3 = 14/3 \\approx 4.67$." },
-    { d:"Advanced Math", t:"mcq", q:"The function $f(x) = (x - 4)^2 - 9$ is defined for all real $x$. If $g(x) = f(x + 2) + 5$, what is the vertex of the graph of $y = g(x)$?", o:["$(2, -4)$","$(6, -4)$","$(2, -14)$","$(6, -14)$"], a:"A", e:"$f$ has vertex $(4, -9)$. $f(x+2)$ shifts left $2$ to $x = 2$; $+5$ shifts up $5$ to $y = -4$." },
-    { d:"Problem-Solving and Data Analysis", t:"mcq", q:"A random sample of $600$ voters in a city found $58\\%$ favor a transit bond, with a margin of error of $\\pm 3.5\\%$. Which conclusion is best supported?", o:["Exactly $58\\%$ of all city voters favor the bond.","It is plausible that between $54.5\\%$ and $61.5\\%$ of all city voters favor the bond.","At least $61.5\\%$ of voters in the state favor the bond.","The margin of error would increase if $1,200$ voters were sampled."], a:"B", e:"The plausible interval for the sampled population is $58\\% \\pm 3.5\\% = [54.5\\%, 61.5\\%]$." },
-    { d:"Algebra", t:"mcq", q:"For what value of $a$ does the equation $a(2x - 5) + 4x = 10x - 15$ have infinitely many solutions?", o:["$2$","$3$","$5$","$6$"], a:"B", e:"$(2a + 4)x - 5a = 10x - 15 \\implies 2a + 4 = 10$ and $-5a = -15$, both giving $a = 3$." },
-    { d:"Geometry and Trigonometry", t:"mcq", q:"In right triangle $ABC$, $\\angle C = 90^\\circ$ and $\\cos(A) = \\frac{7}{25}$. What is the value of $\\tan(B)$?", o:["$\\frac{7}{24}$","$\\frac{7}{25}$","$\\frac{24}{25}$","$\\frac{24}{7}$"], a:"A", e:"Adjacent to $A$ is $7$, hypotenuse is $25$, so opposite to $A$ is $24$. For $\\angle B$, opposite is $7$ and adjacent is $24$: $\\tan(B) = 7/24$." },
-    { d:"Advanced Math", t:"spr", q:"If $\\frac{4}{x - 2} + \\frac{3}{x + 2} = \\frac{14}{x^2 - 4}$, what is the value of $x$?", a:["12/7","1.71","1.714"], e:"Multiply both sides by $x^2 - 4$: $4(x + 2) + 3(x - 2) = 14 \\implies 7x + 2 = 14 \\implies 7x = 12 \\implies x = \\frac{12}{7}$ (or $1.71$)." },
-    { d:"Problem-Solving and Data Analysis", t:"mcq", q:"A rectangular garden has an area of $450$ square feet. What is the area of the garden in square yards? ($1\\text{ yard} = 3\\text{ feet}$)", o:["$50$","$150$","$1,350$","$4,050$"], a:"A", e:"$1\\text{ yd}^2 = 9\\text{ ft}^2$. $450 \\div 9 = 50\\text{ yd}^2$." },
-    { d:"Algebra", t:"mcq", q:"The function $f$ is linear, $f(3) = 11$, and $f(x + 2) - f(x) = -6$ for all $x$. What is the value of $f(0)$?", o:["$2$","$17$","$20$","$29$"], a:"C", e:"Slope $m = -6/2 = -3$. $f(3) = -3(3) + b = 11 \\implies b = 20$." },
-    { d:"Advanced Math", t:"mcq", q:"The equation $3x^2 + kx + 12 = 0$ has no real solutions, where $k$ is an integer. What is the greatest possible value of $k$?", o:["$11$","$12$","$13$","$143$"], a:"A", e:"Discriminant $k^2 - 4(3)(12) < 0 \\implies k^2 < 144 \\implies -12 < k < 12$. Greatest integer is $11$." },
-    { d:"Geometry and Trigonometry", t:"spr", q:"A circle has center $(h, k)$ and equation $x^2 + y^2 - 10x + 8y = 8$. What is the radius of the circle?", a:["7"], e:"Complete the square: $(x-5)^2 + (y+4)^2 = 8 + 25 + 16 = 49 \\implies r = 7$." },
-    { d:"Problem-Solving and Data Analysis", t:"mcq", q:"Data set X has $15$ values with mean $40$ and median $38$. Data set Y is formed by adding $5$ to each value in X and then multiplying each result by $2$. What is the median of data set Y?", o:["$76$","$81$","$86$","$90$"], a:"C", e:"$(38 + 5) \\times 2 = 86$." },
-    { d:"Advanced Math", t:"mcq", q:"If $9^{x+1} = 27^{2x-3}$, what is the value of $x$?", o:["$\\frac{7}{4}$","$\\frac{11}{4}$","$\\frac{11}{2}$","$4$"], a:"B", e:"$3^{2x+2} = 3^{6x-9} \\implies 2x + 2 = 6x - 9 \\implies 4x = 11 \\implies x = 11/4$." },
-    { d:"Geometry and Trigonometry", t:"spr", q:"Two similar right circular cones have radii in the ratio $2:3$. If the volume of the smaller cone is $32\\pi$, the volume of the larger cone is $k\\pi$. What is the value of $k$?", a:["108"], e:"Volume scales by $(3/2)^3 = 27/8$. $32 \\times 27/8 = 108$." },
-    { d:"Algebra", t:"mcq", q:"In the $xy$-plane, line $\\ell$ has slope $m > 0$ and passes through $(2, 6)$. If line $\\ell$ passes through $(a, 0)$ where $a < 0$, which inequality must be true for $m$?", o:["$0 < m < 3$","$m > 3$","$0 < m < \\frac{1}{3}$","$m > 6$"], a:"A", e:"Slope $m = \\frac{6 - 0}{2 - a} = \\frac{6}{2 - a}$. Since $a < 0$, $2 - a > 2$, so $0 < m < 3$." },
-    { d:"Advanced Math", t:"mcq", q:"For a quadratic function $p(x) = ax^2 + bx + c$, $p(2) = p(8) = 0$ and the maximum value of $p(x)$ is $18$. What is the value of $a$?", o:["$-2$","$-1$","$1$","$2$"], a:"A", e:"Vertex is at $x = (2+8)/2 = 5$. $p(x) = a(x-2)(x-8) \\implies p(5) = a(3)(-3) = -9a = 18 \\implies a = -2$." },
-    { d:"Problem-Solving and Data Analysis", t:"spr", q:"A cyclist rides $30$ miles uphill at $10$ mph and returns along the same $30$-mile route downhill at $30$ mph. What is the cyclist's average speed, in mph, for the entire round trip?", a:["15"], e:"Total time $= 30/10 + 30/30 = 4$ hours. Total distance $= 60$ miles. Average speed $= 60/4 = 15$." },
-    { d:"Advanced Math", t:"spr", q:"The expression $2x^2 + bx - 15$ can be factored as $(2x + p)(x + q)$, where $p$ and $q$ are integers. What is the greatest possible value of $b$?", a:["29"], e:"$pq = -15$ and $b = p + 2q$. To maximize $b$, choose $q = 15, p = -1 \\implies b = -1 + 30 = 29$." }
+    { d:"Algebra", s:"Linear Functions & Modeling", t:"mcq", q:"A caterer charges a setup fee of $d$ dollars plus $\\$42$ per guest. If an event for $15$ guests costs $\\$880$, what is the value of $d$?", o:["$190$","$220$","$250$","$280$"], a:"C", e:"$d + 42(15) = 880 \\implies d = 880 - 630 = 250$." },
+    { d:"Advanced Math", s:"Equivalent Expressions & Factoring", t:"mcq", q:"For $x > 3$, which expression is equivalent to $\\frac{2x^2 - 18}{x^2 + x - 12}$?", o:["$\\frac{2x + 6}{x + 4}$","$\\frac{2x - 6}{x + 4}$","$\\frac{2x + 6}{x - 4}$","$\\frac{x + 3}{x + 4}$"], a:"A", e:"Factor numerator and denominator: $\\frac{2(x-3)(x+3)}{(x+4)(x-3)} = \\frac{2(x+3)}{x+4} = \\frac{2x+6}{x+4}$." },
+    { d:"Problem-Solving and Data Analysis", s:"Percentages & Compound Changes", t:"mcq", q:"A jacket was discounted by $25\\%$ during a sale, and then an $8\\%$ sales tax was applied to the discounted price. The final price is what percent of the original price?", o:["$79\\%$","$81\\%$","$83\\%$","$87\\%$"], a:"B", e:"$0.75 \\times 1.08 = 0.81 = 81\\%$." },
+    { d:"Algebra", s:"Systems of Linear Equations", t:"mcq", q:"If $\\frac{3x - 2y}{4} = 5$ and $x + 2y = 12$, what is the value of $2x - y$?", o:["$10$","$12$","$14$","$16$"], a:"C", e:"$3x - 2y = 20$. Adding $x + 2y = 12$ gives $4x = 32 \\implies x = 8$, so $y = 2$. Then $2(8) - 2 = 14$." },
+    { d:"Geometry and Trigonometry", s:"Area, Volume & Similarity Scaling", t:"mcq", q:"Triangles $PQR$ and $XYZ$ are similar, where $P$ corresponds to $X$ and $Q$ corresponds to $Y$. If $PQ = 6$, $XY = 15$, and the area of $\\triangle PQR$ is $20$, what is the area of $\\triangle XYZ$?", o:["$50$","$80$","$100$","$125$"], a:"D", e:"Linear scale factor is $15/6 = 2.5$. Area scales by $2.5^2 = 6.25$: $20 \\times 6.25 = 125$." },
+    { d:"Algebra", s:"Linear Equations in 1 Variable", t:"spr", q:"What is the sum of all solutions to the equation $|3x - 8| = 13$?", a:["16/3","5.33","5.333"], e:"$3x - 8 = 13 \\implies x = 7$; $3x - 8 = -13 \\implies x = -5/3$. Sum $= 7 - 5/3 = 16/3 \\approx 5.33$." },
+    { d:"Advanced Math", s:"Vertex Form & Transformations", t:"mcq", q:"The function $f(x) = -2(x - 4)^2 + 11$ is defined for all real $x$. If $g(x) = f(x + 3) - 5$, what is the vertex of the graph of $y = g(x)$?", o:["$(1, 6)$","$(7, 6)$","$(1, 16)$","$(7, 16)$"], a:"A", e:"$f$ has vertex $(4, 11)$. $f(x + 3)$ shifts left $3$ units to $x = 1$; $-5$ shifts down $5$ units to $y = 6$." },
+    { d:"Problem-Solving and Data Analysis", s:"Statistics, Spread & Margin of Error", t:"mcq", q:"A random sample of $600$ registered voters in a county showed that $58\\%$ favor a library bond, with a margin of error of $\\pm 3.5\\%$. Which statement is best supported by this survey?", o:["Exactly $58\\%$ of all registered voters in the county favor the bond.","It is plausible that between $54.5\\%$ and $61.5\\%$ of all registered voters in the county favor the bond.","At least $58\\%$ of all voters in the state favor the bond.","The margin of error would increase if $1,200$ voters were sampled."], a:"B", e:"The plausible population interval is $58\\% \\pm 3.5\\% = [54.5\\%, 61.5\\%]$ for the sampled county." },
+    { d:"Algebra", s:"Linear Equations in 1 Variable", t:"mcq", q:"For what value of the constant $a$ does the equation $a(2x - 5) + 4x = 10x - 15$ have infinitely many solutions?", o:["$2$","$3$","$5$","$6$"], a:"B", e:"$(2a + 4)x - 5a = 10x - 15 \\implies 2a + 4 = 10$ and $-5a = -15$, both yielding $a = 3$." },
+    { d:"Geometry and Trigonometry", s:"Right Triangles & Trigonometry", t:"mcq", q:"In right triangle $ABC$, $\\angle C = 90^\\circ$ and $\\cos(A) = \\frac{7}{25}$. What is the value of $\\tan(B)$?", o:["$\\frac{7}{24}$","$\\frac{7}{25}$","$\\frac{24}{25}$","$\\frac{24}{7}$"], a:"A", e:"Adjacent to $A$ is $7$, hypotenuse is $25$, so opposite to $A$ is $24$. For $\\angle B$, opposite is $7$ and adjacent is $24$: $\\tan(B) = 7/24$." },
+    { d:"Advanced Math", s:"Radical & Rational Equations", t:"spr", q:"What is the solution to the equation $\\sqrt{2x + 7} = x - 4$?", a:["9"], e:"Square both sides: $2x + 7 = x^2 - 8x + 16 \\implies x^2 - 10x + 9 = 0 \\implies (x - 9)(x - 1) = 0$. Check both: $x = 1$ gives $\\sqrt{9} = -3$ (extraneous!), while $x = 9$ gives $\\sqrt{25} = 5$." },
+    { d:"Problem-Solving and Data Analysis", s:"Ratios, Rates & Unit Conversions", t:"mcq", q:"A warehouse floor has an area of $1,620$ square feet. What is the area of the floor in square yards? ($1\\text{ yard} = 3\\text{ feet}$)", o:["$180$","$540$","$4,860$","$14,580$"], a:"A", e:"$1\\text{ yd}^2 = 3^2 = 9\\text{ ft}^2$. $1,620 \\div 9 = 180\\text{ yd}^2$." },
+    { d:"Algebra", s:"Linear Functions & Modeling", t:"mcq", q:"For a linear function $f$, $f(3) = 11$ and $f(x + 2) - f(x) = -6$ for all real $x$. What is the value of $f(-2)$?", o:["$17$","$20$","$26$","$29$"], a:"C", e:"Slope $m = -6/2 = -3$. $f(3) = -3(3) + b = 11 \\implies b = 20$. Thus $f(-2) = -3(-2) + 20 = 26$." },
+    { d:"Advanced Math", s:"Quadratic Equations & Discriminant", t:"mcq", q:"The equation $3x^2 + kx + 12 = 0$ has no real solutions, where $k$ is an integer. What is the greatest possible value of $k$?", o:["$11$","$12$","$13$","$143$"], a:"A", e:"No real solutions requires $k^2 - 4(3)(12) < 0 \\implies k^2 < 144 \\implies -12 < k < 12$. Greatest integer is $11$." },
+    { d:"Geometry and Trigonometry", s:"Circles & Arc/Sector Equations", t:"spr", q:"In the $xy$-plane, the equation $x^2 + y^2 - 10x + 8y = 8$ defines a circle. What is the radius of the circle?", a:["7"], e:"Complete the square: $(x - 5)^2 + (y + 4)^2 = 8 + 25 + 16 = 49 \\implies r = 7$." },
+    { d:"Problem-Solving and Data Analysis", s:"Statistics, Spread & Margin of Error", t:"mcq", q:"Data set $A$ consists of $15$ test scores with median $76$ and standard deviation $6$. Data set $B$ is formed by adding $5$ points to every score in $A$ and then multiplying each resulting score by $2$. What are the median and standard deviation of data set $B$?", o:["Median $157$, standard deviation $12$","Median $162$, standard deviation $12$","Median $162$, standard deviation $22$","Median $152$, standard deviation $6$"], a:"B", e:"Median transforms by both operations: $(76 + 5) \\times 2 = 162$. Standard deviation is unaffected by adding $5$ and doubles when multiplied by $2$: $6 \\times 2 = 12$." },
+    { d:"Advanced Math", s:"Exponential Functions & Growth/Decay", t:"mcq", q:"The function $g$ is defined by $g(x) = a(b)^x + c$, where $a, b,$ and $c$ are constants and $b > 1$. The graph of $y = g(x)$ has a horizontal asymptote at $y = -4$, passes through $(0, 2)$, and passes through $(1, 14)$. What is the value of $b$?", o:["$2$","$3$","$6$","$7$"], a:"B", e:"Asymptote gives $c = -4$. Using $(0, 2)$: $a(1) - 4 = 2 \\implies a = 6$. Using $(1, 14)$: $6b - 4 = 14 \\implies 6b = 18 \\implies b = 3$." },
+    { d:"Algebra", s:"Linear Equations in 2 Variables", t:"spr", q:"In the $xy$-plane, the line $ax + by = 24$ passes through $(4, 2)$ and is parallel to the line $3x - 2y = 10$. What is the value of $a$?", a:["9"], e:"Parallel lines share slope $3/2$, so $-a/b = 3/2 \\implies b = -\\frac{2}{3}a$. Substituting $(4, 2)$: $4a + 2(-\\frac{2}{3}a) = 24 \\implies \\frac{8}{3}a = 24 \\implies a = 9$." },
+    { d:"Algebra", s:"Linear Inequalities", t:"mcq", q:"In the $xy$-plane, line $\\ell$ has positive slope $m$ and passes through $(2, 6)$ and $(a, 0)$, where $a < 0$. Which inequality must be true for $m$?", o:["$0 < m < 3$","$m > 3$","$0 < m < \\frac{1}{3}$","$m > 6$"], a:"A", e:"Slope $m = \\frac{6 - 0}{2 - a} = \\frac{6}{2 - a}$. Since $a < 0$, $2 - a > 2$, which forces $0 < m < 3$." },
+    { d:"Advanced Math", s:"Vertex Form & Transformations", t:"mcq", q:"For a quadratic function $p(x) = ax^2 + bx + c$, $p(2) = p(8) = 0$ and the maximum value of $p(x)$ is $18$. What is the value of $a + b + c$?", o:["$-18$","$-14$","$-2$","$14$"], a:"B", e:"Vertex is at $x = (2+8)/2 = 5$. $p(x) = a(x-2)(x-8) \\implies p(5) = -9a = 18 \\implies a = -2$. Notice $a + b + c = p(1) = -2(1-2)(1-8) = -14$." },
+    { d:"Algebra", s:"Systems of Linear Equations", t:"spr", q:"In the system $\\frac{1}{2}x - \\frac{1}{3}y = 5$ and $kx - 4y = 60$, $k$ is a constant. If the system has infinitely many solutions, what is the value of $k$?", a:["6"], e:"Multiply the first equation by $12$: $6x - 4y = 60$. Matching coefficients with $kx - 4y = 60$ gives $k = 6$." },
+    { d:"Advanced Math", s:"Equivalent Expressions & Factoring", t:"spr", q:"The quadratic expression $2x^2 + bx - 15$ can be written as $(2x + p)(x + q)$, where $p$ and $q$ are integers. What is the greatest possible value of $b$?", a:["29"], e:"Expanding gives $pq = -15$ and $b = p + 2q$. To maximize $b$, pick $q = 15$ and $p = -1$, giving $b = -1 + 2(15) = 29$." }
   ],
   m2_lower: [
-    { d:"Algebra", t:"mcq", q:"A bike rental shop charges $\\$8$ per hour plus a $\\$5$ helmet fee. How much does a $4$-hour rental with a helmet cost?", o:["$\\$27$","$\\$32$","$\\$37$","$\\$52$"], a:"C", e:"$8(4) + 5 = 37$." },
-    { d:"Problem-Solving and Data Analysis", t:"mcq", q:"A recipe uses $3$ cups of flour for every $2$ cups of sugar. How many cups of flour are needed if $9$ cups of sugar are used?", o:["$6$","$12$","$13.5$","$18$"], a:"C", e:"$3/2 = f/9 \\implies f = 27/2 = 13.5$." },
-    { d:"Algebra", t:"mcq", q:"What is the solution to the equation $5x - 7 = 2x + 14$?", o:["$3$","$7$","$11$","$21$"], a:"B", e:"$3x = 21 \\implies x = 7$." },
-    { d:"Advanced Math", t:"mcq", q:"Which expression is equivalent to $4x(x - 3) + 2x^2$?", o:["$6x^2 - 3$","$6x^2 - 12x$","$4x^2 - 10x$","$6x^2 + 12x$"], a:"B", e:"$4x^2 - 12x + 2x^2 = 6x^2 - 12x$." },
-    { d:"Geometry and Trigonometry", t:"mcq", q:"A rectangular room is $14$ feet long and $10$ feet wide. What is its perimeter, in feet?", o:["$24$","$48$","$140$","$196$"], a:"B", e:"$P = 2(14 + 10) = 48$." },
-    { d:"Algebra", t:"spr", q:"If $3(x + 4) = 33$, what is the value of $x$?", a:["7"], e:"$x + 4 = 11 \\implies x = 7$." },
-    { d:"Problem-Solving and Data Analysis", t:"mcq", q:"The scores on five quizzes are $78, 84, 88, 90,$ and $95$. What is the mean quiz score?", o:["$85$","$87$","$88$","$89$"], a:"B", e:"Sum $= 435$; $435 \\div 5 = 87$." },
-    { d:"Advanced Math", t:"mcq", q:"Which expression is equivalent to $(x + 5)(x - 3)$?", o:["$x^2 + 2x - 15$","$x^2 - 2x - 15$","$x^2 + 8x - 15$","$x^2 - 15$"], a:"A", e:"$x^2 - 3x + 5x - 15 = x^2 + 2x - 15$." },
-    { d:"Algebra", t:"mcq", q:"What is the slope of the line passing through $(1, 4)$ and $(5, 16)$?", o:["$2$","$3$","$4$","$12$"], a:"B", e:"$m = (16 - 4)/(5 - 1) = 12/4 = 3$." },
-    { d:"Geometry and Trigonometry", t:"mcq", q:"A triangle has a base of $12$ cm and an area of $42\\text{ cm}^2$. What is its height, in cm?", o:["$3.5$","$7$","$14$","$30$"], a:"B", e:"$42 = \\frac{1}{2}(12)h \\implies 6h = 42 \\implies h = 7$." },
-    { d:"Advanced Math", t:"spr", q:"If $f(x) = x^2 + 3x$, what is the value of $f(5)$?", a:["40"], e:"$f(5) = 25 + 15 = 40$." },
-    { d:"Problem-Solving and Data Analysis", t:"mcq", q:"A coat originally priced at $\\$80$ is marked down by $30\\%$. What is the sale price?", o:["$\\$24$","$\\$50$","$\\$56$","$\\$104$"], a:"C", e:"$0.70 \\times 80 = 56$." },
-    { d:"Algebra", t:"mcq", q:"If $y = 3x$ and $x + y = 28$, what is the value of $y$?", o:["$7$","$14$","$21$","$25$"], a:"C", e:"$x + 3x = 28 \\implies x = 7$, so $y = 21$." },
-    { d:"Advanced Math", t:"mcq", q:"Which expression is equivalent to $\\frac{x^8}{x^2}$ for $x \\ne 0$?", o:["$x^4$","$x^6$","$x^{10}$","$x^{16}$"], a:"B", e:"Subtract exponents: $x^{8-2} = x^6$." },
-    { d:"Geometry and Trigonometry", t:"spr", q:"Two angles form a linear pair. If one angle measures $132^\\circ$, what is the measure, in degrees, of the other angle?", a:["48"], e:"$180 - 132 = 48$." },
-    { d:"Algebra", t:"mcq", q:"Which point lies on the graph of $2x + y = 10$?", o:["$(2, 4)$","$(3, 4)$","$(4, 3)$","$(5, 2)$"], a:"B", e:"$2(3) + 4 = 10$." },
-    { d:"Problem-Solving and Data Analysis", t:"mcq", q:"A jar contains $5$ red, $9$ blue, and $6$ yellow marbles. What is the probability of randomly picking a red marble?", o:["$0.20$","$0.25$","$0.30$","$0.45$"], a:"B", e:"Total $= 20$; $5/20 = 0.25$." },
-    { d:"Advanced Math", t:"spr", q:"What is the positive solution to $x^2 - 49 = 0$?", a:["7"], e:"$x^2 = 49 \\implies x = 7$." },
-    { d:"Algebra", t:"mcq", q:"Which inequality represents all values of $x$ such that $3x - 5 > 13$?", o:["$x > 2.67$","$x > 6$","$x < 6$","$x > 18$"], a:"B", e:"$3x > 18 \\implies x > 6$." },
-    { d:"Advanced Math", t:"mcq", q:"A savings account balance is modeled by $B(t) = 1,200(1.04)^t$. What does $1,200$ represent?", o:["The annual interest rate","The initial deposit","The balance after $4$ years","The annual dollar increase"], a:"B", e:"At $t = 0$, $B(0) = 1,200$ is the initial deposit." },
-    { d:"Geometry and Trigonometry", t:"spr", q:"A right circular cylinder has radius $3$ and height $5$. Its volume is $k\\pi$. What is the value of $k$?", a:["45"], e:"$V = \\pi(3^2)(5) = 45\\pi \\implies k = 45$." },
-    { d:"Algebra", t:"spr", q:"A train travels at a constant speed of $75$ miles per hour. How many hours does it take to travel $300$ miles?", a:["4"], e:"$300 \\div 75 = 4$." }
+    { d:"Algebra", s:"Linear Functions & Modeling", t:"mcq", q:"A kayak rental shop charges $\\$12$ per hour plus a $\\$7$ life-jacket fee. What is the total cost for a $4$-hour rental with a life jacket?", o:["$\\$48$","$\\$51$","$\\$55$","$\\$76$"], a:"C", e:"$12(4) + 7 = 55$." },
+    { d:"Problem-Solving and Data Analysis", s:"Ratios, Rates & Unit Conversions", t:"mcq", q:"A baker uses $3$ cups of flour for every $2$ cups of sugar. How many cups of flour are needed if $9$ cups of sugar are used?", o:["$6$","$12$","$13.5$","$18$"], a:"C", e:"$3/2 = f/9 \\implies f = 27/2 = 13.5$." },
+    { d:"Algebra", s:"Linear Equations in 1 Variable", t:"mcq", q:"What value of $x$ satisfies the equation $5x - 7 = 2x + 14$?", o:["$3$","$7$","$11$","$21$"], a:"B", e:"$3x = 21 \\implies x = 7$." },
+    { d:"Advanced Math", s:"Equivalent Expressions & Factoring", t:"mcq", q:"Which expression is equivalent to $4x(x - 3) + 2x^2$?", o:["$6x^2 - 3$","$6x^2 - 12x$","$4x^2 - 10x$","$6x^2 + 12x$"], a:"B", e:"$4x^2 - 12x + 2x^2 = 6x^2 - 12x$." },
+    { d:"Geometry and Trigonometry", s:"Area, Volume & Similarity Scaling", t:"mcq", q:"A rectangular garden is $14$ feet long and $10$ feet wide. What is its perimeter, in feet?", o:["$24$","$48$","$140$","$196$"], a:"B", e:"$P = 2(14 + 10) = 48$." },
+    { d:"Algebra", s:"Linear Equations in 1 Variable", t:"spr", q:"If $3(x + 4) = 33$, what is the value of $x$?", a:["7"], e:"$x + 4 = 11 \\implies x = 7$." },
+    { d:"Problem-Solving and Data Analysis", s:"Statistics, Spread & Margin of Error", t:"mcq", q:"A student's scores on five quizzes are $78, 84, 88, 90,$ and $95$. What is the mean quiz score?", o:["$85$","$87$","$88$","$89$"], a:"B", e:"Sum $= 435$; $435 \\div 5 = 87$." },
+    { d:"Advanced Math", s:"Equivalent Expressions & Factoring", t:"mcq", q:"Which expression is equivalent to $(x + 5)(x - 3)$?", o:["$x^2 + 2x - 15$","$x^2 - 2x - 15$","$x^2 + 8x - 15$","$x^2 - 15$"], a:"A", e:"$x^2 - 3x + 5x - 15 = x^2 + 2x - 15$." },
+    { d:"Algebra", s:"Linear Equations in 2 Variables", t:"mcq", q:"What is the slope of the line in the $xy$-plane passing through $(1, 4)$ and $(5, 16)$?", o:["$2$","$3$","$4$","$12$"], a:"B", e:"$m = (16 - 4)/(5 - 1) = 12/4 = 3$." },
+    { d:"Geometry and Trigonometry", s:"Area, Volume & Similarity Scaling", t:"mcq", q:"A triangle has a base of $12$ cm and an area of $42\\text{ cm}^2$. What is its height, in cm?", o:["$3.5$","$7$","$14$","$30$"], a:"B", e:"$42 = \\frac{1}{2}(12)h \\implies 6h = 42 \\implies h = 7$." },
+    { d:"Advanced Math", s:"Vertex Form & Transformations", t:"spr", q:"The function $f$ is defined by $f(x) = (x - 2)^2 + 5$. What is the value of $f(7)$?", a:["30"], e:"$f(7) = (7 - 2)^2 + 5 = 25 + 5 = 30$." },
+    { d:"Problem-Solving and Data Analysis", s:"Percentages & Compound Changes", t:"mcq", q:"A jacket originally priced at $\\$80$ is marked down by $30\\%$. What is the sale price?", o:["$\\$24$","$\\$50$","$\\$56$","$\\$104$"], a:"C", e:"$0.70 \\times 80 = 56$." },
+    { d:"Algebra", s:"Systems of Linear Equations", t:"mcq", q:"If $y = 3x$ and $x + y = 28$, what is the value of $y$?", o:["$7$","$14$","$21$","$25$"], a:"C", e:"$x + 3x = 28 \\implies x = 7$, so $y = 21$." },
+    { d:"Advanced Math", s:"Equivalent Expressions & Factoring", t:"mcq", q:"For $x \\ne 0$, which expression is equivalent to $\\frac{12x^8}{3x^2}$?", o:["$4x^4$","$4x^6$","$9x^6$","$4x^{10}$"], a:"B", e:"Divide coefficients ($12/3 = 4$) and subtract exponents ($8 - 2 = 6$): $4x^6$." },
+    { d:"Geometry and Trigonometry", s:"Lines, Angles & Triangles", t:"spr", q:"Two angles form a linear pair. If one angle measures $132^\\circ$, what is the measure, in degrees, of the other angle?", a:["48"], e:"$180 - 132 = 48$." },
+    { d:"Algebra", s:"Linear Equations in 2 Variables", t:"mcq", q:"Which ordered pair $(x, y)$ lies on the graph of $2x + y = 10$?", o:["$(2, 4)$","$(3, 4)$","$(4, 3)$","$(5, 2)$"], a:"B", e:"$2(3) + 4 = 10$." },
+    { d:"Problem-Solving and Data Analysis", s:"Probability & Two-Way Tables", t:"mcq", q:"A bag contains $5$ red, $9$ blue, and $6$ yellow marbles. What is the probability of randomly selecting a red marble?", o:["$0.20$","$0.25$","$0.30$","$0.45$"], a:"B", e:"Total $= 20$; $5/20 = 0.25$." },
+    { d:"Advanced Math", s:"Quadratic Equations & Discriminant", t:"spr", q:"What is the positive solution to the equation $x^2 - 49 = 0$?", a:["7"], e:"$x^2 = 49 \\implies x = 7$." },
+    { d:"Algebra", s:"Linear Inequalities", t:"mcq", q:"Which inequality represents all values of $x$ that satisfy $3x - 5 > 13$?", o:["$x > 2.67$","$x > 6$","$x < 6$","$x > 18$"], a:"B", e:"$3x > 18 \\implies x > 6$." },
+    { d:"Advanced Math", s:"Exponential Functions & Growth/Decay", t:"mcq", q:"The balance of a savings account after $t$ years is modeled by $B(t) = 1,200(1.04)^t$. What does $1,200$ represent?", o:["The annual interest rate","The initial deposit","The balance after $4$ years","The annual dollar increase"], a:"B", e:"At $t = 0$, $B(0) = 1,200$ is the initial deposit." },
+    { d:"Advanced Math", s:"Nonlinear Systems & Polynomials", t:"spr", q:"In the $xy$-plane, the graph of $y = x^2 - 2$ intersects the line $y = 7$ at two points. What is the positive $x$-coordinate of intersection?", a:["3"], e:"$x^2 - 2 = 7 \\implies x^2 = 9 \\implies x = 3$." },
+    { d:"Algebra", s:"Linear Functions & Modeling", t:"spr", q:"A train travels at a constant speed of $75$ miles per hour. How many hours does it take to travel $300$ miles?", a:["4"], e:"$300 \\div 75 = 4$." }
   ]
 };
 
 let state = {
-  studentName: "Student", grade: 11, timed: true, moduleNum: 1, track: "m1",
-  qIdx: 0, inReviewPage: false, elimMode: false, timerSec: 35 * 60,
-  timerInterval: null, timerHidden: false,
-  responses: { m1: {}, m2: {} }, flags: { m1: {}, m2: {} }, elims: { m1: {}, m2: {} }
+  studentName:"Student", grade:11, timed:true, moduleNum:1, track:"m1",
+  qIdx:0, inReviewPage:false, elimMode:false, timerSec:35*60,
+  timerInterval:null, timerHidden:false,
+  responses:{m1:{},m2:{}}, flags:{m1:{},m2:{}}, elims:{m1:{},m2:{}}
 };
+let latestReportPayload = null;
 
 function renderMath(el) {
   if (window.renderMathInElement) {
     renderMathInElement(el || document.body, {
-      delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}],
-      throwOnError: false
+      delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],
+      throwOnError:false
     });
   }
 }
 
 function showScreen(id) {
-  ["front-screen", "directions-screen", "exam-screen", "report-screen"].forEach(s => {
+  ["front-screen","directions-screen","exam-screen","report-screen"].forEach(s => {
     document.getElementById(s).classList.toggle("hidden", s !== id);
   });
 }
@@ -528,8 +463,7 @@ function beginModule() {
 
 function startTimer() {
   clearInterval(state.timerInterval);
-  const el = document.getElementById("timer-display");
-  const btn = document.getElementById("timer-hide-btn");
+  const el = document.getElementById("timer-display"), btn = document.getElementById("timer-hide-btn");
   if (!state.timed) { el.textContent = "Untimed"; el.classList.remove("warn"); btn.classList.add("hidden"); return; }
   btn.classList.remove("hidden");
   const tick = () => {
@@ -560,322 +494,4 @@ function renderQuestion() {
 
   document.getElementById("nav-trigger").textContent = `Question ${state.qIdx + 1} of ${list.length} ▴`;
   document.getElementById("btn-back").style.visibility = state.qIdx === 0 ? "hidden" : "visible";
-  document.getElementById("btn-next").textContent = state.qIdx === list.length - 1 ? "Review" : "Next";
-
-  const main = document.getElementById("exam-main");
-  const visualHtml = q.v ? `<div class="q-visual">${VISUALS[q.v]}</div>` : "";
-  const toolbarHtml = `
-    <div class="q-toolbar">
-      <div class="q-toolbar-left">
-        <div class="q-num-badge">${state.qIdx + 1}</div>
-        <button class="flag-btn ${isFlagged ? "flagged" : ""}" onclick="toggleFlag()">${isFlagged ? "⚑ Marked for Review" : "⚐ Mark for Review"}</button>
-      </div>
-      ${q.t === "mcq" ? `<button class="elim-toggle ${state.elimMode ? "active" : ""}" onclick="toggleElimMode()">ABC</button>` : ""}
-    </div>`;
-
-  if (q.t === "mcq") {
-    const letters = ["A","B","C","D"];
-    const optsHtml = q.o.map((opt, i) => {
-      const L = letters[i];
-      return `<div class="mcq-row">
-        <div class="mcq-option ${ans === L ? "selected" : ""} ${elims[L] ? "eliminated" : ""}" onclick="selectMcq('${L}')">
-          <div class="opt-letter">${L}</div><div>${opt}</div>
-        </div>
-        ${state.elimMode ? `<button class="elim-x" onclick="toggleElim('${L}')">${elims[L] ? "↺" : "✕"}</button>` : ""}
-      </div>`;
-    }).join("");
-    main.innerHTML = `<div class="q-wrapper">${toolbarHtml}${visualHtml}<div class="q-stem">${q.q}</div><div class="mcq-list">${optsHtml}</div></div>`;
-  } else {
-    main.innerHTML = `<div class="q-wrapper spr-split">
-      <div class="spr-guide">
-        <h4>Student-Produced Response Directions</h4>
-        <ul>
-          <li>If you find <strong>more than one correct answer</strong>, enter only one answer.</li>
-          <li>Enter up to <strong>5 characters</strong> for a positive answer and up to <strong>6 characters</strong> (including negative sign) for a negative answer.</li>
-          <li>Do not enter mixed numbers (enter $3.5$ or $7/2$, not $3\\ 1/2$).</li>
-        </ul>
-        <table class="spr-table">
-          <tr><th>Answer</th><th>Acceptable</th><th>Unacceptable</th></tr>
-          <tr><td>$3.5$</td><td>3.5, 3.50, 7/2</td><td>3 1/2, 31/2</td></tr>
-          <tr><td>$\\frac{2}{3}$</td><td>2/3, .666, .667</td><td>0.66, .67</td></tr>
-        </table>
-      </div>
-      <div>
-        ${toolbarHtml}${visualHtml}<div class="q-stem">${q.q}</div>
-        <div class="spr-box-wrap">
-          <input class="spr-input" type="text" value="${ans}" placeholder="Enter answer" oninput="handleSpr(this)" autocomplete="off" />
-          <div class="spr-preview" id="spr-preview">Answer Preview: <strong>${ans || "—"}</strong></div>
-        </div>
-      </div>
-    </div>`;
-  }
-  renderMath(main);
-}
-
-function selectMcq(L) { state.responses[currentKey()][state.qIdx] = L; renderQuestion(); }
-function handleSpr(input) {
-  let v = input.value.replace(/[^0-9.\-\/]/g, "");
-  const maxLen = v.startsWith("-") ? 6 : 5;
-  if (v.length > maxLen) v = v.slice(0, maxLen);
-  input.value = v;
-  state.responses[currentKey()][state.qIdx] = v;
-  document.getElementById("spr-preview").innerHTML = `Answer Preview: <strong>${v || "—"}</strong>`;
-}
-function toggleFlag() { state.flags[currentKey()][state.qIdx] = !state.flags[currentKey()][state.qIdx]; renderQuestion(); }
-function toggleElimMode() { state.elimMode = !state.elimMode; renderQuestion(); }
-function toggleElim(L) {
-  const k = currentKey();
-  state.elims[k][state.qIdx] = state.elims[k][state.qIdx] || {};
-  state.elims[k][state.qIdx][L] = !state.elims[k][state.qIdx][L];
-  renderQuestion();
-}
-function prevQuestion() { if (state.inReviewPage) { renderQuestion(); return; } if (state.qIdx > 0) { state.qIdx--; renderQuestion(); } }
-function nextQuestion() { if (state.inReviewPage) { finishModule(); return; } if (state.qIdx < currentBank().length - 1) { state.qIdx++; renderQuestion(); } else openCheckWork(); }
-
-function toggleNavPopover() {
-  const pop = document.getElementById("nav-popover");
-  if (!pop.classList.contains("hidden")) { pop.classList.add("hidden"); return; }
-  const k = currentKey();
-  document.getElementById("nav-grid").innerHTML = currentBank().map((_, i) => {
-    const ans = !!(state.responses[k][i] && state.responses[k][i].trim());
-    const flg = !!state.flags[k][i];
-    const cur = (!state.inReviewPage && i === state.qIdx) ? "current" : "";
-    return `<button class="nav-cell ${ans ? "answered" : ""} ${flg ? "flagged" : ""} ${cur}" onclick="jumpTo(${i})">${i+1}</button>`;
-  }).join("");
-  pop.classList.remove("hidden");
-}
-function jumpTo(i) { state.qIdx = i; renderQuestion(); }
-function closePopovers() { document.getElementById("nav-popover").classList.add("hidden"); document.getElementById("dir-modal").classList.add("hidden"); }
-function toggleDirModal() { document.getElementById("dir-modal").classList.toggle("hidden"); }
-
-function openCheckWork() {
-  closePopovers(); state.inReviewPage = true;
-  document.getElementById("btn-back").style.visibility = "visible";
-  document.getElementById("btn-next").textContent = state.moduleNum === 1 ? "Submit Module 1" : "Finish Exam";
-  const k = currentKey();
-  const cells = currentBank().map((_, i) => {
-    const ans = !!(state.responses[k][i] && state.responses[k][i].trim());
-    const flg = !!state.flags[k][i];
-    return `<button class="nav-cell ${ans ? "answered" : ""} ${flg ? "flagged" : ""}" onclick="jumpTo(${i})">${i+1}</button>`;
-  }).join("");
-  document.getElementById("exam-main").innerHTML = `<div class="review-grid-wrap">
-    <h2>Check Your Work</h2>
-    <p>Click any question to review, or click <strong>${state.moduleNum === 1 ? "Submit Module 1" : "Finish Exam"}</strong>.</p>
-    <div class="review-box"><div class="nav-grid" style="grid-template-columns:repeat(auto-fill,minmax(48px,1fr));">${cells}</div></div>
-  </div>`;
-}
-
-function normalizeNum(str) {
-  if (!str) return null;
-  const s = str.trim();
-  if (s.includes("/")) { const [n, d] = s.split("/").map(Number); return d ? n / d : null; }
-  const num = Number(s); return isNaN(num) ? null : num;
-}
-function isCorrect(q, userAns) {
-  if (!userAns || !userAns.trim()) return false;
-  if (q.t === "mcq") return userAns === q.a;
-  const uVal = normalizeNum(userAns);
-  return q.a.some(acc => {
-    if (userAns.trim() === acc) return true;
-    const aVal = normalizeNum(acc);
-    return uVal !== null && aVal !== null && Math.abs(uVal - aVal) < 0.01;
-  });
-}
-
-function finishModule() {
-  clearInterval(state.timerInterval);
-  if (state.moduleNum === 1) {
-    let m1Score = 0;
-    BANK.m1.forEach((q, i) => { if (isCorrect(q, state.responses.m1[i])) m1Score++; });
-    state.track = m1Score >= 15 ? "m2_upper" : "m2_lower";
-    showDirections(2);
-  } else {
-    renderReport();
-  }
-}
-
-function getPercentile(score) {
-  if (score >= 740) return "99th";
-  if (score >= 700) return "97th";
-  if (score >= 650) return "92nd";
-  if (score >= 600) return "83rd";
-  if (score >= 550) return "71st";
-  if (score >= 510) return "59th";
-  if (score >= 470) return "46th";
-  if (score >= 420) return "30th";
-  if (score >= 370) return "17th";
-  return "9th";
-}
-
-function getBandInfo(pct) {
-  if (pct >= 90) return { bars: 7, range: "680–760" };
-  if (pct >= 78) return { bars: 6, range: "610–670" };
-  if (pct >= 65) return { bars: 5, range: "550–600" };
-  if (pct >= 52) return { bars: 4, range: "470–540" };
-  if (pct >= 38) return { bars: 3, range: "420–460" };
-  if (pct >= 22) return { bars: 2, range: "370–410" };
-  return { bars: 1, range: "160–360" };
-}
-
-function renderReport(filter = "all") {
-  showScreen("report-screen");
-  const allItems = [];
-  let m1Raw = 0, m2Raw = 0;
-  const domains = {
-    "Algebra": { c: 0, t: 0, wt: "~35% of test section" },
-    "Advanced Math": { c: 0, t: 0, wt: "~32.5% of test section" },
-    "Problem-Solving and Data Analysis": { c: 0, t: 0, wt: "~20% of test section" },
-    "Geometry and Trigonometry": { c: 0, t: 0, wt: "~12.5% of test section" }
-  };
-
-  BANK.m1.forEach((q, i) => {
-    const u = state.responses.m1[i] || "", ok = isCorrect(q, u);
-    if (ok) m1Raw++;
-    domains[q.d].t++; if (ok) domains[q.d].c++;
-    allItems.push({ mod: 1, num: i+1, q, u, ok, flg: !!state.flags.m1[i] });
-  });
-  BANK[state.track].forEach((q, i) => {
-    const u = state.responses.m2[i] || "", ok = isCorrect(q, u);
-    if (ok) m2Raw++;
-    domains[q.d].t++; if (ok) domains[q.d].c++;
-    allItems.push({ mod: 2, num: i+1, q, u, ok, flg: !!state.flags.m2[i] });
-  });
-
-  const totalRaw = m1Raw + m2Raw;
-  const isUpper = state.track === "m2_upper";
-  const scaled = isUpper
-    ? Math.min(760, Math.round((360 + (totalRaw / 44) * 400) / 10) * 10)
-    : Math.min(580, Math.round((160 + (totalRaw / 44) * 420) / 10) * 10);
-
-  const bench = state.grade === 11 ? 510 : 480;
-  const lowRange = Math.max(160, scaled - 30), highRange = Math.min(760, scaled + 30);
-  const fillPct = ((scaled - 160) / 600) * 100;
-  const benchPct = ((bench - 160) / 600) * 100;
-
-  let benchClass = "bench-red", benchText = `Needs to Strengthen Skills (Grade ${state.grade} Benchmark: ${bench})`;
-  if (scaled >= bench) { benchClass = "bench-green"; benchText = `✓ Meets or Exceeds Benchmark (Grade ${state.grade} Benchmark: ${bench})`; }
-  else if (scaled >= bench - 50) { benchClass = "bench-yellow"; benchText = `◐ Approaching Benchmark (Grade ${state.grade} Benchmark: ${bench})`; }
-
-  const ksHtml = Object.entries(domains).map(([name, d]) => {
-    const pct = d.t ? Math.round((d.c / d.t) * 100) : 0;
-    const band = getBandInfo(pct);
-    const segs = Array.from({length: 7}, (_, idx) => `<div class="cb-seg ${idx < band.bars ? "filled" : ""}"></div>`).join("");
-    return `<div class="ks-box">
-      <div class="ks-head"><span class="ks-name">${name}</span><span class="ks-band-txt">Score Band: ${band.range}</span></div>
-      <div class="ks-meta">${d.wt} • ${d.c} of ${d.t} questions correct (${pct}%)</div>
-      <div class="cb-7bars">${segs}</div>
-    </div>`;
-  }).join("");
-
-  const filtered = allItems.filter(it => filter === "all" ? true : filter === "wrong" ? !it.ok : it.flg);
-  const itemsHtml = filtered.map(it => `
-    <div class="review-item ${it.ok ? "correct" : "incorrect"}">
-      <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--cb-muted);margin-bottom:6px;">
-        <strong>Module ${it.mod}, Q${it.num} • ${it.q.d}</strong>
-        <span>${it.ok ? "✓ Correct" : "✕ Incorrect"} ${it.flg ? "• ⚑ Marked" : ""}</span>
-      </div>
-      <div style="margin-bottom:8px;">${it.q.q}</div>
-      <div style="font-size:14px;">Your Answer: <strong>${it.u || "(Blank)"}</strong>  |  Correct Answer: <strong>${Array.isArray(it.q.a) ? it.q.a[0] : it.q.a}</strong></div>
-      <div class="exp-box"><strong>Explanation:</strong> ${it.q.e}</div>
-    </div>`).join("");
-
-  document.getElementById("report-content").innerHTML = `
-    <div class="cb-banner">
-      <div>
-        <div class="cb-banner-title">PSAT/NMSQT® Practice Score Report</div>
-        <h1>${state.studentName}</h1>
-        <div class="cb-student-meta">Grade ${state.grade} • Section 2: Math • ${new Date().toLocaleDateString()} • Module 2 Route: <strong>${isUpper ? "Upper Track" : "Standard Track"}</strong></div>
-      </div>
-      <div class="no-print" style="display:flex;gap:10px;">
-        <button class="btn-outline" onclick="window.print()">Print / Save PDF</button>
-        <button class="btn-primary" onclick="downloadJson(${scaled}, ${totalRaw})">Download Tutor JSON</button>
-      </div>
-    </div>
-
-    <div class="cb-score-grid">
-      <div class="cb-card" style="margin-bottom:0;">
-        <h2>Your Math Section Score</h2>
-        <div class="score-hero-row">
-          <div class="cb-big-num">${scaled}</div>
-          <div class="cb-scale-label">160–760 Scale<br>Score Range: <strong>${lowRange}–${highRange}</strong></div>
-        </div>
-        <div class="scale-bar-wrap">
-          <div class="scale-track">
-            <div class="scale-fill" style="width:${fillPct}%"></div>
-            <div class="scale-bench-pin" style="left:${benchPct}%" title="Grade ${state.grade} Benchmark: ${bench}"></div>
-          </div>
-          <div class="scale-labels"><span>160</span><span>Benchmark (${bench})</span><span>760</span></div>
-        </div>
-        <div class="bench-pill ${benchClass}">${benchText}</div>
-      </div>
-
-      <div class="cb-card" style="margin-bottom:0;">
-        <h2>Score Insights</h2>
-        <div class="stat-mini-list">
-          <div class="stat-mini">
-            <div class="k">All Tester Percentile (Est.)</div>
-            <div class="v">${getPercentile(scaled)} Percentile</div>
-            <div class="s">Scored equal to or higher than ${getPercentile(scaled).replace(/\D/g,"")}% of testers</div>
-          </div>
-          <div class="stat-mini">
-            <div class="k">Raw Score Breakdown</div>
-            <div class="v">${totalRaw} / 44 Correct</div>
-            <div class="s">Module 1: ${m1Raw}/22  •  Module 2: ${m2Raw}/22</div>
-          </div>
-          <div class="stat-mini">
-            <div class="k">NMSC Selection Index (Math Part)</div>
-            <div class="v">${(scaled / 10).toFixed(0)} / 76</div>
-            <div class="s">Total Index = (2 × R&W + Math) ÷ 10</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="cb-card">
-      <h2>Knowledge and Skills</h2>
-      <p style="font-size:13.5px;color:var(--cb-muted);margin-bottom:16px;">Performance across the 4 Math content domains (7-bar score bands from 160 to 760):</p>
-      <div class="ks-grid">${ksHtml}</div>
-    </div>
-
-    <div class="cb-card">
-      <h2>Question-by-Question Review</h2>
-      <div class="filter-bar no-print">
-        <button class="filter-pill ${filter==='all'?'active':''}" onclick="renderReport('all')">All (44)</button>
-        <button class="filter-pill ${filter==='wrong'?'active':''}" onclick="renderReport('wrong')">Incorrect (${allItems.filter(x=>!x.ok).length})</button>
-        <button class="filter-pill ${filter==='flagged'?'active':''}" onclick="renderReport('flagged')">Marked (${allItems.filter(x=>x.flg).length})</button>
-      </div>
-      ${itemsHtml || "<p>No questions match this filter.</p>"}
-    </div>`;
-  renderMath(document.getElementById("report-content"));
-}
-
-function downloadJson(scaled, totalRaw) {
-  const payload = { student: state.studentName, grade: state.grade, date: new Date().toISOString(), scaledScore: scaled, rawScore: `${totalRaw}/44`, module2Track: state.track, responses: state.responses };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `PSAT_Math_Report_${state.studentName.replace(/\s+/g,"_")}.json`;
-  a.click();
-}
-
-function toggleFloat(id) {
-  const el = document.getElementById(id);
-  el.classList.toggle("hidden");
-  if (!el.classList.contains("hidden")) renderMath(el);
-}
-let dragEl = null, dx = 0, dy = 0;
-function startDrag(e, id) {
-  dragEl = document.getElementById(id);
-  const rect = dragEl.getBoundingClientRect();
-  dx = e.clientX - rect.left; dy = e.clientY - rect.top;
-  document.onmousemove = ev => {
-    if (!dragEl) return;
-    dragEl.style.left = Math.max(0, ev.clientX - dx) + "px";
-    dragEl.style.top = Math.max(0, ev.clientY - dy) + "px";
-    dragEl.style.right = "auto";
-  };
-  document.onmouseup = () => { dragEl = null; document.onmousemove = null; };
-}
-</script>
-</body>
-</html>
+  document.getElementById("btn-next").textContent = state.qIdx === list.length
